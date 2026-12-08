@@ -6,13 +6,13 @@
 <title>Metaphor ReFantazio Chronicle</title>
 <meta name="claude:search" content="An unofficial fan guide to the RPG Metaphor: ReFantazio, styled after the game's own command menu with teal brush textures, crimson paint splashes and huge tilted serif words, illustrated with the official character and world art. Readers follow the story recap and an illustrated timeline, browse character dossiers, party archetypes and skills, track follower bonds, plan days on the in-game calendar and click places and dungeons on the kingdom map. Also a walkthrough companion, wiki-style reference and spoiler guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@700;900&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: the game's own swagger: loud, painterly, theatrical, yet a clean reference to read
    IDEA the in-game command menu: huge tilted serif words over teal brush texture and crimson paint, slanted white value plates
    PICTURE the official art: King's Rock over the capital in the hero, character cut-outs on paint, the kingdom map
    COLOUR ink black, menu teal #2f8a8c, official crimson #d44258, paper white
-   TYPE Playfair Display SC 900, matched to the in-game menu caps (big initial + small caps, long-tailed Q); Bodoni Moda for the grey menu numbers; + Spectral (stand-in for FF More)
+   TYPE Bodoni Moda throughout the display type, matched to the in-game menu screens (Archetype Tree, Equipment, Follower): thin-hairline Didone capitals with an oversized first and last letter and a scratched white finish; Bodoni numerals; Spectral for running text
    LAYOUT hero = scene + stacked tilted menu words; bands alternate black and teal texture; side panels on laptop, stacked on phone */
 :root{color-scheme:dark;--bg:#0b0b0d;--bg2:#111517;--panel:#15191b;--line:#2b3436;--ink:#f3efe6;--mut:#a9b3b1;--teal:#2f8a8c;--teal2:#79c4bf;--red:#d44258;--red2:#ee3a5c}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -21,7 +21,7 @@ html{scroll-behavior:smooth;scroll-padding-top:66px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;overflow-x:clip}
 a{color:var(--teal2)}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:"Playfair Display SC",Georgia,serif;line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-optical-sizing:auto;line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
 h3{font-size:24px}
 p{margin:0 0 12px}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -34,23 +34,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 .quote{font-style:italic;font-size:21px;color:var(--teal2)}
 /* the menu-style section title */
 .mt{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px}
-.mt h2{font-weight:900;font-size:clamp(44px,7.4vw,96px);color:var(--ink);transform:rotate(-4deg);transform-origin:left bottom;position:relative;padding:0 .18em;z-index:0}
-.mt h2::before{content:"";position:absolute;left:-.1em;right:-.25em;top:.2em;bottom:-.16em;background:var(--red);z-index:-1;clip-path:polygon(2% 12%,40% 0,100% 8%,97% 100%,30% 92%,0 100%)}
-.mt h2 small{display:block;font:900 clamp(18px,2vw,24px) "Playfair Display SC",serif;color:#0b0b0d;margin-top:2px}
+.mt h2{font-weight:500;font-size:clamp(40px,10vw,128px);line-height:.84;text-transform:uppercase;letter-spacing:-.045em;color:var(--ink);position:relative;padding:0;z-index:0}
+.tt{display:inline-block;-webkit-mask:url(art/tex-scratch.webp) 0 0/900px 300px;mask:url(art/tex-scratch.webp) 0 0/900px 300px;padding:.06em .02em 0}
+.tt .c1{font-size:1.34em;line-height:0}
+.menu .tt .c1{font-size:1.18em}.dban .tt .c1{font-size:1.16em}
+.menu a{margin:.05em 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mt h2 small{display:block;width:max-content;max-width:100%;font:italic 500 clamp(16px,1.8vw,21px)/1.3 "Bodoni Moda",serif;text-transform:none;letter-spacing:0;color:#fff;background:var(--red);padding:4px 44px 5px 14px;margin-top:14px;border-top:0;clip-path:polygon(0 10%,100% 0,95% 100%,1% 90%)}
 .plate{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#16181a;font:700 15px Spectral,serif;padding:5px 22px 5px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
-.plate b{font:900 20px "Playfair Display SC",serif;color:#555}
+.plate b{font:700 20px "Bodoni Moda",serif;color:#555}
 .chip{display:inline-flex;align-items:center;border:1px solid #42504f;padding:2px 10px;font-size:14px;color:var(--mut);white-space:nowrap;background:rgba(0,0,0,.3)}
-.btn{min-height:44px;padding:8px 20px;background:#0d1012;border:1px solid var(--ink);color:var(--ink);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);font:700 16px "Playfair Display SC",serif}
+.btn{min-height:44px;padding:8px 20px;background:#0d1012;border:1px solid var(--ink);color:var(--ink);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);font:700 16px "Bodoni Moda",serif}
 .btn:hover{background:#22292b}
 .btn[aria-pressed=true]{background:var(--ink);color:#0b0b0d}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
 /* nav */
 nav.top{position:sticky;top:0;z-index:30;background:rgba(8,9,10,.95);border-bottom:2px solid var(--red)}
 nav.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 max(2vw,16px);min-height:56px}
-.brand{flex:none;font:900 19px "Playfair Display SC",serif;color:var(--ink);text-decoration:none}
+.brand{flex:none;font:700 19px "Bodoni Moda",serif;color:var(--ink);text-decoration:none}
 .brand b{color:var(--red)}
 .links{display:flex;overflow-x:auto;scrollbar-width:none}
-.links a{flex:none;color:var(--ink);text-decoration:none;font:700 16px "Playfair Display SC",serif;padding:10px 11px}
+.links a{flex:none;color:var(--ink);text-decoration:none;font:600 15px "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:.04em;padding:10px 10px}
 .links a:hover{color:var(--red2)}
 /* hero */
 .hero{position:relative;min-height:min(92svh,860px);overflow:hidden;background:#000;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
@@ -58,15 +62,15 @@ nav.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:1
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.15) 55%,rgba(0,0,0,.55)),linear-gradient(0deg,rgba(0,0,0,.85),transparent 45%)}
 .hero .splat{position:absolute;left:-8%;top:4%;width:78%;height:auto;opacity:.92;z-index:1;pointer-events:none}
 .menu{position:relative;z-index:2;padding:clamp(24px,5vw,60px) 0 clamp(26px,5vw,60px) calc(max(5vw,16px) + 1.5vw);transform:rotate(-8deg);transform-origin:left top;align-self:center}
-.menu a{display:block;width:max-content;font:900 clamp(30px,5.4vw,74px)/.9 "Playfair Display SC",serif;text-decoration:none;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.menu a{display:block;width:max-content;font:500 clamp(24px,4.2vw,58px)/1.08 "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:-.03em;text-decoration:none;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
 .menu a:nth-child(3n+2){color:#0b0b0d;text-shadow:none;background:var(--ink);padding:0 .22em 0 .12em;margin:.04em 0;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
-.menu a:nth-child(2){font-size:clamp(40px,7.4vw,104px)}
-.menu a:nth-child(5){font-size:clamp(36px,6.4vw,90px)}
+.menu a:nth-child(2){font-size:clamp(32px,5.8vw,80px)}
+.menu a:nth-child(5){font-size:clamp(30px,5.2vw,72px)}
 .menu a:nth-child(2){transform:rotate(-3deg)}.menu a:nth-child(4){transform:rotate(5deg);margin-left:.3em}.menu a:nth-child(6){transform:rotate(-5deg)}.menu a:nth-child(7){transform:rotate(4deg);margin-left:.5em}.menu a:nth-child(8){transform:rotate(-2deg)}
 .menu a:hover,.menu a:focus-visible{color:var(--red2)}
 .hcopy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(28px,5vw,64px) 16px;align-self:end}
-.hcopy h1{font-size:clamp(40px,5.6vw,76px);font-weight:900;color:#fff;text-shadow:0 4px 24px #000}
-.hcopy h1 span{display:block;font:900 clamp(18px,2vw,26px) "Playfair Display SC",serif;color:var(--teal2);margin-top:10px}
+.hcopy h1{font-size:clamp(40px,5.6vw,76px);font-weight:700;color:#fff;text-shadow:0 4px 24px #000}
+.hcopy h1 span{display:block;font:700 clamp(18px,2vw,26px) "Bodoni Moda",serif;color:var(--teal2);margin-top:10px}
 .hcopy p{color:#e6e6e0;text-shadow:0 2px 10px #000;max-width:46ch;margin-top:14px;font-size:18px}
 .vals{display:grid;gap:8px;margin-top:20px;max-width:440px}
 .val{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;background:rgba(243,239,230,.94);color:#222;padding:4px 26px 4px 16px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
@@ -90,11 +94,96 @@ dialog.lb::backdrop{background:rgba(5,8,9,.9)}
 dialog.lb img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#000}
 dialog.lb .lc{background:var(--ink);color:#111;padding:8px 14px;font:600 16px Spectral,serif;display:flex;gap:12px;align-items:center}
 dialog.lb .lc .k{background:var(--red);color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:1px 10px}
-dialog.lb button{all:unset;cursor:pointer;position:absolute;color:#fff;font:700 40px/1 "Playfair Display SC",serif;background:var(--red);width:48px;height:48px;display:grid;place-items:center}
+dialog.lb button{all:unset;cursor:pointer;position:absolute;color:#fff;font:700 40px/1 "Bodoni Moda",serif;background:var(--red);width:48px;height:48px;display:grid;place-items:center}
 dialog.lb button:focus-visible{outline:3px solid var(--teal2)}
 dialog.lb .x{right:-8px;top:-8px;font-size:32px}
 dialog.lb .pv{left:-8px;top:40%}
 dialog.lb .nx{right:-8px;top:40%}
+
+/* bosses: the in-game analysis screen */
+.bp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);background:#0a0b0c;border:1px solid var(--line);position:relative;overflow:hidden;padding:clamp(16px,2.4vw,30px);scroll-margin-top:70px}
+.bp::before{content:"";position:absolute;left:-34%;top:-30%;width:84%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,rgba(212,66,88,.95) 0 34px,rgba(120,18,32,.9) 34px 38px,rgba(212,66,88,.85) 38px 70px,#0a0b0c 70px 74px);opacity:.9;pointer-events:none}
+.bp::after{content:"SKILL";position:absolute;right:18px;top:6px;font:500 clamp(40px,6vw,84px)/1 "Bodoni Moda",serif;letter-spacing:-.03em;color:rgba(243,239,230,.12);pointer-events:none}
+.bvis,.binfo{position:relative;z-index:1}
+.ring{width:min(78%,300px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:6px auto 0;box-shadow:0 0 0 8px #0a0b0c,0 0 0 12px var(--ink),0 18px 40px rgba(0,0,0,.6);background:#2a0b10}
+.ring img{width:100%;height:100%;object-fit:cover}
+.blv{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:14px;color:var(--ink);font:600 16px "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:.08em}
+.blv b{font:700 58px/1 "Bodoni Moda",serif;letter-spacing:-.02em;color:#fff}
+.bshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.shot2{all:unset;cursor:zoom-in;position:relative;display:block;background:#000;clip-path:polygon(0 4%,100% 0,98% 100%,1% 96%)}
+.shot2 img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.shot2 .k{position:absolute;left:6px;bottom:6px;background:var(--ink);color:#111;font:700 11px Spectral,serif;text-transform:uppercase;letter-spacing:.06em;padding:0 8px}
+.shot2:hover,.shot2:focus-visible{outline:3px solid var(--teal2);outline-offset:-3px}
+.bname small{display:inline-block;background:#d9d4c8;color:#333;font:600 13px Spectral,serif;text-transform:uppercase;letter-spacing:.08em;padding:1px 16px 1px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.bname h3{font:600 clamp(28px,3.6vw,46px)/1.02 "Bodoni Moda",serif;letter-spacing:-.02em;color:#fff;background:#0a0b0c;display:inline-block;padding:6px 26px 8px 12px;margin-top:4px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.aff{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin-top:16px;background:#0a0b0c;border:1px solid #3a3f40}
+.aff div{display:grid;justify-items:center;gap:2px;padding:7px 0 6px;border-left:1px solid #2b3031}
+.aff div:first-child{border-left:0}
+.aff svg{width:24px;height:24px;color:var(--ink)}
+.aff b{font:700 15px "Bodoni Moda",serif;color:#b9bfbd;min-height:1.2em}
+.aff b.wk{color:#fff;background:var(--red);padding:0 5px}.aff b.rs{color:var(--ink)}.aff b.nu{color:#0a0b0c;background:#9aa3a1;padding:0 5px}.aff b.rp{color:#0a0b0c;background:var(--teal2);padding:0 5px}
+.parts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:15px;color:#d8dbd7}
+.parts b{font-family:"Bodoni Moda",serif;color:#fff}
+.bsk{margin-top:16px}
+.lbl{font:500 30px/1 "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);margin:0 0 6px}
+.bsk ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(243,239,230,.45)}
+.bsk li button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;padding:8px 14px 8px 10px;border-bottom:1px solid rgba(243,239,230,.25);font:600 19px "Bodoni Moda",serif;color:#fff}
+.bsk li button i{font:600 13px Spectral,serif;font-style:normal;color:var(--teal2);text-transform:uppercase;letter-spacing:.05em;align-self:center;white-space:nowrap}
+.bsk li button.h{font-style:italic;font-weight:500;color:#dcd8cf}
+.bsk li button[aria-pressed=true]{background:var(--red);clip-path:polygon(0 6%,100% 0,98% 100%,1% 94%)}
+.bsk li button[aria-pressed=true] i{color:#fff}
+.bsk li button:focus-visible{outline:2px solid var(--teal2);outline-offset:-2px}
+.bdesc{background:var(--ink);color:#151515;font-size:16px;padding:8px 14px;margin:8px 0 0;min-height:3.2em;clip-path:polygon(0 0,100% 0,99% 100%,0 100%)}
+.binfo .kv{margin:16px 0 8px}
+.binfo .kv dt{font:600 14px Spectral,serif;text-transform:uppercase;letter-spacing:.06em;color:var(--teal2)}
+.binfo .kv dd{margin:0}
+.tip{border-left:4px solid var(--red);padding:4px 0 4px 12px;color:#e3e3de}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px;margin-top:22px}
+.roster button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:6px;text-align:center;font:600 14px/1.15 "Bodoni Moda",serif;color:var(--ink);padding:4px}
+.roster img{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #0a0b0c,0 0 0 5px #6b7170;transition:box-shadow .15s,transform .15s}
+.roster button:hover img,.roster button:focus-visible img{box-shadow:0 0 0 3px #0a0b0c,0 0 0 5px var(--teal2);transform:scale(1.05)}
+.roster button[aria-pressed=true] img{box-shadow:0 0 0 3px #0a0b0c,0 0 0 6px var(--red2)}
+.roster button[aria-pressed=true]{color:#fff}
+.roster small{display:block;font:600 11px Spectral,serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+/* dungeons */
+.dline{position:relative;background:#0d1012;border:1px solid var(--line);padding:12px 14px 14px;margin-bottom:26px}
+.dline .months{display:grid;grid-template-columns:30fr 31fr 31fr 30fr 31fr;font:600 13px "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-left:clamp(110px,22%,210px)}
+.dline .months span{border-left:1px solid #3a4446;padding-left:6px;overflow:hidden;white-space:nowrap}.dline .months i{font-style:normal}
+@media (max-width:700px){.dline .months i{display:none}.dline{padding:10px 8px}}
+.drow{display:grid;grid-template-columns:clamp(110px,22%,210px) minmax(0,1fr);align-items:center;min-height:26px}
+.drow a{font:600 14px/1.1 "Bodoni Moda",serif;color:var(--ink);text-decoration:none;padding-right:8px}
+.drow a:hover{color:var(--red2)}
+.drow .trk{position:relative;height:16px;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/5.1 - 1px),#25302f 0 calc(100%/5.1))}
+.drow .bar{position:absolute;top:2px;height:12px;background:var(--red);clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%);min-width:10px}
+.drow .bar.open{background:var(--teal2)}
+.dun{border-top:1px solid var(--line);padding:30px 0;scroll-margin-top:70px}
+.dban{position:relative;aspect-ratio:21/8;width:100%;overflow:hidden;background:#000;clip-path:polygon(0 0,100% 3%,100% 100%,0 96%)}
+.dban img{width:100%;height:100%;object-fit:cover}
+.dban::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 60%),linear-gradient(90deg,rgba(0,0,0,.5),transparent 50%)}
+.dban h3{position:absolute;left:clamp(14px,2.5vw,30px);bottom:clamp(10px,2vw,22px);right:14px;z-index:1;font:500 clamp(30px,5.4vw,72px)/1.02 "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:-.04em;color:#fff}
+.dban .no{position:absolute;left:clamp(14px,2.5vw,30px);top:12px;z-index:1;font:700 clamp(28px,3.4vw,44px)/1 "Bodoni Moda",serif;color:#555;background:var(--ink);padding:0 26px 0 12px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.dbody{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,3vw,34px);margin-top:18px}
+.dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dstats div{background:var(--ink);color:#222;padding:4px 10px 6px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.dstats small{display:block;font:600 12px Spectral,serif;text-transform:uppercase;letter-spacing:.06em;color:#666}
+.dstats b{font:700 28px/1 "Bodoni Moda",serif;color:#333}
+.dstats div.dl{background:var(--red)}.dstats div.dl small{color:#ffe1e6}.dstats div.dl b{color:#fff}
+.dbody p{margin-top:12px;color:#dcdcd6}
+.bchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bchips button,.bchips span{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid #4a5654;padding:2px 10px 2px 3px;font:600 14px "Bodoni Moda",serif;background:#0d1012;color:var(--ink)}
+.bchips span{cursor:default;padding:2px 10px;color:var(--mut)}
+.bchips img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.bchips button:hover,.bchips button:focus-visible{border-color:var(--red2);color:#fff}
+.floors{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.floor{all:unset;cursor:zoom-in;display:grid;grid-template-rows:auto 1fr;background:#0b0e10 url(art/tex-teal.webp) center/cover;border:1px solid #2f3a3b;position:relative}
+.floor.none{cursor:default}
+.floor .fn{display:flex;gap:8px;align-items:baseline;padding:6px 10px;background:rgba(8,10,12,.82);font:600 14px/1.2 "Bodoni Moda",serif;color:var(--ink)}
+.floor .fn b{font:700 18px "Bodoni Moda",serif;color:var(--red2)}
+.floor .sh{display:grid;place-items:center;padding:10px;min-height:120px}
+.floor .sh img{max-height:130px;width:auto;filter:drop-shadow(3px 3px 0 rgba(212,66,88,.9))}
+.floor .sh em{color:var(--mut);font-size:14px}
+.floor:hover,.floor:focus-visible{border-color:var(--teal2)}
+.dlb img{background:#0b0e10}
 .act h3{font-size:30px;font-weight:900;margin:10px 0 4px}
 .act .when{display:inline-block;background:var(--red);color:#fff;font:700 15px Spectral,serif;padding:2px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .act .where{color:var(--teal2);font-style:italic;margin-bottom:8px}
@@ -112,7 +201,7 @@ dialog.lb .nx{right:-8px;top:40%}
 .frame.cur .art img{transform:scale(1.05)}
 .frame .art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 40%),linear-gradient(90deg,rgba(0,0,0,.45),transparent 40%);pointer-events:none}
 .frame .date{position:absolute;left:14px;top:16px;z-index:2;background:var(--ink);color:#555;font:700 clamp(22px,3vw,34px) "Bodoni Moda",serif;padding:2px 26px 2px 14px;clip-path:polygon(10px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
-.frame .ttl{position:absolute;left:18px;right:18px;bottom:12px;z-index:2;font:900 clamp(26px,4vw,48px)/1 "Playfair Display SC",serif;color:#fff;transform:rotate(-3deg);transform-origin:left bottom;text-shadow:0 3px 18px #000}
+.frame .ttl{position:absolute;left:18px;right:18px;bottom:12px;z-index:2;font:700 clamp(26px,4vw,48px)/1 "Bodoni Moda",serif;color:#fff;transform:rotate(-3deg);transform-origin:left bottom;text-shadow:0 3px 18px #000}
 .frame .kind{position:absolute;right:14px;top:18px;z-index:2;background:rgba(11,11,13,.85);color:var(--teal2);border:1px solid var(--teal2);font:700 13px Spectral,serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px}
 .frame .cap{padding:16px 22px 20px;border-top:3px solid var(--red)}
 .frame .cap .pl{color:var(--teal2);font-style:italic;margin-bottom:6px}
@@ -127,7 +216,7 @@ dialog.lb .nx{right:-8px;top:40%}
 .ccard img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .3s}
 .ccard:hover img{transform:scale(1.05)}
 .ccard .nm{padding:8px 10px 10px}
-.ccard b{display:block;font:900 18px "Playfair Display SC",serif}
+.ccard b{display:block;font:700 18px "Bodoni Moda",serif}
 .ccard span{font-size:14px;color:var(--mut)}
 .ccard.sel{border-color:var(--red);box-shadow:inset 0 -4px 0 var(--red)}
 .cdetail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;margin-bottom:24px;background:#0d1012;border:1px solid var(--line);position:relative;overflow:hidden}
@@ -147,19 +236,19 @@ dialog.lb .nx{right:-8px;top:40%}
 .stage::before{content:"";position:absolute;inset:0;background:url(art/tex-red.webp) 0 20%/160% auto no-repeat;opacity:.9}
 .stage .arc{position:absolute;inset:2% 0 8% 8%;width:92%;height:90%;object-fit:contain;object-position:70% 50%}
 .stage .who{position:absolute;left:0;bottom:0;width:38%;height:62%;object-fit:contain;object-position:0 100%;filter:drop-shadow(6px 0 0 #0b0b0d)}
-.stage .lbl{position:absolute;right:12px;bottom:14px;font:900 clamp(26px,3.4vw,44px) "Playfair Display SC",serif;color:#fff;transform:rotate(-6deg);text-shadow:0 3px 14px #000}
+.stage .lbl{position:absolute;right:12px;bottom:14px;font:700 clamp(26px,3.4vw,44px) "Bodoni Moda",serif;color:#fff;transform:rotate(-6deg);text-shadow:0 3px 14px #000}
 .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 16px}
 .chain span{background:var(--ink);color:#1b1b1b;padding:3px 18px 3px 12px;font:700 15px Spectral,serif;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
 .chain span.roy{background:var(--red);color:#fff}
 .chain i{color:var(--teal2);font-style:normal}
 .skills{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .skills li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding:10px 14px;background:#0d1012;border-left:4px solid var(--red)}
-.skills b{font-family:"Playfair Display SC",serif;color:var(--ink)}
+.skills b{font-family:"Bodoni Moda",serif;color:var(--ink)}
 .el{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font:700 14px Spectral,serif;color:var(--red2);text-transform:uppercase;letter-spacing:.04em}
-td.tn{font:900 18px "Playfair Display SC",serif;white-space:nowrap}
+td.tn{font:700 18px "Bodoni Moda",serif;white-space:nowrap}
 td img{width:64px;height:64px;object-fit:contain}
 /* followers */
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
@@ -178,12 +267,12 @@ td img{width:64px;height:64px;object-fit:contain}
 .pips small{color:var(--mut);margin-left:6px;font-size:13px}
 .virt{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin-top:18px}
 .virt div{background:rgba(243,239,230,.95);color:#222;padding:12px 16px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-.virt b{font:900 22px "Playfair Display SC",serif;display:block;color:#111}
+.virt b{font:700 22px "Bodoni Moda",serif;display:block;color:#111}
 .virt span{font-size:15px;color:#333}
 /* calendar */
 .cal{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:26px;align-items:start}
 .cgridm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:10px}
-.cgridm .wd{font:700 15px "Playfair Display SC",serif;color:var(--teal2);text-align:center;padding:6px 0}
+.cgridm .wd{font:700 15px "Bodoni Moda",serif;color:var(--teal2);text-align:center;padding:6px 0}
 .day{min-height:80px;background:rgba(13,16,18,.92);border:1px solid var(--line);padding:6px 8px;text-align:left;display:flex;flex-direction:column;gap:3px;position:relative}
 .day .n{font:700 21px "Bodoni Moda",serif}
 .day .t{font-size:13px;line-height:1.25;color:var(--mut);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -210,7 +299,7 @@ td img{width:64px;height:64px;object-fit:contain}
 .map .mk:focus{outline:none}
 .map .mk .ring{transition:r .15s}
 .map .mk:hover .ring,.map .mk:focus .ring,.map .mk.sel .ring{stroke:#fff;stroke-width:3.5}
-.map text{font:700 15px "Playfair Display SC",serif;paint-order:stroke;stroke:#0b0b0d;stroke-width:4.5px;fill:#fff;pointer-events:none}
+.map text{font:700 15px "Bodoni Moda",serif;paint-order:stroke;stroke:#0b0b0d;stroke-width:4.5px;fill:#fff;pointer-events:none}
 .map text.city{font-size:19px;font-weight:900}
 .mpanel{background:#0d1012;border:1px solid var(--line)}
 .mpanel .pic{aspect-ratio:16/9;background:#0b0e10 url(art/tex-teal.webp) center/cover;position:relative;overflow:hidden}
@@ -228,7 +317,7 @@ td img{width:64px;height:64px;object-fit:contain}
 .end .rev{margin-top:12px}
 footer{background:#070808;color:var(--mut);font-size:15px;border-top:2px solid var(--red)}
 footer ul{columns:2 260px;padding-left:18px}
-@media (max-width:900px){.cal,.mapwrap,.party,.cdetail{grid-template-columns:minmax(0,1fr)}.dpanel{position:static}.cdetail .txt{padding:0 20px 22px}.hero{grid-template-columns:minmax(0,1fr)}.menu{margin-bottom:0;padding-top:110px}.hcopy{padding-left:max(5vw,16px)}}
+@media (max-width:900px){.cal,.mapwrap,.party,.cdetail,.bp,.dbody{grid-template-columns:minmax(0,1fr)}.bp::before{left:-60%;top:-20%;width:160%}.dban{aspect-ratio:16/9}.dpanel{position:static}.cdetail .txt{padding:0 20px 22px}.hero{grid-template-columns:minmax(0,1fr)}.menu{margin-bottom:0;padding-top:110px}.hcopy{padding-left:max(5vw,16px)}}
 @media (max-width:700px){.act{grid-template-columns:minmax(0,1fr);gap:14px}.day{min-height:56px;padding:4px}.day .t{display:none}.day .n{font-size:16px}.day.story::after,.day.dl::after{content:"";position:absolute;right:5px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--ink)}.skills li{grid-template-columns:minmax(0,1fr)}.map{min-width:640px}.links a{font-size:15px;padding:10px 8px}}
 @media (max-width:600px){table{font-size:14px}th,td{padding:6px 4px}td img{width:48px;height:48px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:56px minmax(0,1fr);padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{grid-row:span 4}.stack td::before{content:attr(data-l) ": ";color:var(--red2);font-size:13px}.stack td:first-child::before,.stack td.tn::before{content:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame .art img,.ccard img{transition:none}.frame.cur .art img{transform:none}.end .body{transition:none}}
@@ -237,18 +326,18 @@ footer ul{columns:2 260px;padding-left:18px}
 <body>
 <nav class="top" aria-label="Sections"><div class="in">
 <a class="brand" href="#top">Metaphor <b>Chronicle</b></a>
-<div class="links"><a href="#story">Story</a><a href="#timeline">Timeline</a><a href="#characters">Characters</a><a href="#party">Party</a><a href="#followers">Followers</a><a href="#calendar">Calendar</a><a href="#map">Map</a><a href="#endings">Endings</a></div>
+<div class="links"><a href="#story">Story</a><a href="#timeline">Timeline</a><a href="#characters">Characters</a><a href="#party">Party</a><a href="#followers">Followers</a><a href="#calendar">Calendar</a><a href="#bosses">Bosses</a><a href="#dungeons">Dungeons</a><a href="#map">Map</a><a href="#endings">Endings</a></div>
 </div></nav>
 
 <header class="hero" id="top">
 <img class="bg" src="art/s-kings-rock.webp" alt="Official art: the King's Rock, a colossal stone face wreathed in fire, rises over a crowd">
 <img class="splat" src="art/tex-red.webp" alt="">
 <div class="menu" aria-label="Guide menu">
-<a href="#story">Story</a><a href="#timeline" aria-label="Timeline">TimeLine</a><a href="#characters" aria-label="Characters">CharacTers</a><a href="#party">Party</a><a href="#followers">Follower</a><a href="#calendar" aria-label="Calendar">CaLendar</a><a href="#map">Map</a><a href="#endings" aria-label="Endings">EndinGs</a>
+<a href="#story">Story</a><a href="#timeline">Timeline</a><a href="#characters">Characters</a><a href="#party">Party</a><a href="#followers">Follower</a><a href="#calendar">Calendar</a><a href="#bosses">Bosses</a><a href="#dungeons">Dungeons</a><a href="#map">Map</a><a href="#endings">Endings</a>
 </div>
 <div class="hcopy">
 <h1>Metaphor: ReFantazio<span>The Royal Chronicle, an unofficial fan guide</span></h1>
-<p>“This is a story of how people must find unity to elect a new king.” The whole tale, the party, every bond, the calendar and the kingdom map, in one place.</p>
+<p>“This is a story of how people must find unity to elect a new king.” The whole tale, the party, every bond and boss, the calendar, the dungeons and the kingdom map, in one place.</p>
 <div class="vals">
 <div class="val"><small>Calendar</small><b>6/2 – 10/26</b></div>
 <div class="val"><small>Followers</small><b>14</b></div>
@@ -305,6 +394,19 @@ footer ul{columns:2 260px;padding-left:18px}
 </div>
 </div></section>
 
+<section class="band tex" id="bosses"><div class="wrap">
+<div class="mt"><div><h2>Bosses<small>Designs, weaknesses, skills and battle footage</small></h2></div><div class="tabs" id="bfilters"></div></div>
+<article class="bp" id="bpanel" aria-live="polite"></article>
+<div class="roster" id="roster" aria-label="Choose a boss"></div>
+</div></section>
+
+<section class="band" id="dungeons"><div class="wrap">
+<div class="mt"><div><h2>Dungeons<small>Floors, dates and the shape of every maze</small></h2></div></div>
+<p class="lead">Every story dungeon in order. The bar shows when it opens; red bars run to the deadline. Each floor's outline is traced from the in-game map: tap one to enlarge it.</p>
+<div class="dline" id="dline"></div>
+<div id="dlist"></div>
+</div></section>
+
 <section class="band tex" id="map"><div class="wrap">
 <div class="mt"><div><h2>Map<small>The United Kingdom of Euchronia</small></h2></div><div class="tabs" id="mfilters"></div></div>
 <div class="mapwrap">
@@ -331,6 +433,8 @@ footer ul{columns:2 260px;padding-left:18px}
 <li><a href="https://www.thegamer.com/metaphor-refantazio-best-royal-archetype/">TheGamer: royal archetypes</a></li>
 <li><a href="https://screenrant.com/metaphor-refantazio-how-to-get-every-true-bad-ending/">Screen Rant: endings</a></li>
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3357063755">Steam guide: labelled overworld map (positions)</a></li>
+<li><a href="https://game8.co/games/Metaphor-ReFantazio/archives/477508">Game8: boss list and battle guides</a> (boss designs, weaknesses, skills and battle captures)</li>
+<li><a href="https://game8.co/games/Metaphor-ReFantazio/archives/474601">Game8: dungeon list and maps</a> (floor names, dates and dungeon captures; the floor shapes on this page are outlines traced from those in-game maps)</li>
 </ul>
 </div></footer>
 
@@ -632,12 +736,123 @@ const $=(s)=>document.querySelector(s);
 const CH={};CHARS.forEach(c=>CH[c.id]=c);
 
 $('#tribes').innerHTML=TRIBES.map(([n,x])=>`<span class="chip"><b style="color:var(--ink)">${n}</b>${x?' · '+x:''}</span>`).join('');
-$('#acts').innerHTML=ACTS.map((a,ai)=>`<article class="act"><div class="ph"><img class="${a.cut?'cut':''}" src="${A(a.img)}" alt="" loading="lazy"></div><div><span class="when">${a.w}</span><h3>${a.t}</h3><div class="where">${a.p}</div><ol>${a.ev.map(([d,x])=>`<li><time>${d}</time><span>${x}</span></li>`).join('')}</ol></div>${STRIPS[ai]?`<div class="strip" role="list" aria-label="Footage: ${a.t}">${STRIPS[ai].map(([f,c,k])=>`<button class="shot" role="listitem" data-f="${f}" data-c="${c.replace(/"/g,'&quot;')}" data-k="${k}"><img src="${A(f)}" alt="${c.replace(/"/g,'&quot;')}" loading="lazy"><span class="k">${k}</span><span class="c">${c}</span></button>`).join('')}</div>`:''}</article>`).join('');
+$('#acts').innerHTML=ACTS.map((a,ai)=>`<article class="act"><div class="ph"><img class="${a.cut?'cut':''}" src="${A(a.img)}" alt="" loading="lazy"></div><div><span class="when">${a.w}</span><h3>${a.t}</h3><div class="where">${a.p}</div><ol>${a.ev.map(([d,x])=>`<li><time>${d}</time><span>${x}</span></li>`).join('')}</ol></div>${STRIPS[ai]?`<div class="strip" data-shots role="list" aria-label="Footage: ${a.t}">${STRIPS[ai].map(([f,c,k])=>`<button class="shot" role="listitem" data-f="${f}" data-c="${c.replace(/"/g,'&quot;')}" data-k="${k}"><img src="${A(f)}" alt="${c.replace(/"/g,'&quot;')}" loading="lazy"><span class="k">${k}</span><span class="c">${c}</span></button>`).join('')}</div>`:''}</article>`).join('');
+
+/* ---------- capitals like the in-game menu screens ---------- */
+const capify=el=>{const tn=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!tn)return;const w=tn.textContent.trim();
+const sp=document.createElement('span');sp.className='tt';sp.setAttribute('aria-hidden','true');
+sp.innerHTML=w.length>2?`<span class="c1">${w[0]}</span>${w.slice(1,-1)}<span class="c1">${w.slice(-1)}</span>`:w;
+const sr=document.createElement('span');sr.className='sr';sr.textContent=w;el.replaceChild(sp,tn);el.insertBefore(sr,sp);};
+document.querySelectorAll('.mt h2,.menu a').forEach(capify);
+
+/* ---------- element icons ---------- */
+const EL=['Slash','Pierce','Strike','Fire','Ice','Electric','Wind','Light','Dark'];
+const ICO={Slash:'<path d="M4 20 15 9M15 9l4-5 1 1-5 4M7 13l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+Pierce:'<path d="M4 20 19 5M19 5h-7M19 5v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+Strike:'<path d="M5 8h9v8H5zM14 12h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+Fire:'<path d="M12 2c3 4 7 6 7 12a7 7 0 0 1-14 0c0-3 2-6 3-8 1 2 2 4 4 4-1-3-1-6 0-8z" fill="currentColor"/>',
+Ice:'<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 4l3 3 3-3M9 20l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+Electric:'<path d="M14 1 4 14h7l-2 9 11-14h-7z" fill="currentColor"/>',
+Wind:'<path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+Light:'<circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+Dark:'<path d="M15 2a10 10 0 1 0 7 16A9 9 0 0 1 15 2z" fill="currentColor"/>'};
+const svg=e=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[e]}</svg>`;
+const AFF={wk:'Wk',rs:'Rs',nu:'Nu',rp:'Rp'},AFFN={wk:'weak',rs:'resists',nu:'nullifies',rp:'reflects'};
+
+/* ---------- bosses (data: Game8 boss guides; move names as the game shows them, habits in italics) ---------- */
+const ACTN={pro:'Prologue',a1:'Act I',a2:'Act II',a3:'Act III',a4:'Act IV',a5:'Act V',fin:'Finale'};
+const BOSSES=[
+{id:'gorleo',n:'Homo Gorleo',t:'Human',a:'pro',lv:3,q:'Prologue',w:'Northern Border Fort',d:'6/3',aff:{},parts:[['Wings and legs','Wind','wk']],sk:[['Wingbeat','Physical','A beating of its wings; weaker once the wings are broken.'],['Spin Slash','Physical','A spinning slash; weaker once the legs are broken.'],['Eats its apples','Recovery','Feeds on the apples on its body to heal. Let Gallica knock them down.',1]],tip:'Keep hitting it until the protagonist awakens the Seeker, then aim Cyc (Wind) at the wings and legs and heal with Dei.'},
+{id:'klinger',n:'Captain Klinger',t:'Person',a:'pro',lv:5,q:'Prologue',w:'Nord Mines',d:'6/4 – 6/6',aff:{},sk:[['Mage Fire','Fire','Fire magic from his side of the field; Seekers are weak to Fire, so have them Guard.'],['Mage Shield cover','Support','His Mage Soldiers raise his defence with Mage Shield.',1]],tip:'Defeat the Mage Soldiers first. Strohl awakens the Warrior here: its Diagonal Slash hits hard and it resists Fire.',nod:1},
+{id:'fulquilo',n:'Homo Fulquilo',t:'Human',a:'pro',lv:10,q:'Prologue',w:'Nord Mines',d:'6/6',aff:{Pierce:'wk',Ice:'wk',Wind:'rs',Light:'rs'},sk:[['Bot','Fire','Fire on one ally.'],['Gabot','Fire','Stronger Fire on one ally.'],['Fury','Special','Marks the front row: move your party to the back row.'],['Bonfire of the Vanities','Special','Strikes everyone still in the front row.']],tip:'Blizz exploits its Ice weakness for half a turn icon; a Warrior resists its Fire.'},
+{id:'mauna',n:'Fire Dragon Mauna',t:'Dragon · optional',a:'pro',lv:12,q:'Prologue (optional)',w:'Nord Mines',d:'6/6',aff:{Fire:'rp',Ice:'wk'},sk:[['Fireball','Fire','Heavy Fire damage on one target.']],tip:'Blizz or Ice Chunks; keep a Warrior in the party to resist Fireball. It guards the greatsword Dragon\'s Indignation.'},
+{id:'grius',n:'Undead Grius',t:'Undead',a:'a1',lv:11,q:'Prologue',w:'Grand Trad, the royal funeral',d:'6/11',aff:{Light:'wk',Dark:'rs'},sk:[['Phantom Dance','Party-wide','Hits every member of the party.'],['Slash attacks','Physical','His blade work; a Knight resists Slash.',1]],tip:'The first fight with Synthesis skills: Rider of the Blade (Light) exploits his weakness, and Knight\'s Proclamation draws his attacks.'},
+{id:'zorba',n:'Zorba',t:'Person',a:'a1',lv:19,q:'Necromancer Takedown',w:'Regalith Grand Cathedral',d:'by 6/21',aff:{Fire:'rs',Ice:'rs',Electric:'rs',Wind:'rs',Dark:'rs'},sk:[['Raises Corpesthrall','Summon','Calls undead to the field; they are weak to Hama.',1],['Party-wide attacks','Physical','He and his summons strike the whole party.',1]],tip:'Physical skills are your mainstay: Jump Thrust lowers his Defence, Round Slash clears the summons, Medi keeps everyone up.'},
+{id:'avades',n:'Homo Avades',t:'Human',a:'a1',lv:20,q:'Thwart Zorba\'s Plan',w:'Regalith Grand Cathedral',d:'by 6/21',aff:{Fire:'rs',Ice:'rs',Electric:'rs',Wind:'rs',Light:'rs',Dark:'rs'},parts:[['Hands','Fire','wk'],['Shell','Strike','wk']],sk:[['Swiping Arc','Physical','A sweep that misses once both hands are destroyed.'],['Shell Regeneration','Recovery','The hands rebuild the shell.'],['Incomplete Regeneration','Recovery','A weaker repair once the hands are gone.'],['Ambush Assault','Party-wide','Used by the Assailants the shell conjures.']],tip:'Break both hands with Bot, crack the shell with a Strike skill (Shield Arts, Perfect Punch), then unload while it rests on the ground. Guard against Ambush Assault from the back row.'},
+{id:'gideaux',n:'Monk Captain Gideaux',t:'Person',a:'a2',lv:19,q:'Apprehend the Real Kidnapper',w:'The road, aboard the Gauntlet Runner',d:'late June',aff:{},sk:[['Light attacks','Light','His own spells, while he supports his monks.',1],['Heals his monks','Recovery','On the third turn he restores his allies\' HP.',1]],tip:'The Royal Magic protects him: he cannot be hurt. Defeat the Mage Monk (weak to Pierce) and the Spearmonk (weak to Ice) instead, and avoid all-target skills.',note:'Cannot be damaged.'},
+{id:'butera',n:'Greatworm Homo Butera',t:'Human',a:'a2',lv:25,q:'Apprehend the Real Kidnapper',w:'Giant Sandworm\'s Nest',d:'7/1 – 7/4',aff:{Ice:'wk'},sk:[['Swallows the party','Special','Below about 20% HP it swallows everyone, and the Belly dungeon begins.',1]],tip:'Ice skills and Ice items (Ice Chunk, Splintering Ice Crystal). It is tanky: buff, debuff, keep HP up. It returns at Lv 60 in the quest “The Right to Rule”.'},
+{id:'heismay',n:'Heismay',t:'Person',a:'a2',lv:22,q:'Apprehend the Real Kidnapper',w:'Giant Sandworm\'s Nest',d:'7/3 – 7/4',aff:{},sk:[['Three clones','Special','Only the real Heismay casts a shadow; ignore the copies.',1],['Debuffs','Support','He weakens you if the duel drags on.',1],['Retreat','Special','Below half HP the fight breaks for a cutscene, then resumes.',1]],tip:'Find the shadow and focus the real body. Tarukaja plus single-target hits; low-accuracy skills often miss him.'},
+{id:'jaluzo',n:'Homo Jaluzo',t:'Human',a:'a2',lv:30,q:'Apprehend the Real Kidnapper',w:'Kriegante Castle',d:'by 7/16',aff:{},parts:[['Both eyes','Pierce','wk'],['Both eyes','Slash','rs']],sk:[['Stare','Ailment','A counter that inflicts Daze: no magic or Synthesis skills.'],['Joanna\'s blessing','Recovery','Near death, the sanctoress restores its HP once.',1]],tip:'Buff and debuff first, cure Daze at once (Sulphurous Salts, Patra, or Garlic Aromatics to prevent it), and aim at the body rather than the eyes.'},
+{id:'xanth',n:'Sergeant Xanth',t:'Person',a:'a3',lv:30,q:'Infiltrate the Charadrius',w:'Skyrunner Charadrius',d:'by 8/12',aff:{},sk:[['Three-round limit','Special','Fail to beat him in three rounds and the objective fails.',1]],tip:'Poison and Sleep work on him (Poison Shot, Sleep Shot, Slumberthorn); Power Thrust lowers his defence.'},
+{id:'ceiba',n:'Maintenance Chief Ceiba',t:'Person',a:'a3',lv:32,q:'Infiltrate the Charadrius',w:'Skyrunner Charadrius',d:'by 8/12',aff:{Slash:'wk',Pierce:'wk',Strike:'wk'},sk:[['Tetrakarn','Support','A barrier that reflects physical attacks.'],['Three-turn limit','Special','The fight ends if he survives three turns.',1]],tip:'Strip Tetrakarn with the Commander\'s Heartbreak Stratagem or the Magic Seeker\'s Tetrabreak, then hit him physically. Synthesis skills ignore the barrier.'},
+{id:'glechom',n:'Master Sergeant Glechom',t:'Person',a:'a3',lv:32,q:'Infiltrate the Charadrius',w:'Skyrunner Charadrius',d:'by 8/12',aff:{},sk:[['Party-wide attacks','Physical','Taunting him with Knight\'s Proclamation stops them.',1]],tip:'No strengths or weaknesses: big single hits such as Assassinate and Raging Edge.'},
+{id:'cabio',n:'Cabio and Salva',t:'Helmsman · Grand Chief',a:'a3',lv:34,q:'Infiltrate the Charadrius',w:'Skyrunner Charadrius',d:'by 8/12',aff:{},parts:[['Cabio','Electric','wk'],['Cabio','Slash','rs'],['Salva','Pierce','wk'],['Salva','Electric','nu']],sk:[['Critical hits','Physical','Cabio\'s crits win him extra turns.',1],['Almighty skills','Almighty','Salva\'s attacks ignore weaknesses.',1]],tip:'Target carefully: their weaknesses differ. Take out Cabio first.'},
+{id:'glodell',n:'Glodell',t:'Person',a:'a3',lv:38,q:'Infiltrate the Charadrius',w:'Skyrunner Charadrius',d:'by 8/12',aff:{Light:'wk'},parts:[['Hector, his hound','Wind','wk']],sk:[['Buffs Hector','Support','Glodell strengthens his hound while it lives.',1],['Slash attacks','Physical','Fairly weak once Hector is gone.',1]],tip:'Kill Hector first with Wind (Cyclo); Glodell is easy after that.'},
+{id:'sabara',n:'Sea Horror Homo Sabara',t:'Human',a:'a4',lv:39,q:'Obtain Drakodios',w:'Virga Island',d:'from 8/18',aff:{},parts:[['Head','Electric','wk']],sk:[['Random Strike','Physical','Weaker with its legs destroyed.'],['Regrowing legs','Special','The four legs grow back; while they are down the head takes double damage.',1]],tip:'Break all four legs with multi-target attacks, then burst the head with Electric.'},
+{id:'alento',n:'Treebeast Alento',t:'Beast',a:'a4',lv:40,q:'Obtain Drakodios',w:'Dragon Temple gate',d:'from 8/18',aff:{Fire:'wk',Ice:'rs',Electric:'rs',Wind:'rs',Light:'rs',Dark:'rs'},sk:[['Soul Cry','Special','If the fight drags on it gains two extra turns.'],['Concentrate','Support','Raises its next attack.'],['Pollent Attack','Party-wide','Hits the whole party.']],tip:'Bombard it with Fire and finish it before Soul Cry.'},
+{id:'malvirta',n:'Malvirta Drako Eht',t:'Dragon',a:'a4',lv:50,q:'Obtain Drakodios',w:'Dragon Temple',d:'by 9/5',aff:{Light:'rs',Dark:'rs'},parts:[['Homo Margo, its rider','Wind','wk']],sk:[['Heavy blows','Physical','The dragon does all the attacking.',1],['Plundering Life','Recovery','Margo drains the dragon\'s HP to heal itself.']],tip:'Both must fall. Kill Margo first with Wind, then wear the dragon down with buffs and debuffs.'},
+{id:'margo',n:'Homo Margo',t:'Human',a:'a4',lv:50,q:'Eliminate Virga Island\'s Threat',w:'Virga Island',d:'by 9/5',aff:{},sk:[['Reversal Prayer','Special','Blocks every element but one. Aura: blue, Fire hits; red, Ice; purple, Wind; green, Electric. Recast every two turns.'],['Clears debuffs','Support','Removes its debuffs and your buffs.',1]],tip:'Watch the aura, carry several elements, and lean on Almighty skills and the Masked Dancer\'s weakness-making Synthesis. Below half HP Gallica can hold the aura in place.'},
+{id:'louis',n:'Louis Guiabern',t:'Person',a:'a5',lv:55,q:'Main story',w:'Montario Opera House',d:'9/10',aff:{},sk:[['Royal Coercion','Debuff','Lowers the protagonist\'s Attack and Defence.'],['Targets the protagonist','Special','Nearly all his attacks go to the protagonist.',1]],tip:'Make the protagonist a support (Vidyartha, healing). Junah\'s Sable Dance gives Louis a Dark weakness for Heismay\'s Assassinate and Godkiller.'},
+{id:'sogne',n:'Sogne the Icebound',t:'Person',a:'a5',lv:52,q:'Save the Prince from Death\'s Curse',w:'Everfrost Forest',d:'mid-September',aff:{Fire:'wk'},sk:[['Icy Breath','Ice','Inflicts Frostbite: lower attack and no Synthesis skills.'],['Quartz Wall','Support','Rella shields Sogne, cancelling the Fire weakness in the first half.']],tip:'Use Soulblade Rider (Almighty) while Rella stands; once she falls, burn Sogne with Fire. Cure Frostbite quickly.'},
+{id:'mzorba',n:'Melancholia Zorba',t:'Human',a:'fin',lv:74,q:'Skybound Avatar Conquest',w:'Skybound Avatar',d:'by 10/25',aff:{},sk:[['Defense Form','Special','Resists every element and physical type; buffs himself and strips your buffs.',1],['Offense Form','Special','No resistances, but he attacks hard.',1],['Soul Scream','Special','On transforming he takes four extra turns.']],tip:'Royal Masked Dancer skills and the Prince\'s Almighty Royal Slash get through the Defense Form; be at full HP and guarding when he transforms.'},
+{id:'dgorleo',n:'Diabolus Gorleo',t:'Diabolus · optional',a:'fin',lv:77,q:'Save the Country',w:'Tyrant\'s Star',d:'10/26',aff:{},parts:[['Wings and legs','Wind','wk']],sk:[['Regrows its apples','Recovery','Keeps growing the apples it heals with.',1]],tip:'Hero\'s Cry for four more turn icons, party-wide Wind, and finish fast. Guards a Melancholia Crystal.'},
+{id:'davades',n:'Diabolus Avades',t:'Diabolus · optional',a:'fin',lv:77,q:'Save the Country',w:'Tyrant\'s Star',d:'10/26',aff:{Fire:'rs',Ice:'rs',Electric:'rs',Wind:'rs',Light:'rs',Dark:'rs'},parts:[['Hands','Fire','wk'],['Hands','Ice','nu'],['Shell','Strike','wk']],sk:[['Shell repair','Recovery','As before, the hands rebuild the shell.',1]],tip:'Ruin\'s Flameflower hits both hands; Royal Slash and Royal Sword for damage.'},
+{id:'dbutera',n:'Diabolus Butera',t:'Diabolus · optional',a:'fin',lv:77,q:'Save the Country',w:'Tyrant\'s Star',d:'10/26',aff:{Ice:'wk'},sk:[['A tougher Butera','Physical','The same worm, far stronger.',1]],tip:'Blizzaton and Summon Fairy (Modified); Vidyartha first.'},
+{id:'djaluzo',n:'Diabolus Jaluzo',t:'Diabolus · optional',a:'fin',lv:77,q:'Save the Country',w:'Tyrant\'s Star',d:'10/26',aff:{},parts:[['Eyes','Pierce','wk'],['Eyes','Slash','rs'],['Eyes','Strike','rs'],['Eyes','Fire','nu'],['Eyes','Ice','nu']],sk:[['Stare','Ailment','Its Daze counter returns.',1]],tip:'Royal Summoner summons and the Prince\'s Royal Sword.'},
+{id:'dsabara',n:'Diabolus Sabara',t:'Diabolus · optional',a:'fin',lv:77,q:'Save the Country',w:'Tyrant\'s Star',d:'10/26',aff:{Electric:'wk'},sk:[['Random Strike','Physical','As before, from its legs.',1]],tip:'Electric for extra turns: Summon Lizardman is the strongest option.'},
+{id:'dmargo',n:'Diabolus Margo',t:'Diabolus · optional',a:'fin',lv:77,q:'Save the Country',w:'Tyrant\'s Star',d:'10/26',aff:{},sk:[['Reversal Prayer','Special','Changes its affinity; the aura shows which element connects.']],tip:'Never hit it with the element its aura shows; Almighty skills and Royal Sword.'},
+{id:'alouis',n:'Archdemon Louis Charadrius',t:'Archdemon',a:'fin',lv:80,q:'Save the Country',w:'Tyrant\'s Star',d:'10/26',aff:{},sk:[['Anxiety Convergence','Charged','Charged at the end of the first round; can wipe the party unless you break the charge.'],['Targets the protagonist','Special','Focuses on the Prince.',1]],tip:'Buff and debuff (Vidyartha) at once, give him a one-time Fire weakness with Hellfire Dance, then use Hero\'s Cry at the start of round two to interrupt the charge.'},
+{id:'more',n:'More',t:'Author',a:'fin',lv:70,q:'Save the Country',w:'Akademeia',d:'10/26',aff:{},sk:[['A gentle test','Special','His attacks are not strong and he has no resistances.',1]],tip:'Hero\'s Cry and Hero\'s Proving, then keep attacking.'},
+{id:'destroyer',n:'Destroyer Charadrius',t:'Final boss',a:'fin',lv:82,q:'Save the Country',w:'Tyrant\'s Star',d:'10/26',aff:{},sk:[['Two phases','Special','A long fight in two forms, neither with a weakness.',1],['Clears buffs and debuffs','Support','Removes his debuffs and your buffs.',1],['True power','Special','Leave every Melancholia Crystal intact to face a stronger secret version (trophy “Star Shatterer”).',1]],tip:'Around level 70 or more. Hero\'s Proving and Formation of Vigor, make one-time weaknesses (Sable Dance), and swap tired members out.'}];
+const BI=Object.fromEntries(BOSSES.map(b=>[b.id,b]));
+let bAct='all',bCur='gorleo';
+const bTabs=[['all','All'],...Object.entries(ACTN)];
+$('#bfilters').innerHTML=bTabs.map(([k,v])=>`<button class="btn" data-a="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+const renderRoster=()=>{$('#roster').innerHTML=BOSSES.filter(b=>bAct==='all'||b.a===bAct).map(b=>`<button data-id="${b.id}" aria-pressed="${b.id===bCur}"><img src="${A('b-'+b.id+'-i')}" alt="" loading="lazy">${b.n}<small>${ACTN[b.a]} · Lv ${b.lv}</small></button>`).join('');};
+const renderBoss=id=>{const b=BI[id];bCur=id;
+const shots=[];if(!b.nod)shots.push(['b-'+b.id,'In-game',b.n]);else shots.push(['g-pro-5','In-game',b.n]);
+const ft={gorleo:1,fulquilo:1,mauna:1,grius:1,zorba:1,avades:1,gideaux:1,butera:1,heismay:1,ceiba:1,glechom:1,cabio:1,glodell:1,sabara:1,alento:1,malvirta:1,margo:1,sogne:1,mzorba:1,alouis:1,more:1,destroyer:1};
+if(ft[b.id])shots.push(['b-'+b.id+'-f','Battle',b.n+' in battle']);
+const extra={jaluzo:'g-a2-7',louis:'f-louis',xanth:'g-a3-3'};if(extra[b.id])shots.push([extra[b.id],'Battle',b.n]);
+const aff=EL.map(e=>{const v=b.aff[e];return `<div title="${e}${v?': '+AFFN[v]:''}">${svg(e)}<b class="${v||''}">${v?AFF[v]:'–'}</b></div>`}).join('');
+const affSr=EL.filter(e=>b.aff[e]).map(e=>`${AFFN[b.aff[e]]} ${e}`).join(', ')||'no weaknesses or resistances';
+$('#bpanel').innerHTML=`<div class="bvis"><div class="ring"><img src="${A('b-'+b.id+'-i')}" alt="${b.n}"></div><div class="blv">Lv<b>${b.lv}</b></div>
+<div class="bshots" data-shots>${shots.map(([f,k,c])=>`<button class="shot shot2" data-f="${f}" data-c="${c}" data-k="${k}"><img src="${A(f)}" alt="${c}" loading="lazy"><span class="k">${k}</span></button>`).join('')}</div></div>
+<div class="binfo"><div class="bname"><small>${b.t} · ${ACTN[b.a]}</small><br><h3>${b.n}</h3></div>
+<div class="aff" role="img" aria-label="Affinities: ${affSr}">${aff}</div>
+${b.parts?`<ul class="parts">${b.parts.map(([pt,e,v])=>`<li><b>${pt}</b>: ${AFFN[v]} ${e}</li>`).join('')}</ul>`:''}${b.note?`<ul class="parts"><li><b>${b.note}</b></li></ul>`:''}
+<div class="bsk"><h4 class="lbl">Skill</h4><ul>${b.sk.map(([n,t,x,h],i)=>`<li><button class="${h?'h':''}" data-i="${i}" aria-pressed="${i===0}">${n}<i>${h?'habit · ':''}${t}</i></button></li>`).join('')}</ul><p class="bdesc" aria-live="polite">${b.sk[0][2]}</p></div>
+<dl class="kv"><dt>Quest</dt><dd>${b.q}</dd><dt>Where</dt><dd>${b.w}</dd><dt>When</dt><dd>${b.d}</dd></dl>
+<p class="tip"><b>How to win.</b> ${b.tip}</p></div>`;
+$('#bpanel').querySelectorAll('.bsk button').forEach(btn=>btn.onclick=()=>{$('#bpanel').querySelectorAll('.bsk button').forEach(x=>x.setAttribute('aria-pressed',x===btn));$('#bpanel .bdesc').textContent=b.sk[+btn.dataset.i][2];});
+$('#roster').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.id===id));};
+$('#bfilters').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;bAct=t.dataset.a;$('#bfilters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===t));renderRoster();const f=BOSSES.find(b=>bAct==='all'||b.a===bAct);if(f)renderBoss(f.id);});
+$('#roster').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;renderBoss(t.dataset.id);if(innerWidth<900)$('#bpanel').scrollIntoView({behavior:'smooth'});});
+renderRoster();renderBoss(bCur);
+const goBoss=id=>{bAct='all';$('#bfilters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a==='all'));renderRoster();renderBoss(id);$('#bpanel').scrollIntoView({behavior:'smooth'});};
+
+/* ---------- dungeons (data: Game8 dungeon guides; outlines traced from the in-game maps) ---------- */
+const DUNG=[
+{id:'fort',n:'Northern Border Fort',q:'Prologue',o:'6/3',img:'d-fort',x:'f-fort',b:['gorleo'],fl:[['Northern Border Fort','478839_0']],note:'A burning frontier fortress and the tutorial dungeon. Blue orbs on the ground hold healing items; there are no treasure chests.'},
+{id:'nord',n:'Nord Mines',q:'Prologue',o:'6/4',img:'d-nord',x:'g-pro-6',b:['klinger','fulquilo','mauna'],fl:[['Nord Forest Trail','478847_0'],['Nord Mines','478847_1']],note:'A forest trail, then the mine. Most enemies use Fire, which Seekers are weak to; the greatsword Dragon\'s Indignation waits at the end.'},
+{id:'cathedral',n:'Regalith Grand Cathedral',q:'Necromancer Takedown · Thwart Zorba\'s Plan',o:'6/11',dl:'6/21',img:'d-cathedral',x:'g-a1-5',b:['grius','zorba','avades'],fl:[['Foyer','479565_0'],['Catacombs','479565_1'],['Prayer Chamber','479565_2'],['Servant\'s Chamber','479565_3'],['Altar Chamber','479565_4'],['Reception Chamber','479565_5'],['Royal Portrait Hall','479565_6'],['Sceptre Chamber · Heavenly Staircase','479565_7']],note:'The seat of Sanctism, overrun with undead: bring Light magic. After Grius falls the main doors shut, and the way back in is through the Catacombs.'},
+{id:'belly',n:'Giant Sandworm\'s Belly',q:'Apprehend the Real Kidnapper',o:'7/3',img:'d-belly',x:'g-pro-1',b:['butera'],fl:[['Giant Sandworm\'s Belly','478845_0']],note:'Swallowed by Homo Butera. A 15-minute time limit, stomach acid underfoot and no way back to earlier areas; dodging crosses the acid faster.'},
+{id:'nest',n:'Giant Sandworm\'s Nest',q:'Apprehend the Real Kidnapper',o:'7/3',img:'d-nest',x:'f-desert',b:['butera','heismay'],fl:[['Giant Sandworm\'s Nest','478838_0']],note:'The worm\'s nest in the Tradia Desert, reached after escaping the Belly. Heismay waits at the end: only the real one casts a shadow.'},
+{id:'kriegante',n:'Kriegante Castle',q:'Apprehend the Real Kidnapper',o:'6/28',dl:'7/16',img:'d-kriegante',x:'g-a2-4',b:['jaluzo'],fl:[['Rotting Waterway','479648_0'],['Old Waterway','479648_1'],['Old Reservoir','479648_2'],['Sinner\'s Dungeon','479648_3'],['Underground Passage','479648_4']],note:'Waterways and cells beneath Martira\'s castle. Most enemies are weak to elements; fake chests hide Pyrite Imitecs, and Homo Jaluzo inflicts Daze.'},
+{id:'charadrius',n:'Skyrunner Charadrius',q:'Infiltrate the Charadrius',o:'7/23',dl:'8/12',img:'d-charadrius',x:'g-a3-2',b:['xanth','ceiba','glechom','cabio','glodell'],fl:[['Crew Quarters','480398_0'],['Starboard Corridor','480398_1'],['Port Corridor','480398_2'],['Level 2 Passage','480398_3'],['Front Deck',null]],note:'Louis\'s flying warship. Each officer carries a key; switch Archetypes for each boss, and beat Xanth and Ceiba within three rounds.'},
+{id:'temple',n:'Dragon Temple',q:'Obtain Drakodios',o:'8/18',dl:'9/5',img:'d-temple',x:'g-a4-main',b:['alento','malvirta'],fl:[['Temple Entrance and Corridor','480597_0'],['Labyrinthine Path','480597_1'],['Canopy Chamber','480597_2'],['Drakongrace Shinjuku: A Bounty of Relics','480597_3'],['Drakongrace Shinjuku: Steel Rendezvous','480597_4'],['Drakongrace Shinjuku: Ghost Town of Dreams','480597_5'],['Drakongrace Shinjuku: Moment of Epiphany','480597_6'],['Divine Altar Path','480597_7']],note:'A very long temple, opened by pouring the Potion of Blight (quest “Ancestral Solution”) on the tree at its gate. In the Labyrinthine Path, follow the lit ceiling or the torches that stay lit under Fae Sight.'},
+{id:'opera',n:'Montario Opera House',q:'Main story',o:'9/10',img:'d-opera',x:'f-louis',b:['louis'],fl:[['Montario Opera House','480956_0']],note:'Louis\'s stage in Altabury Heights. Some rooms close behind you as you go, so treasure can be missed.'},
+{id:'avatar',n:'Skybound Avatar',q:'Skybound Avatar Conquest',o:'9/26',dl:'10/25',img:'d-avatar',x:'g-fin-1',b:['mzorba'],mb:['Homo Flaemo','Voidblack Homo Orelon','Grotesque Chimenzahn','Gupdetron','Leogrophon'],fl:[['Front Parlour','481952_0'],['Royal Gardens','481952_1'],['Palace Corridor','481952_2'],['Banquet Hall','481952_3']],note:'The sky palace over Grand Trad, and the endgame: unlock every Royal Archetype first. Once it is cleared you cannot return, so take every chest.'},
+{id:'star',n:'Tyrant\'s Star',q:'Save the Country',o:'10/26',img:'d-star',x:'d-star2',b:['dgorleo','davades','dbutera','djaluzo','dsabara','dmargo','alouis','more','destroyer'],fl:[['Melancholia Threshold','482301_0'],['Melancholia Depths','482301_1']],note:'The final dungeon. Neuras at the entrance restores HP and MP for free. Six Melancholia Crystals are guarded by Diabolus bosses: destroy them to weaken Louis, or leave them all for the secret, stronger Destroyer.'}];
+const ML=[30,31,31,30,31],MS=[6,7,8,9,10];
+const dayN=s=>{const[m,d]=s.split('/').map(Number);let n=0;for(let i=0;i<MS.indexOf(m);i++)n+=ML[i];return n+d-1;};
+const TOT=153;
+$('#dline').innerHTML=`<div class="months">${['June','July','August','September','October'].map(m=>`<span>${m.slice(0,3)}<i>${m.slice(3)}</i></span>`).join('')}</div>`+DUNG.map(d=>{const a=dayN(d.o),z=d.dl?dayN(d.dl):a+2;return `<div class="drow"><a href="#dun-${d.id}">${d.n}</a><div class="trk"><span class="bar${d.dl?'':' open'}" style="left:${a/TOT*100}%;width:${(z-a+1)/TOT*100}%" title="${d.n}: ${d.o}${d.dl?' – '+d.dl:''}"></span></div></div>`}).join('');
+$('#dlist').innerHTML=DUNG.map((d,i)=>{const nf=d.fl.length;return `<article class="dun" id="dun-${d.id}">
+<div class="dban"><img src="${A(d.img)}" alt="${d.n} in the game" loading="lazy"><span class="no">${String(i+1).padStart(2,'0')}</span><h3>${d.n}</h3></div>
+<div class="dbody"><div><div class="dstats"><div><small>Opens</small><b>${d.o}</b></div><div class="${d.dl?'dl':''}"><small>Deadline</small><b>${d.dl||'–'}</b></div><div><small>${nf===1?'Floor':'Floors'}</small><b>${String(nf).padStart(2,'0')}</b></div></div>
+<p><b>${d.q}.</b> ${d.note}</p>
+<div class="bchips">${d.b.map(id=>`<button data-boss="${id}"><img src="${A('b-'+id+'-i')}" alt="">${BI[id].n}</button>`).join('')}${(d.mb||[]).map(n=>`<span>${n}</span>`).join('')}</div>
+<div class="bshots" data-shots style="grid-template-columns:minmax(0,1fr)"><button class="shot shot2" data-f="${d.x}" data-c="${d.n}" data-k="Footage"><img src="${A(d.x)}" alt="${d.n}" loading="lazy"><span class="k">Footage</span></button></div></div>
+<div><h4 class="lbl">The shape</h4><div class="floors" data-shots>${d.fl.map(([fn,m],k)=>m?`<button class="floor shot" data-f="m-${m}" data-c="${d.n}: ${fn}" data-k="Floor ${k+1}"><span class="fn"><b>${k+1}</b>${fn}</span><span class="sh"><img src="${A('m-'+m)}" alt="Outline of ${fn}" loading="lazy"></span></button>`:`<div class="floor none"><span class="fn"><b>${k+1}</b>${fn}</span><span class="sh"><em>Open deck, no map</em></span></div>`).join('')}</div></div></div></article>`}).join('');
+document.querySelectorAll('.dban h3').forEach(capify);
+$('#dlist').addEventListener('click',e=>{const t=e.target.closest('[data-boss]');if(t)goBoss(t.dataset.boss);});
+
 /* footage viewer */
 const lb=document.createElement('dialog');lb.className='lb';lb.innerHTML='<button class="x" aria-label="Close">×</button><img alt=""><div class="lc"><span class="k"></span><span class="c"></span></div><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button>';document.body.appendChild(lb);
 let lbList=[],lbI=0;
 const lbShow=i=>{lbI=(i+lbList.length)%lbList.length;const b=lbList[lbI];lb.querySelector('img').src=A(b.dataset.f);lb.querySelector('img').alt=b.dataset.c;lb.querySelector('.k').textContent=b.dataset.k;lb.querySelector('.c').textContent=b.dataset.c;};
-$('#acts').addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b)return;lbList=[...b.parentNode.querySelectorAll('.shot')];lbShow(lbList.indexOf(b));lb.showModal();});
+document.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b)return;lbList=[...(b.closest('[data-shots]')||b.parentNode).querySelectorAll('.shot')];lbShow(lbList.indexOf(b));lb.showModal();});
 lb.querySelector('.x').onclick=()=>lb.close();lb.querySelector('.pv').onclick=()=>lbShow(lbI-1);lb.querySelector('.nx').onclick=()=>lbShow(lbI+1);
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')lbShow(lbI-1);if(e.key==='ArrowRight')lbShow(lbI+1);});
