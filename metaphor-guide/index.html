@@ -96,6 +96,7 @@ nav.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:1
 .frame .art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 40%),linear-gradient(90deg,rgba(0,0,0,.45),transparent 40%);pointer-events:none}
 .frame .date{position:absolute;left:14px;top:16px;z-index:2;background:var(--ink);color:#555;font:700 clamp(22px,3vw,34px) "Bodoni Moda",serif;padding:2px 26px 2px 14px;clip-path:polygon(10px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
 .frame .ttl{position:absolute;left:18px;right:18px;bottom:12px;z-index:2;font:900 clamp(26px,4vw,48px)/1 "Playfair Display SC",serif;color:#fff;transform:rotate(-3deg);transform-origin:left bottom;text-shadow:0 3px 18px #000}
+.frame .kind{position:absolute;right:14px;top:18px;z-index:2;background:rgba(11,11,13,.85);color:var(--teal2);border:1px solid var(--teal2);font:700 13px Spectral,serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px}
 .frame .cap{padding:16px 22px 20px;border-top:3px solid var(--red)}
 .frame .cap .pl{color:var(--teal2);font-style:italic;margin-bottom:6px}
 .tlctl{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:0 max(5vw,16px);flex-wrap:wrap;position:relative}
@@ -249,7 +250,7 @@ footer ul{columns:2 260px;padding-left:18px}
 </div></section>
 
 <section class="band" id="timeline" style="padding-left:0;padding-right:0">
-<div class="wrap" style="padding:0 max(5vw,16px)"><div class="mt"><div><h2>Timeline<small>The turning points, in official art</small></h2></div></div></div>
+<div class="wrap" style="padding:0 max(5vw,16px)"><div class="mt"><div><h2>Timeline<small>The turning points, in the game's own footage</small></h2></div></div></div>
 <div class="reel" id="reel" tabindex="0" aria-label="Story timeline; use left and right arrow keys"></div>
 <div class="tlctl"><div class="dots" id="dots"></div><div class="tabs"><button class="btn" id="prev">◀ Prev</button><button class="btn" id="next">Next ▶</button></div></div>
 </section>
@@ -302,8 +303,8 @@ footer ul{columns:2 260px;padding-left:18px}
 
 <footer class="band"><div class="wrap">
 <h3 style="color:var(--ink);margin-bottom:10px;font-weight:900">About this guide</h3>
-<p>An unofficial fan guide, not affiliated with ATLUS or SEGA. Metaphor: ReFantazio, its characters and all official artwork © ATLUS / © SEGA; art collected from the official gallery at Creative Uncut. Fonts are open stand-ins for the official ones. The paint textures and map markers were made for this page.</p>
-<p>Sources: <a href="https://game8.co/games/Metaphor-ReFantazio/archives/478501">Game8 100% walkthrough</a>, <a href="https://metaphor.atlus.com/index.html?lang=en">official site</a>, <a href="https://rpg.jp/">official Japanese site</a>, <a href="https://www.creativeuncut.com/art_metaphor-refantazio_a.html">Creative Uncut art gallery</a>, <a href="https://www.eurogamer.net/all-playable-characters-metaphor-refantazio">Eurogamer: playable characters</a>, <a href="https://game8.co/games/Metaphor-ReFantazio/archives/474597">Game8: party members</a>, plus:</p>
+<p>An unofficial fan guide, not affiliated with ATLUS or SEGA. Metaphor: ReFantazio, its characters and all official artwork © ATLUS / © SEGA; art collected from the official gallery at Creative Uncut; timeline and story footage (anime cutscenes, 3D CGI and gameplay) from ATLUS press screenshots archived by Gematsu and the official Japanese site. Fonts are open stand-ins for the official ones. The paint textures and map markers were made for this page.</p>
+<p>Sources: <a href="https://game8.co/games/Metaphor-ReFantazio/archives/478501">Game8 100% walkthrough</a>, <a href="https://metaphor.atlus.com/index.html?lang=en">official site</a>, <a href="https://rpg.jp/story/">official Japanese site</a>, <a href="https://www.creativeuncut.com/art_metaphor-refantazio_a.html">Creative Uncut art gallery</a>, <a href="https://www.gematsu.com/games/metaphor-refantazio">Gematsu screenshot galleries</a>, <a href="https://game8.co/games/Metaphor-ReFantazio/archives/478341">Game8 calendar guide</a>, <a href="https://www.eurogamer.net/all-playable-characters-metaphor-refantazio">Eurogamer: playable characters</a>, <a href="https://game8.co/games/Metaphor-ReFantazio/archives/474597">Game8: party members</a>, plus:</p>
 <ul>
 <li><a href="https://megamitensei.fandom.com/wiki/Calendar/Metaphor:_ReFantazio">Megami Tensei Wiki: calendar</a></li>
 <li><a href="https://megamitensei.fandom.com/wiki/List_of_bad_endings">Megami Tensei Wiki: bad endings</a></li>
@@ -323,23 +324,23 @@ const A=(f)=>'art/'+f+'.webp';
 const TRIBES=[['Elda','branded “tainted” by Sanctism'],['Clemar','horned; the largest tribe'],['Roussainte','long, pointed ears'],['Eugief','bat-like, wings on the arms'],['Mustari','a third eye'],['Paripus','beast-like ears'],['Ishkia',''],['Nidia',''],['Rhoag','']];
 
 const ACTS=[
-{t:'Prologue: the road to the capital',w:'6/2 – 6/6',p:'Northern Border Fort · Akademeia · Nord Mines',img:'s-akademeia',ev:[
+{t:'Prologue: the road to the capital',w:'6/2 – 6/6',p:'Northern Border Fort · Akademeia · Nord Mines',img:'f-prologue',ev:[
 ['Years ago','The Prince of Euchronia, the protagonist\'s childhood friend, is struck by a deadly curse. The kingdom believes him dead.'],
 ['Before','King Hythlodaeus V is assassinated. General Louis Guiabern is the man the resistance blames.'],
 ['6/2','The protagonist, an Elda boy, and the fairy Gallica ride toward Grand Trad to kill Louis, the only way they know to break the curse.'],
 ['6/2 – 5','At the Northern Border Fort the Human Gorleo attacks; the young Clemar lord Strohl joins. In a dream Will first reaches Akademeia and its keeper, the author More.'],
 ['6/6','Grius, Maria\'s father and a resistance veteran, joins in the Nord Mines. Will awakens his Archetype, the Seeker; the Warrior and Mage trees open, and a sleeping dragon guards the Dragon\'s Indignation greatsword.']]},
-{t:'Act I: the royal funeral',w:'6/9 – 6/21',p:'Grand Trad · Regalith Grand Cathedral',img:'s-tournament',ev:[
+{t:'Act I: the royal funeral',w:'6/9 – 6/21',p:'Grand Trad · Regalith Grand Cathedral',img:'f-friends',ev:[
 ['6/11','The plot to kill Louis at the funeral collapses. Grius falls, and the party must face his reanimated body. Hulkenberg, the Prince\'s sworn knight, joins; the Knight and Healer trees open.'],
 ['6/11','The Royal Magic awakens: the King\'s Rock rises over the capital and declares the Royal Tournament. Whoever holds the most support of the people when it ends will be king. Louis, Sanctifex Forden and a crowd of hopefuls enter; so does the protagonist.'],
 ['6/12','Main quest “Necromancer Takedown”: Louis\'s agent Zorba seizes the cathedral to raise a giant corpse and steal the Royal Sceptre, the “Day of Calamity”.'],
 ['By 6/21','The party clears the Regalith Grand Cathedral, defeats the Human Avades, and stops Zorba. The Brawler and Merchant trees open through Catherina and Brigitta.']]},
-{t:'Act II: the kidnapper of Martira',w:'6/24 – 7/16',p:'Martira, the Old Castle Town · Great Sandworm Nest · Kriegante Castle',img:'h-butera',cut:1,ev:[
+{t:'Act II: the kidnapper of Martira',w:'6/24 – 7/16',p:'Martira, the Old Castle Town · Great Sandworm Nest · Kriegante Castle',img:'f-heismay',ev:[
 ['6/24','The Gauntlet Runner carries the party to Martira, where children have vanished and a rogue knight is blamed.'],
 ['7/1 – 4','Inside the Great Sandworm Nest and its belly they defeat Greatworm Homo Butera and duel Heismay himself, an Eugief former royal knight. He was framed; he joins, and the Thief tree opens.'],
 ['7/5','Main quest “Apprehend the Real Kidnapper”. Neuras is found in Komero village and Alonzo in Martira.'],
 ['By 7/16','Kriegante Castle reveals the truth: the town\'s own sanctoress, Joanna, was behind the kidnappings. Bardon of Martira becomes a follower.']]},
-{t:'Act III: the soirée',w:'7/20 – 8/13',p:'Port Brilehaven · Forsaken Tower · Skyrunner Charadrius',img:'c-junah',cut:1,ev:[
+{t:'Act III: the soirée',w:'7/20 – 8/13',p:'Port Brilehaven · Forsaken Tower · Skyrunner Charadrius',img:'f-glodell',ev:[
 ['7/20','At Port Brilehaven the party begins “Infiltrate the Charadrius”: board Louis\'s flying warship and steal the key to his private chambers.'],
 ['Early Aug','The Skyrunner Charadrius is cleared. Junah, the Church\'s famous prima donna, is secretly a spy hunting the same secret; once enslaved, she was adopted by the family of the saint Rella.'],
 ['8/13','At Louis\'s soirée Glodell takes Junah hostage. Freed, she awakens the Masked Dancer and joins. The party sails for Virga Island and fights the sea horror Homo Sabara.']]},
@@ -347,15 +348,15 @@ const ACTS=[
 ['8/18','On Virga Island, home of the Mustari, the main quest “Obtain Drakodios” begins: find the legendary dragon lance.'],
 ['8/29','The suggested day to clear the Dragon Temple. The young priestess Eupha\'s mask breaks as she faces the truth of her island\'s faith; she awakens the Summoner and joins.'],
 ['Early Sept','Her bond opens after “The Trial of Malnova” in the Land of Ceremony, and the island celebrates the Dragon God\'s Bonfire Festival.']]},
-{t:'Act V: blood at the opera',w:'9/9 – 9/16',p:'Altabury Heights · Montario Opera House · Royal Academy Ruins',img:'p-basilio',cut:1,ev:[
+{t:'Act V: blood at the opera',w:'9/9 – 9/16',p:'Altabury Heights · Montario Opera House · Royal Academy Ruins',img:'f-louis',ev:[
 ['Saint\'s Day','At the Montario Opera House Louis assassinates Sanctifex Forden and kills his own lieutenant, Fidelio Magnus. The party challenges Louis directly.'],
 ['Mid-Sept','Fidelio\'s brother Basilio turns on Louis, awakens the Berserker and joins. Drakodios is finally in hand.'],
 ['Mid-Sept','In the Royal Academy Ruins the party defeats Sogne the Icebound and completes “Save the Prince from Death\'s Curse”. The quest “Prepare for the Final Battle” begins.'],
 ['After','Louis\'s secret comes out: he is an Elda posing as a Clemar, scarred by the burning of the Elda sanctum. He plans to use the Royal Sceptre to turn every person into a Human.']]},
-{t:'Act VI: the truth of the Prince',w:'9/24 – 9/30',p:'Ancient Eldan Sanctum',img:'s-prince',ev:[
+{t:'Act VI: the truth of the Prince',w:'9/24 – 9/30',p:'Ancient Eldan Sanctum',img:'f-prince-bier',ev:[
 ['9/24','In the Ancient Eldan Sanctum the party finds the Prince\'s lifeless body and fights Louis.'],
 ['9/24','A voice reveals the truth: the protagonist was born from the dying Prince\'s own soul, a living Archetype carrying memories that were never his. Accepting it awakens the Prince archetype; refusing it ends the story.']]},
-{t:'Finale: the sky and the star',w:'9/26 – 10/26',p:'Skybound Avatar · Tyrant\'s Star',img:'s-key-art',ev:[
+{t:'Finale: the sky and the star',w:'9/26 – 10/26',p:'Skybound Avatar · Tyrant\'s Star',img:'f-star',ev:[
 ['9/26','“Skybound Avatar Conquest” begins. Inside: Voidblack Homo Orelons, Grotesque Chimenzahn, Leogrophon, Gupdetron and a returned Melancholia Zorba. Clear it by 10/25.'],
 ['10/26','Point of no return: the Tyrant\'s Star. The Diabolus forms of old foes (Avades, Butera, Jaluzo, Sabara, Margo, Gorleo), then Archdemon Louis Charadrius.'],
 ['10/26','More, revealed as a younger Hythlodaeus and author of the utopian novel, asks whether a fantasy can ever be more than fiction, and must be faced too, before the Destroyer Charadrius.'],
@@ -363,26 +364,26 @@ const ACTS=[
 ];
 
 const EVENTS=[
-{d:'Years ago',t:'The cursed Prince',p:'A hidden sanctum',img:'s-prince-thorns',x:'Thorns bind the heir to the throne in a sleep like death.'},
-{d:'Before',t:'A king murdered',p:'Grand Trad',img:'c-louis',cut:1,red:1,x:'Hythlodaeus V is assassinated. Every rumour names General Louis Guiabern.'},
-{d:'6/2',t:'The border fort',p:'Northern Border Fort',img:'h-gorleo',cut:1,x:'The Human Gorleo tears through the fort. Strohl joins the journey.'},
-{d:'6/2 – 5',t:'A library outside time',p:'Akademeia',img:'s-akademeia',x:'In dreams, the author More shows the protagonist a novel of a world without hatred.'},
-{d:'6/6',t:'Awakening',p:'Nord Mines',img:'a-seeker',cut:1,red:1,x:'Facing his fear, the protagonist awakens the Seeker. Grius fights beside him.'},
-{d:'6/11',t:'The Royal Tournament',p:'Grand Trad',img:'s-tournament',x:'The Royal Magic proclaims the race for the throne; the people will choose.'},
-{d:'6/11',t:'Grius falls',p:'The royal funeral',img:'c-grius',cut:1,red:1,x:'The assassination plot fails. The party must face their friend\'s risen corpse.'},
-{d:'6/21',t:'Day of Calamity averted',p:'Regalith Grand Cathedral',img:'h-avades',cut:1,x:'Zorba\'s plan dies with the Human Avades.'},
-{d:'7/1 – 4',t:'The great sandworm',p:'Great Sandworm Nest',img:'h-butera',cut:1,red:1,x:'Inside the beast, the party defeats Homo Butera and meets Heismay blade to blade.'},
-{d:'7/16',t:'The real kidnapper',p:'Kriegante Castle, Martira',img:'c-heismay',cut:1,x:'Heismay\'s name is cleared. Sanctoress Joanna is exposed.'},
-{d:'Early Aug',t:'Aboard the Charadrius',p:'Skyrunner Charadrius',img:'c-glodell',cut:1,red:1,x:'The party slips into Louis\'s warship. Glodell is waiting.'},
-{d:'8/13',t:'The soirée',p:'Port Brilehaven',img:'c-junah',cut:1,x:'Junah, freed from Glodell, dances into battle as the Masked Dancer.'},
-{d:'8/29',t:'The dragon temple',p:'Virga Island',img:'c-eupha',cut:1,red:1,x:'Eupha\'s mask breaks. The way to Drakodios opens.'},
-{d:'Saint\'s Day',t:'Blood at the opera',p:'Montario Opera House',img:'c-basilio',cut:1,x:'Louis kills Forden and Fidelio. Basilio turns his blade on his master.'},
-{d:'Mid-Sept',t:'Save the Prince',p:'Royal Academy Ruins',img:'s-prince',x:'Sogne the Icebound falls. The curse begins to give way.'},
-{d:'9/24',t:'Born of the Prince',p:'Ancient Eldan Sanctum',img:'c-will',cut:1,red:1,x:'The truth: the protagonist is the Prince\'s own soul given form. He awakens the Prince.'},
-{d:'9/26',t:'The Skybound Avatar',p:'Above Grand Trad',img:'s-capital',x:'The last ascent begins. One month remains.'},
-{d:'10/26',t:'The Tyrant\'s Star',p:'The heavens',img:'s-key-art',x:'Archdemon Louis Charadrius, More, and the Destroyer Charadrius.'},
-{d:'10/26',t:'More\'s question',p:'Akademeia',img:'c-more',cut:1,red:1,x:'Can a fantasy ever be more than fiction? The protagonist answers.'},
-{d:'Epilogue',t:'Long live the king',p:'Grand Trad',img:'p-will',cut:1,x:'The King\'s Rock shows one face. A new Euchronia begins.'}
+{d:'Years ago',t:'The cursed Prince',p:'A hidden sanctum',img:'f-prince-thorns',k:'Anime cutscene',x:'Thorns bind the heir to the throne in a sleep like death.'},
+{d:'Before',t:'A king murdered',p:'Grand Trad',img:'f-king',k:'Anime cutscene',x:'King Hythlodaeus V is assassinated. Every rumour names General Louis Guiabern.'},
+{d:'6/2',t:'The border fort',p:'Northern Border Fort',img:'f-fort',k:'3D CGI',x:'A Human tears through the burning fort. Strohl joins the journey.'},
+{d:'6/2 – 5',t:'A library outside time',p:'Akademeia',img:'f-akademeia',k:'In-game',x:'In dreams, the author More shows the protagonist a novel of a world without hatred.'},
+{d:'6/6',t:'Awakening',p:'Nord Mines',img:'f-awaken',k:'Anime cutscene',x:'Facing his fear, the protagonist awakens the Seeker. Grius fights beside him.'},
+{d:'6/11',t:'The Royal Tournament',p:'Grand Trad',img:'f-kings-rock',k:'3D CGI',x:'The King\'s Rock rises over the funeral crowd. The Royal Magic proclaims the race for the throne.'},
+{d:'6/11',t:'Grius falls',p:'The royal funeral',img:'f-grius',k:'Anime cutscene',x:'The assassination plot fails. The party must face their friend\'s risen corpse.'},
+{d:'6/21',t:'Day of Calamity averted',p:'Regalith Grand Cathedral',img:'f-avades',k:'Gameplay',x:'Zorba\'s plan dies with the Human Avades.'},
+{d:'7/1 – 4',t:'The great sandworm',p:'Tradia Desert',img:'f-desert',k:'Gameplay',x:'Across the desert to the Sandworm Nest, where the party defeats Homo Butera and meets Heismay blade to blade.'},
+{d:'7/16',t:'The real kidnapper',p:'Kriegante Castle, Martira',img:'f-heismay',k:'Anime cutscene',x:'Heismay\'s name is cleared. Sanctoress Joanna is exposed.'},
+{d:'Early Aug',t:'Aboard the Charadrius',p:'Skyrunner Charadrius',img:'f-glodell',k:'Anime cutscene',x:'The party slips into Louis\'s warship. Glodell is waiting.'},
+{d:'8/13',t:'The soirée',p:'Port Brilehaven',img:'c-junah',cut:1,k:'Official art',x:'Junah, freed from Glodell, dances into battle as the Masked Dancer.'},
+{d:'8/29',t:'The dragon temple',p:'Virga Island',img:'c-eupha',cut:1,red:1,k:'Official art',x:'Eupha\'s mask breaks. The way to Drakodios opens.'},
+{d:'Saint\'s Day',t:'Blood at the opera',p:'Montario Opera House',img:'f-louis',k:'Anime cutscene',x:'Louis kills Forden and Fidelio. Basilio turns his blade on his master.'},
+{d:'Mid-Sept',t:'Save the Prince',p:'Royal Academy Ruins',img:'f-prince-bier',k:'Cutscene',x:'Sogne the Icebound falls. The curse begins to give way.'},
+{d:'9/24',t:'Born of the Prince',p:'Ancient Eldan Sanctum',img:'f-will',k:'Anime cutscene',x:'The truth: the protagonist is the Prince\'s own soul given form. He awakens the Prince.'},
+{d:'9/26',t:'The Skybound Avatar',p:'Above Grand Trad',img:'f-capital',k:'3D CGI',x:'The last ascent begins. One month remains.'},
+{d:'10/26',t:'The Tyrant\'s Star',p:'The heavens',img:'f-star',k:'3D CGI',x:'Archdemon Louis Charadrius, More, and the Destroyer Charadrius.'},
+{d:'10/26',t:'More\'s question',p:'Akademeia',img:'c-more',cut:1,red:1,k:'Official art',x:'Can a fantasy ever be more than fiction? The protagonist answers.'},
+{d:'Epilogue',t:'Long live the king',p:'Grand Trad',img:'f-will-gallica',k:'Anime cutscene',x:'The King\'s Rock shows one face. A new Euchronia begins.'}
 ];
 
 const CHARS=[
@@ -544,24 +545,24 @@ const MONTHS=[[6,'June'],[7,'July'],[8,'August'],[9,'September'],[10,'October']]
 /* map positions are given on the reference grid of the labelled overworld map, then projected onto the official map */
 const P=(sx,sy)=>[Math.round(102+.482*sx-40),Math.round(235+.486*sy-180)];
 const PLACES=[
-{id:'grandtrad',n:'Grand Trad',k:'city',s:[745,380],img:'s-capital',reg:'The Royal Capital, heart of the kingdom',d:'Your base: the Regalith Grand Cathedral, the Mausoleum, Sunlumeo Street\'s shops and the Hushed Honeybee Inn.',m:'Followers here: Maria, Brigitta, Catherina.',date:'6/11'},
+{id:'grandtrad',n:'Grand Trad',k:'city',s:[745,380],img:'f-kings-rock',reg:'The Royal Capital, heart of the kingdom',d:'Your base: the Regalith Grand Cathedral, the Mausoleum, Sunlumeo Street\'s shops and the Hushed Honeybee Inn.',m:'Followers here: Maria, Brigitta, Catherina.',date:'6/11'},
 {id:'martira',n:'Martira',k:'city',s:[630,620],img:'h-butera',cut:1,reg:'The Old Castle Town, south of the capital',d:'A humble town of larva cuisine and warm hospitality, haunted in summer by vanishing children.',m:'Followers: Bardon, Alonzo. Kriegante Castle is the chapter\'s dungeon.',date:'6/24'},
 {id:'brilehaven',n:'Port Brilehaven',k:'city',s:[400,1080],img:'c-junah',cut:1,reg:'A great port on the south-west coast',d:'Trading port, Coliseum town (from 8/9) and scene of Louis\'s soirée.',m:'Party: Junah joins here on 8/13.',date:'7/20'},
 {id:'altabury',n:'Altabury Heights',k:'city',s:[1240,800],img:'c-basilio',cut:1,reg:'Principality of Montario, the eastern highlands',d:'A highland city of the Church, home of the Montario Opera House.',m:'Party: Basilio joins. Malva lies to the south.',date:'9/9'},
 {id:'virga',n:'Virga Island (Eht Ria)',k:'city',s:[760,1220],img:'c-eupha',cut:1,reg:'Malnova Archipelago, in the inner sea',d:'Island home of the Mustari and the dragon faith.',m:'Party: Eupha joins. Main quest “Obtain Drakodios”.',date:'8/18'},
-{id:'fort',n:'Northern Border Fort',k:'story',s:[500,230],img:'h-gorleo',cut:1,reg:'The northern frontier',d:'The first dungeon, on the road to the capital.',m:'Boss: the Human Gorleo. Strohl joins.',date:'6/2'},
+{id:'fort',n:'Northern Border Fort',k:'story',s:[500,230],img:'f-fort',reg:'The northern frontier',d:'The first dungeon, on the road to the capital.',m:'Boss: the Human Gorleo. Strohl joins.',date:'6/2'},
 {id:'nord',n:'Nord Mines',k:'story',s:[490,310],img:'a-seeker',cut:1,reg:'North of the capital',d:'Old tunnels where the protagonist awakens the Seeker.',m:'Boss: Captain Klinger; a sleeping dragon guards a greatsword.',date:'6/6'},
-{id:'cathedral',n:'Regalith Grand Cathedral',k:'story',s:[800,320],img:'h-avades',cut:1,reg:'Grand Trad',d:'Seat of Sanctism, seized by Zorba for the Day of Calamity.',m:'Boss: the Human Avades. Window 6/12 – 6/21.',date:'6/21'},
-{id:'sandworm',n:'Great Sandworm Nest',k:'story',s:[590,520],img:'h-butera',cut:1,reg:'Tradia Desert, north of Martira',d:'A living cavern inside a colossal worm; its belly is a second dungeon.',m:'Boss: Greatworm Homo Butera. Heismay joins.',date:'7/1'},
+{id:'cathedral',n:'Regalith Grand Cathedral',k:'story',s:[800,320],img:'f-avades',reg:'Grand Trad',d:'Seat of Sanctism, seized by Zorba for the Day of Calamity.',m:'Boss: the Human Avades. Window 6/12 – 6/21.',date:'6/21'},
+{id:'sandworm',n:'Great Sandworm Nest',k:'story',s:[590,520],img:'f-desert',reg:'Tradia Desert, north of Martira',d:'A living cavern inside a colossal worm; its belly is a second dungeon.',m:'Boss: Greatworm Homo Butera. Heismay joins.',date:'7/1'},
 {id:'kriegante',n:'Kriegante Castle',k:'story',s:[560,600],img:'s-battle',reg:'Martira',d:'The Martira chapter\'s castle dungeon, where the real kidnapper hides.',m:'Main quest “Apprehend the Real Kidnapper”. Window 7/5 – 7/16.',date:'7/16'},
-{id:'charadrius',n:'Skyrunner Charadrius',k:'story',s:[470,1020],img:'c-glodell',cut:1,reg:'Airborne over Brilehaven',d:'Louis\'s flying warship.',m:'Boss: Glodell. Window 7/20 – 8/12.',date:'8/12'},
+{id:'charadrius',n:'Skyrunner Charadrius',k:'story',s:[470,1020],img:'f-glodell',reg:'Airborne over Brilehaven',d:'Louis\'s flying warship.',m:'Boss: Glodell. Window 7/20 – 8/12.',date:'8/12'},
 {id:'dragon',n:'Dragon Temple',k:'story',s:[710,945],img:'c-eupha',cut:1,reg:'Malnova Archipelago',d:'The temple of the dragon god and the lance Drakodios.',m:'Eupha joins. Later home to the Elegy of the Soul.',date:'8/29'},
 {id:'opera',n:'Montario Opera House',k:'story',s:[1300,760],img:'c-basilio',cut:1,reg:'Altabury Heights',d:'Scene of the Saint\'s Day assassinations.',m:'Louis kills Forden and Fidelio here.',date:'9/11'},
 {id:'academy',n:'Royal Academy Ruins',k:'story',s:[1000,140],img:'s-prince',reg:'The far north-east',d:'Ruins of the royal mage academy.',m:'Boss: Sogne the Icebound. Completes “Save the Prince from Death\'s Curse”.',date:'9/16'},
-{id:'sanctum',n:'Ancient Eldan Sanctum',k:'story',s:[250,380],img:'s-prince-thorns',reg:'The western forests',d:'The hidden holy place of the Elda, where the Prince lies.',m:'9/24. Refusing the truth here leads to a bad ending.',date:'9/24'},
-{id:'avatar',n:'Skybound Avatar',k:'sky',s:[640,40],img:'s-capital',reg:'Above Grand Trad',d:'The king\'s colossal avatar, now a fortress in the sky.',m:'Window 9/26 – 10/25. Bosses include Melancholia Zorba.',date:'10/25'},
-{id:'star',n:'Tyrant\'s Star',k:'sky',s:[1250,40],img:'s-key-art',reg:'The heavens',d:'The final dungeon.',m:'10/26: Diabolus foes, Archdemon Louis Charadrius, More, Destroyer Charadrius.',date:'10/26'},
-{id:'akademeia',n:'Akademeia',k:'sky',s:[150,40],img:'s-akademeia',reg:'Beyond the world, in dreams',d:'More\'s library outside time, where archetypes are learned.',m:'Bond: More.',date:'6/5'},
+{id:'sanctum',n:'Ancient Eldan Sanctum',k:'story',s:[250,380],img:'f-prince-thorns',reg:'The western forests',d:'The hidden holy place of the Elda, where the Prince lies.',m:'9/24. Refusing the truth here leads to a bad ending.',date:'9/24'},
+{id:'avatar',n:'Skybound Avatar',k:'sky',s:[640,40],img:'f-capital',reg:'Above Grand Trad',d:'The king\'s colossal avatar, now a fortress in the sky.',m:'Window 9/26 – 10/25. Bosses include Melancholia Zorba.',date:'10/25'},
+{id:'star',n:'Tyrant\'s Star',k:'sky',s:[1250,40],img:'f-star',reg:'The heavens',d:'The final dungeon.',m:'10/26: Diabolus foes, Archdemon Louis Charadrius, More, Destroyer Charadrius.',date:'10/26'},
+{id:'akademeia',n:'Akademeia',k:'sky',s:[150,40],img:'f-akademeia',reg:'Beyond the world, in dreams',d:'More\'s library outside time, where archetypes are learned.',m:'Bond: More.',date:'6/5'},
 {id:'forsaken',n:'Forsaken Tower',k:'side',s:[180,600],reg:'The western wilds',d:'Reached through Gracia Forest in early August.',m:'Post-game: Devourer of Nations.'},
 {id:'insolence',n:'Tower of Insolence',k:'side',s:[1160,610],reg:'The eastern autumn woods',d:'A tower dungeon explored in September.',m:'Boss: Ziocropos. Later: Devourer of Stars.'},
 {id:'spire',n:'Spire of Blind Faith',k:'side',s:[790,1380],reg:'Southern isle',d:'Climbed from Virga Island in late August.',m:'Later: Devourer of Flames.'},
@@ -606,7 +607,7 @@ $('#acts').innerHTML=ACTS.map(a=>`<article class="act"><div class="ph"><img clas
 
 /* timeline */
 const reel=$('#reel');
-reel.innerHTML=EVENTS.map((e,i)=>`<article class="frame" data-i="${i}"><div class="art${e.red?' redbg':''}"><img class="${e.cut?'cut':''}" src="${A(e.img)}" alt="${e.t}" loading="lazy"><span class="date">${e.d}</span><div class="ttl">${e.t}</div></div><div class="cap"><div class="pl">${e.p}</div><p>${e.x}</p></div></article>`).join('');
+reel.innerHTML=EVENTS.map((e,i)=>`<article class="frame" data-i="${i}"><div class="art${e.red?' redbg':''}"><img class="${e.cut?'cut':''}" src="${A(e.img)}" alt="${e.t}" loading="lazy"><span class="date">${e.d}</span><span class="kind">${e.k}</span><div class="ttl">${e.t}</div></div><div class="cap"><div class="pl">${e.p}</div><p>${e.x}</p></div></article>`).join('');
 $('#dots').innerHTML=EVENTS.map((e,i)=>`<button data-i="${i}" aria-label="Go to ${e.t}">${i+1}</button>`).join('');
 const frames=[...reel.querySelectorAll('.frame')];let cur=0;
 const rm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
