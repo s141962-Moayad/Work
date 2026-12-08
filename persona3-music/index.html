@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Hour Radio</title>
+<meta name="description" content="A fan-made music player for popular Persona 3 and Persona 3 Reload soundtracks, styled after the Reload menus. Plays tracks from YouTube and shows lyrics from LRCLIB with a live translation into Arabic, English, Japanese and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,700;1,800;1,900&family=Barlow:wght@400;500;600&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a fan site for a game soundtrack, loud and cool like the game's own menus
+   IDEA the Persona 3 Reload pause menu: slanted blue panels, giant italic labels, the moon and date HUD
+   PICTURE the now-playing deck: tilted title over a full moon, player, and the lyric sheet with its translation
+   COLOUR deep sea navy ground, aqua cyan accent, white ink; Dark Hour (00:00) turns it sickly green
+   TYPE Barlow Condensed italic 800 for display, Barlow for text, Noto Sans JP / Arabic for lyrics
+   LAYOUT laptop: track menu left (38%), deck right; phone: title, deck, then the menu */
+:root{--deep:#050d2e;--navy:#0a1f5c;--blue:#1446b8;--cyan:#2be6ff;--aqua:#a6f5ff;--ink:#f4fbff;--mute:#9fb6e6;--line:rgba(43,230,255,.28);--panel:rgba(6,18,64,.72);color-scheme:dark}
+:root.dark-hour{--deep:#041a10;--navy:#0b2e1c;--blue:#1d6b3a;--cyan:#7dff9a;--aqua:#c8ffd2;--mute:#9cc9a8;--line:rgba(125,255,154,.3);--panel:rgba(4,30,16,.75)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--deep);color:var(--ink);font:16px/1.55 Barlow,"Noto Sans JP","Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--aqua)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.sea{position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 85% 10%,var(--blue) 0%,var(--navy) 38%,var(--deep) 78%);overflow:hidden}
+.sea::before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(-12deg,transparent 0 46px,rgba(166,245,255,.05) 46px 48px);transform:skewY(-4deg)}
+.moon-bg{position:absolute;width:min(70vw,760px);aspect-ratio:1;right:-14vw;top:-10vw;border-radius:50%;background:radial-gradient(circle at 38% 38%,rgba(255,255,255,.35),rgba(166,245,255,.12) 45%,transparent 70%);filter:blur(1px)}
+.bubble{position:absolute;bottom:-40px;border-radius:50%;border:1.5px solid rgba(166,245,255,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),transparent 60%);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) translateX(30px)}}
+@media(prefers-reduced-motion:reduce){.bubble{animation:none;display:none}}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px max(4vw,16px) 0;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand b{font:italic 900 clamp(40px,6vw,72px)/.9 "Barlow Condensed",sans-serif;letter-spacing:-.02em;transform:skewX(-6deg);text-shadow:4px 4px 0 var(--blue)}
+.brand b span{color:var(--cyan)}
+.brand small{font-size:15px;color:var(--mute);margin-top:8px}
+.hud{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);padding:10px 18px 10px 14px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.hud svg{width:52px;height:52px;flex:none}
+.hud .d{font:italic 800 34px/1 "Barlow Condensed",sans-serif}
+.hud .d small{font-size:20px;color:var(--cyan);margin-left:4px}
+.hud .t{font:600 15px/1.2 Barlow,sans-serif;color:var(--aqua)}
+.hud .p{font-size:13px;color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:clamp(16px,2.5vw,36px);padding:22px max(4vw,16px) 28px;max-width:1500px;margin:0 auto;align-items:start}
+.menu{display:flex;flex-direction:column;gap:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools input{flex:1 1 180px;height:44px;padding:0 14px;font-size:16px;background:rgba(3,10,40,.7);border:1px solid var(--line);border-radius:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:40px;padding:0 14px;border:1px solid var(--line);background:transparent;cursor:pointer;font:italic 700 18px/1 "Barlow Condensed",sans-serif;transform:skewX(-10deg)}
+.chip[aria-pressed=true]{background:var(--cyan);color:var(--deep);border-color:var(--cyan)}
+.list{list-style:none;margin:0;padding:4px 16px 4px 10px;display:flex;flex-direction:column;gap:6px}
+.row{width:100%;display:grid;grid-template-columns:3.1em minmax(0,1fr) auto;align-items:center;gap:10px;min-height:58px;padding:6px 16px 6px 10px;border:0;cursor:pointer;text-align:left;background:linear-gradient(90deg,rgba(20,70,184,.55),rgba(10,31,92,.35));transform:skewX(-10deg);transition:transform .15s,background .15s}
+.row>*{transform:skewX(10deg)}
+.row:hover{transform:skewX(-10deg) translateX(8px)}
+.row .n{font:italic 900 30px/1 "Barlow Condensed",sans-serif;color:var(--cyan);text-align:right}
+.row .ti{font:italic 800 22px/1.05 "Barlow Condensed",sans-serif;display:block}
+.row .ar{font-size:13px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tg{font:700 13px/1 Barlow,sans-serif;padding:5px 7px;border:1px solid var(--line);color:var(--aqua);white-space:nowrap}
+.row.on{background:var(--ink);transform:skewX(-10deg) translateX(14px);box-shadow:-10px 0 0 var(--cyan)}
+.row.on .ti,.row.on .n{color:var(--deep)}
+.row.on .ar{color:#2a3f78}
+.row.on .tg{color:var(--deep);border-color:var(--deep)}
+.empty{color:var(--mute);padding:12px}
+.deck{display:flex;flex-direction:column;gap:16px;position:sticky;top:12px}
+.now{position:relative;padding:18px 20px 20px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.now::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff,var(--aqua) 40%,transparent 72%);opacity:.18;pointer-events:none}
+.scene{display:inline-block;font:italic 800 17px/1 "Barlow Condensed",sans-serif;background:var(--cyan);color:var(--deep);padding:6px 12px;transform:skewX(-12deg)}
+.now h1{font:italic 900 clamp(34px,4.6vw,56px)/1.02 "Barlow Condensed",sans-serif;letter-spacing:-.02em;margin:10px 0 4px;text-wrap:balance;text-shadow:3px 3px 0 var(--blue)}
+.cred{color:var(--aqua);margin:0}
+.blurb{color:var(--mute);margin:6px 0 0;max-width:64ch;font-size:15px}
+.screen{position:relative;margin-top:14px;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.screen>div,.screen iframe{position:absolute;inset:0;width:100%;height:100%}
+.msg[hidden]{display:none}
+.msg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;color:var(--mute);background:repeating-linear-gradient(-12deg,#061440 0 20px,#071848 20px 40px)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);background:rgba(43,230,255,.08);cursor:pointer;font:italic 800 19px/1 "Barlow Condensed",sans-serif;transform:skewX(-10deg);text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
+.btn:hover{background:rgba(43,230,255,.22)}
+.btn.main{background:var(--cyan);color:var(--deep);border-color:var(--cyan)}
+.src{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.own{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.own input{flex:1 1 220px;height:44px;padding:0 12px;font-size:16px;background:rgba(3,10,40,.7);border:1px solid var(--line)}
+.lyr{background:var(--panel);border:1px solid var(--line);padding:16px 20px}
+.lyr-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.lyr-head h2{font:italic 800 30px/1 "Barlow Condensed",sans-serif;margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opts label{font-size:14px;color:var(--mute)}
+.opts select{height:44px;padding:0 10px;font-size:16px;background:#061440;border:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{height:42px;padding:0 12px;border:0;background:transparent;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--cyan);color:var(--deep);font-weight:600}
+.sheet{margin-top:14px;max-height:min(62vh,640px);overflow-y:auto;padding-right:8px;scrollbar-color:var(--cyan) transparent}
+.ln{padding:7px 10px 7px 14px;border-left:3px solid transparent;transition:background .2s,border-color .2s}
+.ln .o{font-size:17px;line-height:1.45}
+.ln .x{font-size:16px;line-height:1.5;color:var(--cyan);margin-top:2px}
+.ln.gap{height:14px;padding:0}
+.ln.act{background:rgba(43,230,255,.14);border-left-color:var(--cyan)}
+.ln.act .o{font-weight:600}
+.sheet[data-v=o] .x,.sheet[data-v=x] .o{display:none}
+.sheet[data-v=x] .x{color:var(--ink);font-size:17px}
+.state{color:var(--mute);padding:20px 4px}
+.state b{color:var(--ink)}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--cyan);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(1turn)}}
+.meta{font-size:13px;color:var(--mute);margin-top:10px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center}
+.sync{display:inline-flex;gap:4px;align-items:center}
+.sync button{min-width:44px;height:36px;border:1px solid var(--line);background:transparent;cursor:pointer}
+footer{padding:22px max(4vw,16px) 34px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);max-width:1500px;margin:0 auto}
+footer p{margin:4px 0;max-width:110ch}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.deck{position:static;order:-1}}
+@media(max-width:600px){.hud{width:100%}.row .tg{display:none}.row{grid-template-columns:2.4em minmax(0,1fr)}.now{padding:14px}.lyr{padding:14px}}
+</style>
+</head>
+<body>
+<div class="sea" aria-hidden="true"><div class="moon-bg"></div><div id="bubbles"></div></div>
+
+<header class="top">
+  <div class="brand"><b>Dark Hour <span>Radio</span></b><small>Persona 3 Reload soundtrack player · fan made</small></div>
+  <div class="hud" id="hud" aria-label="Today and moon phase">
+    <svg viewBox="0 0 52 52" id="moon" role="img" aria-label="Moon phase"></svg>
+    <div><div class="d" id="hudDate"></div><div class="t" id="hudTime"></div><div class="p" id="hudPhase"></div></div>
+  </div>
+</header>
+
+<main>
+  <section class="menu" aria-label="Track list">
+    <div class="tools"><input id="q" type="search" placeholder="Search tracks or artists" aria-label="Search tracks"></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+    <ol class="list" id="list"></ol>
+  </section>
+
+  <section class="deck" aria-label="Now playing">
+    <article class="now">
+      <span class="scene" id="scene"></span>
+      <h1 id="title"></h1>
+      <p class="cred" id="cred"></p>
+      <p class="blurb" id="blurb"></p>
+      <div class="screen"><div id="player"></div><div class="msg" id="pmsg" hidden></div></div>
+      <div class="ctrl">
+        <button class="btn" id="prev" aria-label="Previous track">◀ Prev</button>
+        <button class="btn main" id="play">Play</button>
+        <button class="btn" id="next" aria-label="Next track">Next ▶</button>
+        <button class="btn" id="alt" title="Try another upload of this track">Other source</button>
+      </div>
+      <div class="src" id="links"></div>
+      <form class="own" id="own">
+        <input id="ownUrl" type="url" placeholder="Paste any YouTube link to use as this track's source" aria-label="Custom YouTube link">
+        <button class="btn" type="submit">Use link</button>
+      </form>
+    </article>
+
+    <article class="lyr" aria-label="Lyrics and translation">
+      <div class="lyr-head">
+        <h2>Lyrics</h2>
+        <div class="opts">
+          <label for="lang">Translate to</label>
+          <select id="lang">
+            <option value="ar">العربية Arabic</option>
+            <option value="en">English</option>
+            <option value="ja">日本語 Japanese</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="tr">Türkçe</option>
+            <option value="ur">اردو Urdu</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ko">한국어 Korean</option>
+          </select>
+          <div class="seg" id="view" role="group" aria-label="Lyric view">
+            <button data-v="b" aria-pressed="true">Both</button><button data-v="o" aria-pressed="false">Original</button><button data-v="x" aria-pressed="false">Translation</button>
+          </div>
+        </div>
+      </div>
+      <div class="sheet" id="sheet" data-v="b"></div>
+      <div class="meta" id="lmeta"></div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <p><b>Dark Hour Radio</b> is an unofficial fan page. Persona 3, Persona 3 Reload and all music belong to ATLUS and SEGA. Nothing is hosted here.</p>
+  <p>Audio plays from YouTube uploads. Lyrics come live from <a href="https://lrclib.net" rel="noopener">LRCLIB</a>, an open lyrics database, and translations are machine-made on the fly by Google Translate (with MyMemory as a fallback), so they're rough. Buy the official soundtrack to support the composers.</p>
+</footer>
+
+<script>
+{
+const TRACKS=[
+ {id:"full-moon-full-life",t:"Full Moon Full Life",a:"Azumi Takahashi feat. Lotus Juice",g:"Persona 3 Reload",s:"Opening",tags:["vocal","story"],lang:"en",yt:["xFtdhQoOMH0","3gReuOLvvqc"],q:["Full Moon Full Life"],b:"The new opening theme, written by Lotus Juice and composed by Atsushi Kitajoh. It weaves the Burn My Dread melody through a new rock chorus."},
+ {id:"its-going-down-now",t:"It's Going Down Now",a:"Lotus Juice & Azumi Takahashi",g:"Persona 3 Reload",s:"Battle",tags:["vocal","battle"],lang:"en",yt:["2KuWjZD6PBA","sTdrcvnqDjE"],q:["It's Going Down Now"],b:"The standard battle theme, triggered every time you strike first in Tartarus."},
+ {id:"color-your-night",t:"Color Your Night",a:"Lotus Juice & Azumi Takahashi",g:"Persona 3 Reload",s:"Evening",tags:["vocal","daily"],lang:"en",yt:["Skb2anMTeHw","RVFo1gt82yI"],q:["Color Your Night"],b:"The night exploration theme that plays around town in the evenings."},
+ {id:"moon-reaching-out-stars",t:"When the Moon's Reaching Out Stars -Reload-",a:"Azumi Takahashi",g:"Persona 3 Reload",s:"Daytime city",tags:["vocal","daily"],lang:"en",yt:["v819NhVXNdM","GZTp2JzcOJ0"],q:["When The Moon's Reaching Out Stars -Reload-","When The Moon's Reaching Out Stars"],b:"Daytime music around Iwatodai and Port Island. Composed by Shoji Meguro, arranged by Atsushi Kitajoh."},
+ {id:"mass-destruction-reload",t:"Mass Destruction -Reload-",a:"Lotus Juice & Azumi Takahashi",g:"Persona 3 Reload",s:"Battle",tags:["vocal","battle"],lang:"en",yt:["SAcrDOM15kM","Q6q6pDC6Mas"],q:["Mass Destruction -Reload-","Mass Destruction"],b:"The original game's legendary battle theme, re-recorded. Composed by Shoji Meguro."},
+ {id:"iwatodai-dorm-reload",t:"Iwatodai Dorm -Reload-",a:"Lotus Juice",g:"Persona 3 Reload",s:"Dorm",tags:["vocal","daily"],lang:"en",yt:["rEvoZPWyLQ0","49I8Q2o5mVs"],q:["Iwatodai Dorm -Reload-","Iwatodai Dorm"],b:"Home base for SEES. Reload adds a new rap by Lotus Juice over the familiar groove."},
+ {id:"want-to-be-close-reload",t:"Want to Be Close -Reload-",a:"Azumi Takahashi",g:"Persona 3 Reload",s:"School",tags:["vocal","daily"],lang:"en",yt:["WbKlU98r_kA","jKYB5P5g2Uc"],q:["Want To Be Close -Reload-","Want To Be Close"],b:"Gekkoukan High's school theme. Composed by Shoji Meguro, arranged by Atsushi Kitajoh."},
+ {id:"changing-seasons-reload",t:"Changing Seasons -Reload-",a:"Azumi Takahashi",g:"Persona 3 Reload",s:"Second semester",tags:["vocal","daily"],lang:"en",yt:["v4r3_JiJuFg","t9TdQCdtUeo"],q:["Changing Seasons -Reload-","Changing Seasons"],b:"The school theme for the second semester, when the days get colder."},
+ {id:"master-of-shadow-reload",t:"Master of Shadow -Reload-",a:"Azumi Takahashi",g:"Persona 3 Reload",s:"Boss battle",tags:["vocal","battle"],lang:"en",yt:["tARz9IJTUvU"],q:["Master of Shadow -Reload-","Master of Shadow"],b:"The boss theme for the full-moon Shadows."},
+ {id:"burn-my-dread-reload",t:"Burn My Dread -Reload-",a:"Azumi Takahashi",g:"Persona 3 Reload",s:"Bonus track",tags:["vocal","story"],lang:"en",yt:["l9bsv101Bz0","6IsGnEWA8AI"],q:["Burn My Dread -Reload-","Burn My Dread"],b:"The 2006 opening theme, recorded again for the Reload soundtrack."},
+ {id:"burn-my-dread-last-battle",t:"Burn My Dread -Last Battle Reload-",a:"Azumi Takahashi & Lotus Juice",g:"Persona 3 Reload",s:"Final battle",tags:["vocal","battle","story"],lang:"en",yt:["sRcN2P1bI2U","JiAnMtz-58I"],q:["Burn My Dread -Last Battle Reload-","Burn My Dread -Last Battle-"],b:"The song for the last stand at the top of Tartarus."},
+ {id:"battle-everyones-souls",t:"The Battle for Everyone's Souls",a:"Instrumental",g:"Persona 3 · Reload",s:"Final boss",tags:["battle","story"],lang:"",yt:["WqursM6V5_w","tamQp18mjrU"],q:[],b:"The final boss theme, against Nyx. Composed by Shoji Meguro."},
+ {id:"aria-of-the-soul",t:"Aria of the Soul",a:"Instrumental",g:"Persona 3 Reload",s:"Velvet Room",tags:["daily"],lang:"",yt:["IR8Scgd7_dU"],q:[],b:"The Velvet Room's piano and soprano theme. The voice sings without words."},
+ {id:"mass-destruction-fes-reload",t:"Mass Destruction -P3fes Reload-",a:"Lotus Juice & Azumi Takahashi",g:"Reload: Episode Aigis",s:"Battle",tags:["vocal","battle"],lang:"en",yt:["lSb-DRbD2sE","27cqMO5hCHI"],q:["Mass Destruction -P3fes Reload-","Mass Destruction"],b:"The FES-era version, returning for the Episode Aigis expansion."},
+ {id:"kimi-no-kioku",t:"Kimi no Kioku (Memories of You)",a:"Yumi Kawamura",g:"Persona 3 (2006)",s:"Ending",tags:["vocal","story"],lang:"ja",yt:["wfUEmgoV8Gs","iSCt89oKuwc"],q:["キミの記憶","Kimi no Kioku","Memories of You"],b:"The Japanese ending song of the original game, with lyrics by Shigeo Komori. Switch the translation to English or Arabic to read it."}
+];
+const FILTERS=[["all","All"],["vocal","With lyrics"],["battle","Battle"],["daily","Daily life"],["story","Story"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("dhr:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("dhr:"+k,JSON.stringify(v))}catch(e){}}};
+
+let cur=0,filter="all",query="",srcIdx=0,player=null,ytReady=false,lyr=null,trans=null,offset=0,tick=null,loadToken=0;
+
+/* ---------- HUD: date, time of day, moon phase ---------- */
+function hud(){
+  const now=new Date(),days=["Su","Mo","Tu","We","Th","Fr","Sa"],h=now.getHours();
+  $("#hudDate").innerHTML=`${now.getMonth()+1}/${now.getDate()}<small>${days[now.getDay()]}</small>`;
+  const tod=h<1?"Dark Hour":h<5?"Late Night":h<8?"Early Morning":h<12?"Morning":h<13?"Lunchtime":h<15?"Afternoon":h<18?"After School":"Evening";
+  $("#hudTime").textContent=tod;
+  document.documentElement.classList.toggle("dark-hour",h<1);
+  const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14);
+  const p=(((now-ref)/864e5)%syn+syn)%syn/syn;
+  const names=["New Moon","Waxing Crescent","First Quarter","Waxing Gibbous","Full Moon","Waning Gibbous","Last Quarter","Waning Crescent"];
+  const ph=names[Math.round(p*8)%8];
+  $("#hudPhase").textContent=ph;
+  const r=22,cx=26,cy=26,k=Math.cos(2*Math.PI*p),rx=Math.abs(k)*r;
+  let d;
+  if(p<.5)d=`M${cx},${cy-r}A${r},${r} 0 0 1 ${cx},${cy+r}A${rx},${r} 0 0 ${k>0?0:1} ${cx},${cy-r}Z`;
+  else d=`M${cx},${cy-r}A${r},${r} 0 0 0 ${cx},${cy+r}A${rx},${r} 0 0 ${k>0?1:0} ${cx},${cy-r}Z`;
+  $("#moon").innerHTML=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b1c4f" stroke="currentColor" stroke-opacity=".35"/><path d="${d}" fill="#f4fbff"/>`;
+  $("#moon").style.color="var(--cyan)";
+  $("#hud").title=`Moon is ${Math.round((1-Math.cos(2*Math.PI*p))*50)}% lit`;
+}
+
+/* ---------- background bubbles ---------- */
+function bubbles(){
+  let s=7,html="";const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<18;i++){const z=6+rnd()*22;html+=`<i class="bubble" style="left:${rnd()*100}%;width:${z}px;height:${z}px;animation-duration:${14+rnd()*18}s;animation-delay:-${rnd()*30}s"></i>`}
+  $("#bubbles").innerHTML=html;
+}
+
+/* ---------- track list ---------- */
+function visible(){
+  const q=query.trim().toLowerCase();
+  return TRACKS.map((t,i)=>({t,i})).filter(({t})=>(filter==="all"||t.tags.includes(filter))&&(!q||(t.t+" "+t.a+" "+t.s+" "+t.g).toLowerCase().includes(q)));
+}
+function renderList(){
+  const v=visible();
+  $("#list").innerHTML=v.length?v.map(({t,i})=>`<li><button class="row${i===cur?" on":""}" data-i="${i}" aria-current="${i===cur}"><span class="n">${String(i+1).padStart(2,"0")}</span><span><span class="ti">${esc(t.t)}</span><span class="ar">${esc(t.a)} · ${esc(t.g)}</span></span><span class="tg">${t.tags.includes("vocal")?(t.lang==="ja"?"JP lyrics":"Lyrics"):"Instr."}</span></button></li>`).join(""):`<li class="empty">No track matches “${esc(query)}”.</li>`;
+}
+function renderChips(){
+  $("#chips").innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join("");
+}
+
+/* ---------- player (YouTube IFrame API) ---------- */
+function ids(t){const own=store.get("own:"+t.id,null);return own?[own,...t.yt]:t.yt}
+function showMsg(html){const m=$("#pmsg");m.innerHTML=html;m.hidden=false}
+function hideMsg(){$("#pmsg").hidden=true}
+function loadVideo(autoplay){
+  const t=TRACKS[cur],list=ids(t),id=list[srcIdx%list.length];
+  if(!ytReady||!player){showMsg(`<span><span class="spin"></span>Loading the YouTube player…</span>`);return}
+  hideMsg();
+  autoplay?player.loadVideoById(id):player.cueVideoById(id);
+}
+function ytErr(e){
+  const t=TRACKS[cur],list=ids(t);
+  if(srcIdx<list.length-1){srcIdx++;loadVideo(true);return}
+  showMsg(`<b>This upload can't play here (YouTube error ${e.data}).</b><span>Open it on YouTube, or paste another link below.</span><a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.t+" Persona 3")}" target="_blank" rel="noopener">Search YouTube</a>`);
+}
+window.onYouTubeIframeAPIReady=()=>{
+  player=new YT.Player("player",{host:"https://www.youtube-nocookie.com",videoId:ids(TRACKS[cur])[0],playerVars:{rel:0,modestbranding:1,playsinline:1,origin:location.origin.startsWith("http")?location.origin:undefined},
+    events:{onReady:()=>{ytReady=true;hideMsg()},onError:ytErr,onStateChange:e=>{
+      $("#play").textContent=e.data===1?"Pause":"Play";
+      if(e.data===1)startTick();else stopTick();
+      if(e.data===0)go(1,true);
+    }}});
+};
+function loadYT(){
+  if(location.protocol==="file:")showMsg(`<b>Open this page through a web server for YouTube to play.</b><span>Run <code>python3 -m http.server</code> in this folder and visit localhost:8000. Lyrics and translation still need internet.</span>`);
+  const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";
+  s.onerror=()=>showMsg(`<b>YouTube couldn't load.</b><span>Check your connection or ad blocker, or use the links below.</span>`);
+  document.head.appendChild(s);
+  if(location.protocol!=="file:")showMsg(`<span><span class="spin"></span>Loading the YouTube player…</span>`);
+}
+
+/* ---------- lyrics (LRCLIB) ---------- */
+const norm=s=>s.toLowerCase().replace(/[‐-―]/g,"-").replace(/[^a-z0-9぀-ヿ一-鿿]+/g," ").trim();
+function parseLRC(txt){
+  const out=[];
+  for(const raw of txt.split(/\r?\n/)){
+    const tags=[...raw.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];
+    const text=raw.replace(/\[[^\]]*\]/g,"").trim();
+    for(const m of tags)out.push({time:+m[1]*60+ +m[2],text});
+  }
+  return out.sort((a,b)=>a.time-b.time);
+}
+async function fetchLyrics(t){
+  const cached=store.get("lyr:"+t.id,null);if(cached)return cached;
+  const seen=new Map();
+  const want=t.q.map(norm),artistHint=/persona|atlus|lotus juice|azumi|kawamura|meguro|kitajoh|川村|高橋/i;
+  for(const name of t.q){
+    for(const url of[`https://lrclib.net/api/search?track_name=${encodeURIComponent(name)}`,`https://lrclib.net/api/search?q=${encodeURIComponent(name+" "+t.a.split(/ feat\.| &/)[0])}`]){
+      try{const r=await fetch(url);if(!r.ok)continue;for(const x of await r.json())seen.set(x.id,x)}catch(e){if(!seen.size&&!navigator.onLine)throw e}
+    }
+    if(seen.size>4)break;
+  }
+  let best=null,bs=-1;
+  for(const x of seen.values()){
+    if(x.instrumental||!(x.plainLyrics||x.syncedLyrics))continue;
+    const n=norm(x.trackName||"");let s=0;
+    if(want.some(w=>n===w))s+=6;else if(want.some(w=>n.includes(w)||w.includes(n)))s+=3;else continue;
+    if(artistHint.test(`${x.artistName} ${x.albumName}`))s+=5;
+    if(/reload/i.test(t.t)===/reload/i.test(`${x.trackName} ${x.albumName}`))s+=2;
+    if(x.syncedLyrics)s+=1;
+    if(s>bs){bs=s;best=x}
+  }
+  if(!best||bs<8)return null;
+  const res={src:`${best.artistName} — ${best.trackName}${best.albumName?" ("+best.albumName+")":""}`,lines:best.syncedLyrics?parseLRC(best.syncedLyrics):best.plainLyrics.split(/\r?\n/).map(text=>({time:null,text:text.trim()})),synced:!!best.syncedLyrics};
+  store.set("lyr:"+t.id,res);
+  return res;
+}
+
+/* ---------- translation ---------- */
+async function gTranslate(text,tl){
+  const r=await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${tl}&dt=t&q=${encodeURIComponent(text)}`);
+  if(!r.ok)throw new Error("google "+r.status);
+  const j=await r.json();return j[0].map(s=>s[0]).join("");
+}
+async function mmTranslate(text,sl,tl){
+  const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${sl||"en"}|${tl}`);
+  const j=await r.json();if(j.responseStatus!==200)throw new Error("mymemory");return j.responseData.translatedText;
+}
+async function translateLines(lines,sl,tl){
+  const out=new Array(lines.length).fill(""),idx=lines.map((l,i)=>l?i:-1).filter(i=>i>=0);
+  const chunks=[];let c=[],len=0;
+  for(const i of idx){if(len+lines[i].length>1400&&c.length){chunks.push(c);c=[];len=0}c.push(i);len+=lines[i].length+1}
+  if(c.length)chunks.push(c);
+  let provider="Google Translate";
+  for(const ch of chunks){
+    try{
+      const res=(await gTranslate(ch.map(i=>lines[i]).join("\n"),tl)).split("\n");
+      if(res.length===ch.length)ch.forEach((i,k)=>out[i]=res[k].trim());
+      else await Promise.all(ch.map(async i=>out[i]=(await gTranslate(lines[i],tl)).trim()));
+    }catch(e){
+      provider="MyMemory";
+      for(const i of ch){try{out[i]=await mmTranslate(lines[i],sl,tl)}catch(err){out[i]=""}}
+    }
+  }
+  return{lines:out,provider};
+}
+
+/* ---------- lyric sheet ---------- */
+function renderSheet(){
+  const t=TRACKS[cur],sh=$("#sheet"),meta=$("#lmeta");
+  if(!t.tags.includes("vocal")){sh.innerHTML=`<p class="state"><b>Instrumental.</b> ${esc(t.t)} has no lyrics to show, so sit back and listen.</p>`;meta.textContent="";return}
+  if(lyr==="loading"){sh.innerHTML=`<p class="state"><span class="spin"></span>Searching LRCLIB for the lyrics…</p>`;meta.textContent="";return}
+  if(!lyr||lyr==="error"){
+    const gq=encodeURIComponent(t.t+" "+t.a);
+    sh.innerHTML=`<p class="state"><b>${lyr==="error"?"Couldn't reach the lyrics database.":"No matching lyrics found on LRCLIB yet."}</b><br>Read them on another source: <a href="https://genius.com/search?q=${gq}" target="_blank" rel="noopener">Genius</a> · <a href="https://www.google.com/search?q=${gq}+lyrics" target="_blank" rel="noopener">web search</a> · <a href="https://lrclib.net/search/${encodeURIComponent(t.t)}" target="_blank" rel="noopener">LRCLIB</a></p>`;
+    meta.textContent="";return;
+  }
+  const tl=trans&&trans!=="loading"?trans.lines:null;
+  sh.innerHTML=lyr.lines.map((l,i)=>l.text?`<div class="ln" data-i="${i}"><div class="o" dir="auto">${esc(l.text)}</div><div class="x" dir="auto">${trans==="loading"?"…":esc(tl?tl[i]||"":"")}</div></div>`:`<div class="ln gap" data-i="${i}"></div>`).join("");
+  meta.innerHTML=`<span>Lyrics via LRCLIB: ${esc(lyr.src)}</span><span>${trans==="loading"?'<span class="spin"></span>Translating…':trans&&trans.provider?"Machine translation: "+esc(trans.provider):trans==="error"?"Translation failed. Try again later.":""}</span>${lyr.synced?`<span class="sync">Sync <button id="om" aria-label="Lyrics earlier">−0.5s</button><output id="ov">${offset>0?"+":""}${offset.toFixed(1)}s</output><button id="op" aria-label="Lyrics later">+0.5s</button></span>`:"<span>Not time-synced</span>"}`;
+}
+async function loadLyrics(){
+  const t=TRACKS[cur],tok=++loadToken;lyr=null;trans=null;
+  if(!t.tags.includes("vocal")){renderSheet();return}
+  lyr="loading";renderSheet();
+  try{const r=await fetchLyrics(t);if(tok!==loadToken)return;lyr=r}catch(e){if(tok!==loadToken)return;lyr="error"}
+  renderSheet();
+  if(lyr&&lyr!=="error")loadTranslation();
+}
+async function loadTranslation(){
+  const t=TRACKS[cur],tl=$("#lang").value,tok=loadToken,key=`tr:${t.id}:${tl}`;
+  if(!lyr||lyr==="loading"||lyr==="error")return;
+  const c=store.get(key,null);
+  if(c&&c.lines.length===lyr.lines.length){trans=c;renderSheet();return}
+  trans="loading";renderSheet();
+  try{const r=await translateLines(lyr.lines.map(l=>l.text),t.lang,tl);if(tok!==loadToken)return;trans=r;store.set(key,r)}
+  catch(e){if(tok!==loadToken)return;trans="error"}
+  renderSheet();
+}
+
+/* ---------- synced highlight ---------- */
+let lastAct=-1;
+function startTick(){stopTick();tick=setInterval(follow,250)}
+function stopTick(){clearInterval(tick);tick=null}
+function follow(){
+  if(!lyr||!lyr.synced||!player||!player.getCurrentTime)return;
+  const now=player.getCurrentTime()-offset;let a=-1;
+  for(let i=0;i<lyr.lines.length;i++){if(lyr.lines[i].time<=now)a=i;else break}
+  while(a>0&&!lyr.lines[a].text)a--;
+  if(a===lastAct)return;lastAct=a;
+  const sh=$("#sheet");sh.querySelectorAll(".act").forEach(e=>e.classList.remove("act"));
+  const el=sh.querySelector(`.ln[data-i="${a}"]`);
+  if(el){el.classList.add("act");sh.scrollTo({top:el.offsetTop-sh.offsetTop-sh.clientHeight/3,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+}
+
+/* ---------- selecting tracks ---------- */
+function select(i,autoplay){
+  cur=(i+TRACKS.length)%TRACKS.length;srcIdx=0;lastAct=-1;
+  const t=TRACKS[cur];
+  offset=store.get("off:"+t.id,0);
+  $("#scene").textContent=`${t.g} · ${t.s}`;
+  $("#title").textContent=t.t;
+  $("#cred").textContent=t.a;
+  $("#blurb").textContent=t.b;
+  const q=encodeURIComponent(t.t.replace(/\s*\(.*\)/,"")+" "+(t.lang==="ja"?"Persona 3":"Persona 3 Reload"));
+  $("#links").innerHTML=`<span>Also on</span><a href="https://www.youtube.com/watch?v=${ids(t)[0]}" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/search?term=${q}" target="_blank" rel="noopener">Apple Music</a><a href="https://music.youtube.com/search?q=${q}" target="_blank" rel="noopener">YouTube Music</a>${store.get("own:"+t.id,null)?'<button class="btn" id="clearOwn" style="min-height:32px;font-size:15px">Forget my link</button>':""}`;
+  $("#ownUrl").value="";
+  renderList();
+  if(location.hash!=="#"+t.id)history.replaceState(null,"","#"+t.id);
+  loadVideo(autoplay);
+  loadLyrics();
+}
+function go(d,autoplay){
+  const v=visible().map(x=>x.i),pos=v.indexOf(cur);
+  if(v.length&&pos>=0)select(v[(pos+d+v.length)%v.length],autoplay);else select(cur+d,autoplay);
+}
+function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u)?u:null}
+
+/* ---------- events ---------- */
+$("#list").addEventListener("click",e=>{const b=e.target.closest(".row");if(b)select(+b.dataset.i,true)});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.f;store.set("filter",filter);renderChips();renderList()});
+$("#q").addEventListener("input",e=>{query=e.target.value;renderList()});
+$("#prev").onclick=()=>go(-1,true);
+$("#next").onclick=()=>go(1,true);
+$("#play").onclick=()=>{if(!player||!ytReady)return;player.getPlayerState()===1?player.pauseVideo():player.playVideo()};
+$("#alt").onclick=()=>{const n=ids(TRACKS[cur]).length;if(n<2){showMsg(`<b>Only one upload is saved for this track.</b><span>Paste another YouTube link below to add your own source.</span>`);return}srcIdx=(srcIdx+1)%n;loadVideo(true)};
+$("#own").addEventListener("submit",e=>{e.preventDefault();const id=ytId($("#ownUrl").value.trim());if(!id){$("#ownUrl").setCustomValidity("That doesn't look like a YouTube link");$("#ownUrl").reportValidity();return}$("#ownUrl").setCustomValidity("");store.set("own:"+TRACKS[cur].id,id);select(cur,true)});
+$("#ownUrl").addEventListener("input",e=>e.target.setCustomValidity(""));
+$("#links").addEventListener("click",e=>{if(e.target.id==="clearOwn"){try{localStorage.removeItem("dhr:own:"+TRACKS[cur].id)}catch(err){}select(cur,false)}});
+$("#lang").addEventListener("change",e=>{store.set("lang",e.target.value);loadTranslation()});
+$("#view").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#view").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#sheet").dataset.v=b.dataset.v;store.set("view",b.dataset.v)});
+$("#lmeta").addEventListener("click",e=>{const d=e.target.id==="om"?-.5:e.target.id==="op"?.5:0;if(!d)return;offset=Math.round((offset+d)*10)/10;store.set("off:"+TRACKS[cur].id,offset);$("#ov").textContent=`${offset>0?"+":""}${offset.toFixed(1)}s`;lastAct=-1;follow()});
+addEventListener("hashchange",()=>{const i=TRACKS.findIndex(t=>"#"+t.id===location.hash);if(i>=0&&i!==cur)select(i,false)});
+addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;if(e.key==="ArrowRight"&&e.altKey)go(1,true);if(e.key==="ArrowLeft"&&e.altKey)go(-1,true)});
+
+/* ---------- boot ---------- */
+filter=store.get("filter","all");
+$("#lang").value=store.get("lang","ar");
+const v0=store.get("view","b");$("#sheet").dataset.v=v0;$("#view").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v0));
+hud();setInterval(hud,60000);bubbles();renderChips();
+const start=TRACKS.findIndex(t=>"#"+t.id===location.hash);
+loadYT();
+select(start>=0?start:0,false);
+}
+</script>
+</body>
+</html>
