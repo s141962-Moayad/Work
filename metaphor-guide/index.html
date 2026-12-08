@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metaphor ReFantazio Chronicle</title>
+<meta name="claude:search" content="An unofficial fan guide to the RPG Metaphor: ReFantazio, styled like a black, gold and crimson royal chronicle. Readers follow the full story recap and a dramatic illustrated timeline, browse character portraits, party archetypes and skills, track follower bonds, plan days on the in-game calendar and click places and dungeons on an interactive world map. Also a walkthrough companion, wiki-style reference and spoiler guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a sweeping fantasy epic, dramatic and regal, but a usable reference
+   IDEA the Royal Tournament's own printed matter: an illuminated chronicle with gilt plates, campaign medallions and a war-room map
+   PICTURE original painted-style SVG scenes: the king's stone avatar over Grand Trad, then one dramatic plate per story event
+   COLOUR ink black ground, gilt gold, royal crimson, bone white; the sea of the map in deep teal
+   TYPE Cinzel (inscriptional capitals) + Alegreya Sans for reading + Cormorant italic for quotations
+   LAYOUT full-bleed hero scene with title in its quiet corner; sections as full-width bands; side panels on laptop, stacked on phone */
+:root{color-scheme:dark;--bg:#0b090a;--bg2:#141012;--panel:#1b1517;--line:#3a2e25;--ink:#efe6d2;--mut:#b8ab93;--gold:#d9b45a;--gold2:#f3dc95;--red:#b8102c;--red2:#e0324f;--sea:#0f2a31;--land:#d8c9a6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold2)}
+img,svg{max-width:100%}
+h1,h2,h3,h4{font-family:Cinzel,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px);color:var(--gold2)}
+h3{font-size:22px}
+p{margin:0 0 12px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.scroll{overflow-x:auto}
+.lead{font-size:19px;color:var(--mut);max-width:70ch;margin-top:12px}
+.quote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px;color:var(--gold2)}
+.secthead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.plate{display:inline-block;background:var(--gold);color:#140e08;font:700 14px Cinzel,serif;padding:6px 18px 6px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:2px;padding:2px 10px;font-size:14px;color:var(--mut);white-space:nowrap}
+.btn{min-height:44px;padding:8px 18px;background:transparent;border:1px solid var(--gold);color:var(--gold2);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);font-family:Cinzel,serif;font-weight:700;font-size:14px}
+.btn:hover{background:#2a2113}
+.btn[aria-pressed=true],.btn.on{background:var(--gold);color:#140e08}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(11,9,10,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:0 max(2vw,16px);min-height:58px}
+.brand{flex:none;font:900 17px Cinzel,serif;color:var(--gold2);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--red2)}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--ink);text-decoration:none;font:500 14px Cinzel,serif;padding:10px 10px;white-space:nowrap}
+.links a:hover{color:var(--gold2)}
+/* hero */
+.hero{position:relative;min-height:min(88svh,820px);display:grid;align-items:end;overflow:hidden;background:#05040a}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:relative;padding:0 max(5vw,16px) clamp(28px,6vw,72px);max-width:760px}
+.hero h1{font-size:clamp(46px,8.4vw,104px);color:#fff;font-weight:900;text-shadow:0 4px 30px #000}
+.hero h1 span{display:block;font-size:.42em;color:var(--gold2);font-weight:700;margin-top:8px}
+.hero p{font-size:19px;color:#e9dfc8;text-shadow:0 2px 12px #000;max-width:56ch;margin-top:16px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero .cta a{text-decoration:none;display:inline-flex;align-items:center}
+.hero .cta a.btn{background:rgba(10,8,8,.6)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.facts div{background:var(--bg);padding:18px max(2vw,16px)}
+.facts b{display:block;font:700 26px Cinzel,serif;color:var(--gold2)}
+.facts span{color:var(--mut);font-size:15px}
+/* story */
+.acts{display:grid;gap:22px}
+.act{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.act h3{font-size:26px;color:var(--gold2)}
+.act .when{color:var(--red2);font:700 15px Cinzel,serif;margin-bottom:8px;display:block}
+.act .where{color:var(--mut);font-size:15px;margin-top:8px}
+.act ol{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.act li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px}
+.act li time{font:700 15px Cinzel,serif;color:var(--gold);white-space:nowrap;padding-top:2px}
+.tribes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* timeline */
+.tl{background:#050405;padding-bottom:40px}
+.reel{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(5vw,16px) 22px;scrollbar-color:var(--gold) #111}
+.frame{flex:none;width:min(86vw,860px);scroll-snap-align:center;background:#0d0a0b;border:1px solid #4b3a22;position:relative}
+.frame .art{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:3px solid var(--gold)}
+.frame .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frame .art .zoom{transform-origin:50% 60%;transition:transform 6s ease-out}
+.frame.cur .art .zoom{transform:scale(1.06)}
+.frame .date{position:absolute;left:0;top:18px;background:var(--red);color:#fff;font:900 clamp(18px,2.6vw,28px) Cinzel,serif;padding:6px 22px 6px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.frame .cap{padding:18px 22px 22px}
+.frame .cap h3{font-size:clamp(24px,3vw,34px);color:#fff}
+.frame .cap .pl{color:var(--gold);font:500 15px Cinzel,serif;margin:6px 0 10px}
+.frame .cap p{color:#d9cfbb}
+.tlctl{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:0 max(5vw,16px);flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:30px;height:30px;border:1px solid #5a4728;background:#120e0c;color:var(--mut);font:700 11px Cinzel,serif;padding:0}
+.dots button.on{background:var(--gold);color:#140e08}
+/* characters */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.ccard{background:var(--panel);border:1px solid var(--line);padding:12px;text-align:left;display:grid;gap:6px}
+.ccard:hover,.ccard.sel{border-color:var(--gold)}
+.ccard svg{width:100%;height:auto;aspect-ratio:5/6;display:block}
+.ccard b{font:700 17px Cinzel,serif;color:var(--ink)}
+.ccard span{font-size:14px;color:var(--mut)}
+.cdetail{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;background:var(--panel);border:1px solid var(--gold);padding:24px;margin-bottom:22px}
+.cdetail h3{font-size:34px;color:var(--gold2)}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:14px 0}
+.kv dt{color:var(--gold);font:700 14px Cinzel,serif;padding-top:3px}
+.kv dd{margin:0}
+/* party */
+.pick{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.pick .btn{flex:none}
+.party{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;margin-top:22px;align-items:start}
+.party .fig{background:radial-gradient(circle at 50% 40%,#3a1018,#0b090a 70%);border:1px solid var(--line);aspect-ratio:3/4;position:relative}
+.party .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 16px}
+.chain span{background:#241b14;border:1px solid #5a4728;padding:4px 12px;font:700 14px Cinzel,serif;white-space:nowrap}
+.chain span.roy{background:var(--red);border-color:var(--red2);color:#fff}
+.chain i{color:var(--gold);font-style:normal}
+.skills{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.skills li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding:10px 12px;background:var(--panel);border-left:3px solid var(--gold)}
+.skills b{font-family:Cinzel,serif;color:var(--gold2)}
+.el{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 14px Cinzel,serif;color:var(--gold)}
+td:first-child{font-family:Cinzel,serif;font-weight:700;color:var(--gold2)}
+/* followers */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.fcard{background:var(--panel);border:1px solid var(--line);padding:16px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-content:start}
+.fcard svg{width:76px;height:auto}
+.fcard h3{font-size:19px;color:var(--gold2)}
+.fcard .tree{color:var(--red2);font:700 13px Cinzel,serif}
+.fcard p{font-size:15px;color:#d8cdb6;margin:6px 0}
+.fcard .where{font-size:14px;color:var(--mut)}
+.pips{grid-column:1/-1;display:flex;gap:3px;align-items:center;flex-wrap:wrap}
+.pips button{width:26px;height:26px;padding:0;border:1px solid #5a4728;background:#100c0b;font:700 12px Cinzel,serif;color:var(--mut);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.pips button.on{background:var(--gold);color:#140e08}
+.pips small{color:var(--mut);margin-left:6px;font-size:13px}
+.virt{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:18px}
+.virt div{border:1px solid var(--line);padding:14px;background:var(--bg)}
+.virt b{font:700 18px Cinzel,serif;color:var(--gold2);display:block}
+/* calendar */
+.cal{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:26px;align-items:start}
+.cgridm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:14px}
+.cgridm .wd{font:700 13px Cinzel,serif;color:var(--gold);text-align:center;padding:6px 0}
+.day{min-height:78px;background:var(--panel);border:1px solid var(--line);padding:6px 8px;text-align:left;display:flex;flex-direction:column;gap:3px;position:relative}
+.day .n{font:700 18px Cinzel,serif;color:var(--ink)}
+.day .t{font-size:13px;line-height:1.25;color:var(--mut);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.day.win{background:#23161a;border-color:#4a2530}
+.day.story{border-color:var(--gold)}
+.day.story .t{color:var(--gold2)}
+.day.dl{background:var(--red);border-color:var(--red2)}
+.day.dl .n,.day.dl .t{color:#fff}
+.day.sel{outline:3px solid var(--gold2);outline-offset:-3px}
+.day.pre .n{color:#7d7262}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.dpanel{background:var(--panel);border:1px solid var(--gold);padding:20px;position:sticky;top:76px}
+.dpanel h3{font-size:30px;color:var(--gold2)}
+.dpanel .wkd{color:var(--red2);font:700 15px Cinzel,serif}
+.dpanel ul{padding-left:18px;margin:10px 0}
+.count{font:700 40px Cinzel,serif;color:var(--gold2);line-height:1}
+/* map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:22px;align-items:start}
+.map{position:relative;border:1px solid #4b3a22;background:var(--sea);aspect-ratio:10/7}
+.mapscroll{overflow-x:auto}
+@media (max-width:700px){.map{min-width:680px}}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .mk{cursor:pointer}
+.map .mk:focus{outline:none}
+.map .mk:focus .ring,.map .mk:hover .ring,.map .mk.sel .ring{stroke:#fff;stroke-width:4}
+.map text{font-family:Cinzel,serif;font-weight:700;font-size:17px;paint-order:stroke;stroke:#1a1310;stroke-width:5px;fill:#f6ead0}
+.mpanel{background:var(--panel);border:1px solid var(--gold);padding:20px}
+.mpanel h3{font-size:28px;color:var(--gold2)}
+.mpanel .kind{color:var(--red2);font:700 14px Cinzel,serif}
+/* endings */
+.ends{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.end{background:var(--panel);border:1px solid var(--line);padding:18px;position:relative}
+.end.true{border-color:var(--gold)}
+.end h3{color:var(--gold2);font-size:21px;margin-bottom:8px}
+.end .body{filter:blur(6px);transition:filter .3s;user-select:none}
+.end.open .body{filter:none;user-select:auto}
+.end .rev{margin-top:10px}
+footer{border-top:1px solid var(--line);background:#070606;color:var(--mut);font-size:15px}
+footer ul{columns:2 260px;padding-left:18px}
+@media (max-width:900px){.cal,.mapwrap,.party,.cdetail{grid-template-columns:minmax(0,1fr)}.dpanel{position:static}.party .fig{max-width:420px;width:100%;margin:0 auto}}
+@media (max-width:700px){.act{grid-template-columns:minmax(0,1fr);gap:10px}.secthead{grid-template-columns:minmax(0,1fr)}.day{min-height:58px;padding:4px}.day .t{display:none}.day .n{font-size:15px}.day.story::after,.day.dl::after{content:"";position:absolute;right:5px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--gold2)}.skills li{grid-template-columns:minmax(0,1fr)}.brand{font-size:15px}}
+@media (max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--gold);font:700 13px Cinzel,serif;text-align:left}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame .art .zoom{transition:none}.frame.cur .art .zoom{transform:none}.end .body{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="in">
+<a class="brand" href="#top">METAPHOR <b>·</b> Chronicle</a>
+<div class="links">
+<a href="#story">Story</a><a href="#timeline">Timeline</a><a href="#characters">Characters</a><a href="#party">Party</a><a href="#followers">Followers</a><a href="#calendar">Calendar</a><a href="#map">Map</a><a href="#endings">Endings</a>
+</div></div></nav>
+
+<header class="hero" id="top">
+<svg class="scene" id="heroArt" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: the dead king's stone avatar rises over the capital Grand Trad as a crowd watches"></svg>
+<div class="copy">
+<h1>Metaphor: ReFantazio<span>The Royal Chronicle — a fan guide</span></h1>
+<p>The king is dead, his heir lies cursed, and the throne goes to whoever wins the hearts of Euchronia. Follow the whole tale, meet the party, plan every day and walk the map.</p>
+<div class="cta"><a class="btn" href="#story">Read the story</a><a class="btn" href="#calendar">Open the calendar</a><a class="btn" href="#map">Explore the map</a></div>
+</div>
+</header>
+<div class="facts">
+<div><b>6/11 – 10/26</b><span>Royal funeral to final battle</span></div>
+<div><b>5-day weeks</b><span>Flamesday to Idlesday</span></div>
+<div><b>14 followers</b><span>each opens an archetype tree</span></div>
+<div><b>7 royal</b><span>archetypes, the strongest forms</span></div>
+<div><b>4 endings</b><span>one true, three bad</span></div>
+</div>
+
+<section class="band" id="story"><div class="wrap">
+<div class="secthead"><div><span class="plate">Part I</span><h2>Story recap, beginning to end</h2><p class="lead">Full spoilers. Events follow the in-game calendar (month/day). Where guides disagree on a date by a day, the commonly cited one is shown.</p></div></div>
+<p class="quote">“A world of fantasy is a world that could be. A metaphor gives it shape.”</p>
+<p>The <b>United Kingdom of Euchronia</b> is rich, advanced and bitterly divided. Nine peoples share it — the Clemar, Roussainte, Ishkia, Eugief, Nidia, Mustari, Paripus, Rhoag and, despised by all, the Elda. Monstrous creatures called <b>Humans</b> stalk the land, and the established Sanctist Church sits beside the throne.</p>
+<div class="tribes" id="tribes"></div>
+<div class="acts" id="acts" style="margin-top:20px"></div>
+</div></section>
+
+<section class="tl band" id="timeline" style="padding-left:0;padding-right:0">
+<div class="wrap" style="padding:0 max(5vw,16px)"><div class="secthead"><div><span class="plate">Part II</span><h2>The timeline, in pictures</h2><p class="lead">Each plate is an original illustration of a turning point. Swipe or use the arrow keys.</p></div></div></div>
+<div class="reel" id="reel" tabindex="0" aria-label="Story timeline"></div>
+<div class="tlctl"><div class="dots" id="dots"></div><div class="tabs"><button class="btn" id="prev" aria-label="Previous event">◀ Prev</button><button class="btn" id="next" aria-label="Next event">Next ▶</button></div></div>
+</section>
+
+<section class="band" id="characters"><div class="wrap">
+<div class="secthead"><div><span class="plate">Part III</span><h2>Characters and their design</h2><p class="lead">Portraits are stylised medallions drawn for this guide, built from each character's tribe traits and role. Choose a face to read the dossier.</p></div><div class="filters" id="cfilters"></div></div>
+<div class="cdetail" id="cdetail"></div>
+<div class="cgrid" id="cgrid"></div>
+</div></section>
+
+<section class="band alt" id="party"><div class="wrap">
+<div class="secthead"><div><span class="plate">Part IV</span><h2>The party and their archetypes</h2><p class="lead">An Archetype is the hero a character longs to become, given form. Each party member awakens one, can study any tree they have unlocked, and at bond rank 8 claims a Royal Archetype.</p></div></div>
+<div class="pick" id="pick"></div>
+<div class="party" id="pview"></div>
+<h3 style="margin:44px 0 14px;font-size:28px;color:var(--gold2)">All 14 archetype trees</h3>
+<div class="scroll"><table class="stack" id="trees"><thead><tr><th>Tree</th><th>Path</th><th>Follower bond</th><th>Role</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="followers"><div class="wrap">
+<div class="secthead"><div><span class="plate">Part V</span><h2>Followers and bonds</h2><p class="lead">Fourteen followers, ranks 1 to 8. Ranking up unlocks their archetype tree's advanced and elite forms, extra skills and synthesis attacks. Tap the diamonds to track your own run; it is saved in this browser.</p></div><button class="btn" id="resetBonds">Reset tracker</button></div>
+<div class="fgrid" id="fgrid"></div>
+<h3 style="margin:40px 0 4px;font-size:28px;color:var(--gold2)">The five Royal Virtues</h3>
+<p class="lead">Your character stats outside battle. Spending time slots on books, jobs, food and conversation raises them, and many bonds and requests ask for a minimum level.</p>
+<div class="virt" id="virt"></div>
+</div></section>
+
+<section class="band alt" id="calendar"><div class="wrap">
+<div class="secthead"><div><span class="plate">Part VI</span><h2>The full calendar</h2><p class="lead">Euchronia runs on a five-day week. Story days, dungeon windows and deadlines from the royal funeral to the final battle. Pick a day to see what happens and how long you have left.</p></div><div class="tabs" id="mtabs"></div></div>
+<div class="cal">
+<div><div class="cgridm" id="cgridm"></div>
+<div class="legend"><span><i style="background:var(--panel);border-color:var(--gold)"></i>Story event</span><span><i style="background:#23161a"></i>Dungeon window</span><span><i style="background:var(--red)"></i>Deadline</span></div></div>
+<aside class="dpanel" id="dpanel" aria-live="polite"></aside>
+</div>
+</div></section>
+
+<section class="band" id="map"><div class="wrap">
+<div class="secthead"><div><span class="plate">Part VII</span><h2>Map of Euchronia</h2><p class="lead">A stylised guide map: positions are approximate, drawn from the order of travel. Choose a city, dungeon or sky fortress.</p></div><div class="tabs" id="mfilters"></div></div>
+<div class="mapwrap">
+<div class="mapscroll"><div class="map"><svg id="mapsvg" viewBox="0 0 1000 700" role="group" aria-label="Interactive map of Euchronia"></svg></div></div>
+<aside class="mpanel" id="mpanel" aria-live="polite"></aside>
+</div>
+</div></section>
+
+<section class="band alt" id="endings"><div class="wrap">
+<div class="secthead"><div><span class="plate">Part VIII</span><h2>The four endings</h2><p class="lead">Three are traps; one is the true ending. Each card is blurred until you choose to read it.</p></div></div>
+<div class="ends" id="ends"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h3 style="color:var(--gold2);margin-bottom:10px">About this guide</h3>
+<p>An unofficial fan guide. Metaphor: ReFantazio and its characters belong to ATLUS and SEGA; every illustration here is an original drawing made for this page, not game art. Dates and names were checked against several guides; where they disagree, the page says so.</p>
+<p>Built from: <a href="https://metaphor.atlus.com/index.html?lang=en">the official site</a>, <a href="https://gamefaqs.gamespot.com/xbox-series-x/409958-metaphor-refantazio/faqs/81526/introduction">the GameFAQs walkthrough</a>, and cross-checked with:</p>
+<ul>
+<li><a href="https://megamitensei.fandom.com/wiki/Calendar/Metaphor:_ReFantazio">Megami Tensei Wiki: Calendar</a></li>
+<li><a href="https://megamitensei.fandom.com/wiki/List_of_bad_endings">Megami Tensei Wiki: bad endings</a></li>
+<li><a href="https://game8.co/games/Metaphor-ReFantazio/archives/474601">Game8: all dungeons</a></li>
+<li><a href="https://game8.co/games/Metaphor-ReFantazio/archives/474598">Game8: all archetypes</a></li>
+<li><a href="https://www.pcgamer.com/games/rpg/metaphor-refantazio-followers-and-bonds-guide/">PC Gamer: followers and bonds</a></li>
+<li><a href="https://www.rpgsite.net/guide/16409-metaphor-refantazio-archetype-guide-how-to-unlock-all-job-classes-their-skills">RPG Site: archetype guide</a></li>
+<li><a href="https://metaphorrefantazio.wiki.fextralife.com/Party_Members">Fextralife: party members</a></li>
+<li><a href="https://www.escapistmagazine.com/metaphor-refantazio-complete-walkthrough-hub/">The Escapist: walkthrough hub</a></li>
+<li><a href="https://gamerant.com/when-does-every-party-member-join-metaphor-refantazio/">Game Rant: when party members join</a></li>
+<li><a href="https://www.thegamer.com/metaphor-refantazio-best-royal-archetype/">TheGamer: royal archetypes</a></li>
+<li><a href="https://screenrant.com/metaphor-refantazio-how-to-get-every-true-bad-ending/">Screen Rant: every ending</a></li>
+<li><a href="https://www.siliconera.com/all-metaphor-refantazio-tribes-explained/">Siliconera: the tribes</a></li>
+</ul>
+</div></footer>
+
+<script>
+{
+/* ---------- DATA ---------- */
+const TRIBES=[['Elda','scorned, “tribeless”'],['Clemar','horned; the ruling majority'],['Roussainte','long, pointed ears'],['Ishkia','scholars and inventors'],['Eugief','bat-like, wings on the arms'],['Nidia','a proud minority'],['Mustari','a third eye on the brow'],['Paripus','folk of the margins'],['Rhoag','an old, stern people']];
+
+const ACTS=[
+{t:'Prologue: the cursed heir',w:'Before 6/11',p:'Northern Border Fort · Nord Mines · Akademeia',ev:[
+['Years ago','The only Prince of Euchronia is struck by a curse that leaves him in a death-like sleep. The kingdom believes him dead; the Elda sanctum where he was hidden is later put to the torch.'],
+['Before','King Hythlodaeus V is murdered in his bed. The army general Louis Guiabern is the man everyone suspects.'],
+['Early June','A young Elda, Will, and his fairy companion Gallica are sent by a secret resistance to kill Louis — the only way, they believe, to break the Prince\'s curse.'],
+['6/5','In his dreams Will reaches Akademeia, a library outside time, and meets the author More, who shows him a novel about a utopia free of tribe and hatred. More becomes the first follower.'],
+['6/6','In the Nord Mines Will faces his own fear, awakens the Seeker archetype and is joined by Strohl, a Clemar lord whose village was wiped out by Humans, and by the veteran Grius.']]},
+{t:'Act I: the funeral and the tournament',w:'6/11 – 6/21',p:'Grand Trad · Regalith Grand Cathedral',ev:[
+['6/11','At the king\'s funeral Louis unleashes a Human. Will and Strohl fight beside Hulkenberg, the Prince\'s own royal knight, and the dead king\'s spell takes over: a stone avatar of his face rises over the capital and proclaims the Royal Tournament. The throne will go to whoever wins the most support of the people.'],
+['6/11','Louis declares himself a candidate. So, to everyone\'s surprise, does Will: the stone face shows him too. Forden, the Sanctifex of the Church, and a crowd of hopefuls join the race.'],
+['6/11','Zorba wrecks the royal casket and retreats into the cathedral. Working for Louis, he plans the “Day of Calamity”: raising a giant corpse beneath Grand Trad and seizing the Royal Sceptre.'],
+['By 6/21','The party storms the Regalith Grand Cathedral, defeats Zorba in the Royal Portrait Hall and the Human Avades outside, and wins the city\'s first real notice.']]},
+{t:'Act II: the kidnapper of Martira',w:'6/28 – 7/16',p:'Martira · Kriegante Castle',ev:[
+['6/28','The party drives the Gauntlet Runner south to Martira, where children have vanished and the rogue knight Heismay is blamed.'],
+['July','Heismay, an Eugief and former royal knight, was framed. The real culprit is the town\'s own sanctoress, Joanna, aided by Morris.'],
+['By 7/16','Inside Kriegante Castle the party exposes Joanna, frees the children and hands her to the Church. Heismay swears himself to the Prince\'s cause; Bardon and Alonzo of Martira become followers.']]},
+{t:'Act III: the soirée aboard the Charadrius',w:'7/23 – 8/12',p:'Port Brilehaven · Skyrunner Charadrius',ev:[
+['Late July','Louis\'s fame keeps rising. At Port Brilehaven the party plans to infiltrate his flying warship, the Skyrunner Charadrius, during a soirée.'],
+['August','Junah, the Church\'s celebrated prima donna, is secretly a spy hunting the same secret. She was once enslaved, then adopted by the family of the saint Rella.'],
+['By 8/12','Louis\'s lieutenant Glodell takes Junah hostage. The party defeats him, Junah awakens the Masked Dancer and joins for good.']]},
+{t:'Act IV: the dragon lance',w:'8/19 – 9/5',p:'Virga Island · Dragon Temple',ev:[
+['Mid-August','On Virga Island, home of the Mustari, the party seeks the legendary dragon lance Drakodios.'],
+['By 9/5','In the Dragon Temple the young priestess Eupha faces the truth about her island\'s faith; the mask she wears breaks, she awakens the Summoner and joins the party.']]},
+{t:'Act V: blood at the opera',w:'~9/10 – 9/11',p:'Altabury Heights · Montario Opera House',ev:[
+['Saint\'s Day','During the Sanctist festival Louis strikes at the Montario Opera House. He assassinates Sanctifex Forden and kills his own lieutenant, Fidelio Magnus.'],
+['9/11','Fidelio\'s brother Basilio turns on Louis, awakens the Berserker and joins the party.'],
+['After','Louis is unmasked: he is an Elda posing as a Clemar, scarred by the burning of the Elda sanctum. He means to use the Royal Sceptre and a flood of magla to turn everyone into Humans and end the old injustice by force.']]},
+{t:'Act VI: the truth of Will',w:'9/24',p:'Ancient Eldan Sanctum',ev:[
+['9/24','In the Ancient Eldan Sanctum Will finds the Prince\'s lifeless body.'],
+['9/24','A voice reveals the truth: Will is not the Prince\'s childhood friend. He was born from the dying Prince\'s own soul, a living archetype given false memories. Accepting it awakens the Prince archetype; refusing it ends the story.']]},
+{t:'Finale: the sky and the star',w:'9/26 – 10/26',p:'Skybound Avatar · Tyrant\'s Star',ev:[
+['9/26','The final ascent opens. The party has until 10/25 to clear the Skybound Avatar; Louis offers Will a shared throne along the way.'],
+['10/26','On the Tyrant\'s Star the party fights Louis, now fused with the power of the Royal Sceptre, through three brutal phases.'],
+['10/26','More reveals himself as a younger Hythlodaeus, author of the utopian novel, and asks whether fantasy can ever be more than fiction. Will answers with his own.'],
+['Epilogue','The stone avatar shows a single face: Will\'s. Crowned king, he sets out to build the Euchronia the novel dreamed of, one where no tribe is beneath another.']]}
+];
+
+const EVENTS=[
+{d:'Before',t:'The cursed heir',p:'A hidden Elda sanctum',m:'thorns',c:['#1a0f2e','#3c1a3a','#8f6bd6'],x:'The Prince falls into a sleep like death. The realm mourns an heir who still breathes.'},
+{d:'Before',t:'A king murdered',p:'The royal bedchamber, Grand Trad',m:'crown',c:['#140507','#3b0a12','#e0324f'],x:'Hythlodaeus V dies by an assassin\'s hand. All eyes turn to General Louis Guiabern.'},
+{d:'Early June',t:'Crossing the border',p:'Northern Border Fort',m:'fort',c:['#0c1420','#263347','#9fb6d6'],x:'Will and Gallica slip south toward the capital, and meet their first Human.'},
+{d:'6/5',t:'A library outside time',p:'Akademeia',m:'book',c:['#0a0f1f','#1d2b55','#f3dc95'],x:'In a dream Will meets More and reads of a utopia without tribe or hatred.'},
+{d:'6/6',t:'Awakening in the dark',p:'Nord Mines',m:'mine',c:['#120806','#3a1508','#ff8a3d'],x:'Facing his fear, Will awakens the Seeker. Strohl and Grius join him.'},
+{d:'6/11',t:'The funeral',p:'Grand Trad',m:'face',c:['#0e0a12','#3a2a3a','#f3dc95'],x:'The dead king\'s stone face rises over the city and proclaims the Royal Tournament.'},
+{d:'6/11',t:'Louis declares',p:'Grand Trad',m:'duel',c:['#100406','#4a0b16','#e0324f'],x:'Louis takes the stage as a candidate. Will\'s name appears among the contenders.'},
+{d:'6/21',t:'Day of Calamity averted',p:'Regalith Grand Cathedral',m:'cathedral',c:['#0d0b12','#2b2035','#c9a4ff'],x:'Zorba\'s plot to wake a giant corpse and seize the Sceptre ends in the Portrait Hall.'},
+{d:'7/16',t:'The real kidnapper',p:'Kriegante Castle, Martira',m:'castle',c:['#140c06','#4a2a12','#ffc46b'],x:'Heismay, framed for the crimes, joins the hunt for Sanctoress Joanna.'},
+{d:'8/12',t:'The soirée in the sky',p:'Skyrunner Charadrius',m:'ship',c:['#06121a','#12384a','#7fd6e8'],x:'Glodell holds Junah hostage. She awakens the Masked Dancer and joins the party.'},
+{d:'9/5',t:'The dragon lance',p:'Dragon Temple, Virga Island',m:'dragon',c:['#05140f','#123b2c','#79f0b8'],x:'Eupha\'s mask breaks in the temple of the dragon. Drakodios is found.'},
+{d:'9/11',t:'Blood at the opera',p:'Montario Opera House',m:'mask',c:['#120306','#5a0a18','#ffd27a'],x:'Louis kills Sanctifex Forden and Fidelio. Basilio turns his fists on his old master.'},
+{d:'9/11',t:'The Elda general',p:'Altabury Heights',m:'duel',c:['#07070f','#22224a','#a9b8ff'],x:'Louis is an Elda in disguise, and he means to turn the whole world into Humans.'},
+{d:'9/24',t:'The Prince\'s body',p:'Ancient Eldan Sanctum',m:'sanctum',c:['#0a0a0a','#2c2416','#fff1c2'],x:'Will learns he was born of the Prince\'s soul, and awakens the Prince.'},
+{d:'9/26',t:'The Skybound Avatar',p:'Above Grand Trad',m:'avatar',c:['#07101e','#28406a','#bcd6ff'],x:'The final ascent begins. A month remains to reach Louis.'},
+{d:'10/26',t:'The Tyrant\'s Star',p:'The heavens',m:'star',c:['#0a0306','#3d0610','#ff4060'],x:'Louis, fused with the Royal Sceptre, fights to remake the world.'},
+{d:'10/26',t:'More\'s question',p:'Akademeia',m:'book',c:['#0b0718','#33215a','#e8c8ff'],x:'More is a young Hythlodaeus. Will refuses to let fantasy stay fiction.'},
+{d:'Epilogue',t:'Long live the king',p:'Grand Trad',m:'throne',c:['#120c04','#4a3410','#ffe08a'],x:'The avatar shows one face. Will is crowned, and a new Euchronia begins.'}
+];
+
+const CHARS=[
+{id:'will',n:'Will',g:'party',tr:'Elda',r:'Protagonist',f:{hair:'#c9d4e6',hs:'short',coat:'#1d2a44',trim:'#d9b45a',ft:'none'},
+d:'A quiet young Elda from a remote village, travelling under the resistance\'s orders to break the Prince\'s curse. You name him; guides call him Will.',
+des:'Pale hair, a dark traveller\'s coat with gilt trim, a longsword at the hip. His Seeker archetype is a white-and-gold armoured champion.',fa:'Prologue'},
+{id:'gallica',n:'Gallica',g:'party',tr:'Fairy',r:'Guide and companion',f:{hair:'#f2b3c6',hs:'long',coat:'#c94f7a',trim:'#fff1c2',ft:'wings',skin:'#ffe9de'},
+d:'A palm-sized fairy who can see magic, sense the Prince\'s curse and lead Will to Akademeia. Sharp-tongued and fiercely loyal.',
+des:'Tiny, winged and luminous, always hovering at Will\'s shoulder. Never fights, but guides every battle and bond. Her bond unlocks the Mage tree.',fa:'Prologue'},
+{id:'strohl',n:'Strohl',g:'party',tr:'Clemar',r:'Warrior',f:{hair:'#6b4a2e',hs:'tied',coat:'#2f4a2c',trim:'#c9a45a',ft:'horns'},
+d:'A Clemar noble whose village was destroyed by Humans. Honest, hot-headed and Will\'s first true friend.',
+des:'Ram-like Clemar horns, hair tied back, a noble\'s coat and a heavy blade. His Warrior archetype is a broad-shouldered swordsman in plate.',fa:'6/6, Nord Mines'},
+{id:'hulkenberg',n:'Hulkenberg',g:'party',tr:'Roussainte',r:'Knight',f:{hair:'#c23a2a',hs:'long',coat:'#7a1d24',trim:'#e7d6b0',ft:'ears'},
+d:'The Prince\'s sworn royal knight, disgraced when he fell. Formal, devoted and hungry beyond belief.',
+des:'Long Roussainte ears, flame-red hair, crimson and white armour. Her Knight archetype carries a tower shield and draws every blow.',fa:'6/11, the funeral'},
+{id:'heismay',n:'Heismay',g:'party',tr:'Eugief',r:'Thief',f:{hair:'#4a4250',hs:'short',coat:'#2a2433',trim:'#a9a0b8',ft:'bat',skin:'#9c8f9f'},
+d:'A former royal knight turned outlaw, framed for the Martira kidnappings. Older, calm and quietly grieving.',
+des:'Small and bat-like with wings along the arms; a dark coat and twin daggers. His Thief archetype is a lithe shadow built for speed.',fa:'Martira, July'},
+{id:'junah',n:'Junah',g:'party',tr:'Nidia',r:'Masked Dancer',f:{hair:'#f1d38a',hs:'long',coat:'#7a2a6a',trim:'#ffd27a',ft:'none'},
+d:'The Sanctist Church\'s famous prima donna, secretly a spy. Once enslaved, she was adopted by the family of the saint Rella.',
+des:'A diva\'s gown and theatrical poise; her Masked Dancer archetype moves like a stage performance, all fans, masks and flourishes.',fa:'August, Charadrius'},
+{id:'eupha',n:'Eupha',g:'party',tr:'Mustari',r:'Summoner',f:{hair:'#3d2a5a',hs:'long',coat:'#2c5a5a',trim:'#9ff0d6',ft:'eye3'},
+d:'A young priestess of Virga Island, raised to serve her people\'s faith, who wears a ritual mask until the truth breaks it.',
+des:'The third eye of the Mustari on her brow, island priestess robes. Her Summoner archetype calls spirits and beasts to the field.',fa:'Early September, Dragon Temple'},
+{id:'basilio',n:'Basilio',g:'party',tr:'Paripus',r:'Berserker',f:{hair:'#2c1c14',hs:'short',coat:'#5a2c14',trim:'#e08a3d',ft:'none',skin:'#b98a63'},
+d:'Louis\'s loyal lieutenant until Louis killed his brother Fidelio at the opera. Blunt, proud and strong as an ox.',
+des:'A massive frame in a soldier\'s coat; his Berserker archetype is a roaring juggernaut with a great weapon.',fa:'9/11, Montario Opera House'},
+{id:'louis',n:'Louis Guiabern',g:'foe',tr:'Elda (posing as Clemar)',r:'Main antagonist',f:{hair:'#e9e6ea',hs:'long',coat:'#1a1a1f',trim:'#b8102c',ft:'horns'},
+d:'A brilliant general running on true meritocracy, the darling of the radical young. Secretly an Elda traumatised by the sanctum\'s burning, he wants to turn everyone into Humans.',
+des:'Long white hair, false Clemar horns, a black military greatcoat with crimson lining.',fa:'6/11'},
+{id:'forden',n:'Forden',g:'foe',tr:'—',r:'Sanctifex of the Church',f:{hair:'#d9d2c4',hs:'bald',coat:'#efe6d2',trim:'#d9b45a',ft:'mitre'},
+d:'The 78th Sanctifex, head of the Sanctist Church and leader of its moderate faction; a leading candidate until Louis kills him at the opera.',
+des:'White and gold vestments and a tall mitre; the image of the Church\'s authority.',fa:'6/11'},
+{id:'zorba',n:'Zorba',g:'foe',tr:'—',r:'Louis\'s agent',f:{hair:'#2a2a2a',hs:'short',coat:'#2b1a33',trim:'#8f6bd6',ft:'hood'},
+d:'The necromancer behind the Day of Calamity, sent by Louis to wake a giant corpse and steal the Royal Sceptre.',
+des:'A hooded figure in grave-violet who commands skeletons and lightning.',fa:'6/11'},
+{id:'glodell',n:'Glodell',g:'foe',tr:'—',r:'Louis\'s lieutenant',f:{hair:'#8a6a3a',hs:'short',coat:'#3a2a1a',trim:'#c9a45a',ft:'none'},
+d:'Ambitious officer under Louis who runs for the throne himself; holds Junah hostage aboard the Charadrius.',des:'A sneering officer in Louis\'s colours.',fa:'Summer'},
+{id:'hythlodaeus',n:'Hythlodaeus V',g:'royal',tr:'—',r:'The late king',f:{hair:'#d9d2c4',hs:'short',coat:'#5a0a18',trim:'#d9b45a',ft:'crown'},
+d:'The murdered king whose posthumous spell launches the Royal Tournament.',des:'Crowned and bearded; his face, carved in stone, hangs over Grand Trad.',fa:'Prologue'},
+{id:'more',n:'More',g:'royal',tr:'—',r:'Author in Akademeia',f:{hair:'#3a2a1a',hs:'short',coat:'#2a2a3a',trim:'#f3dc95',ft:'hat'},
+d:'The mysterious writer who keeps Akademeia and its utopian novel. In the end he is revealed as a younger Hythlodaeus.',des:'A scholar\'s hat and robe in an endless library.',fa:'6/5'},
+{id:'grius',n:'Grius',g:'ally',tr:'—',r:'Resistance veteran',f:{hair:'#8a8a8a',hs:'short',coat:'#3a3a2a',trim:'#b8ab93',ft:'beard'},
+d:'A seasoned warrior of the resistance who escorts Will to the capital; Maria\'s father.',des:'Grey-bearded and weathered, built like an old soldier.',fa:'6/6'},
+{id:'fidelio',n:'Fidelio Magnus',g:'ally',tr:'Paripus',r:'Basilio\'s brother',f:{hair:'#3a2a1a',hs:'tied',coat:'#4a3020',trim:'#c9a45a',ft:'none',skin:'#b98a63'},
+d:'Louis\'s other lieutenant, the gentler of the two brothers, slain by Louis at the opera.',des:'Leaner than Basilio, in the same officer\'s coat.',fa:'Summer'}
+];
+
+const PARTY=[
+{id:'will',n:'Will',a:'Seeker',chain:['Seeker','Magic Seeker','Soul Hacker'],roy:'Prince',role:'All-rounder: sword, lightning and healing; the only one who wields Synthesis with everyone.',el:['Electric','Slash','Healing'],
+sk:[['Zio','Single-target lightning from the first battle on.'],['Dia','Light healing on one ally.'],['Synthesis','Combined attacks with any partner who knows the matching skill.'],['Prince (royal)','His own royal form, earned by accepting the truth on 9/24.']],
+look:{metal:'#efe6d2',cape:'#1d2a44',helm:'crest',wp:'sword',glow:'#8fb8ff'}},
+{id:'strohl',n:'Strohl',a:'Warrior',chain:['Warrior','Swordmaster','Samurai'],roy:'Royal Warrior',role:'Heavy slashing damage and high critical rate; the party\'s blade.',el:['Slash','Critical'],
+sk:[['Cleave-type slashes','Strong single-target Slash attacks.'],['Charge','Doubles the next physical hit.'],['Hassou Tobi (royal)','Hits all enemies eight times; physical kills cost no turn icon.']],
+look:{metal:'#c9b27a',cape:'#2f4a2c',helm:'horn',wp:'greatsword',glow:'#ffb35a'}},
+{id:'hulkenberg',n:'Hulkenberg',a:'Knight',chain:['Knight','Magic Knight','Paladin / Dark Knight'],roy:'Royal Knight',role:'The wall: high HP and defence, draws aggro, absorbs blows and covers allies.',el:['Pierce','Defence','Light'],
+sk:[['Guard and taunt','Draws enemy attacks to herself.'],['Magic Knight spells','Fire and ice mixed with lance work.'],['Royal Knight','Peak tanking with party-wide protection.']],
+look:{metal:'#e7d6b0',cape:'#7a1d24',helm:'visor',wp:'lance',glow:'#ff6a5a'}},
+{id:'heismay',n:'Heismay',a:'Thief',chain:['Thief','Assassin','Ninja'],roy:'Royal Thief',role:'Speed, wind, item theft and extra actions; denies enemies their turns.',el:['Wind','Slash','Speed'],
+sk:[['Garu','Wind attacks.'],['Steal','Lifts items mid-battle.'],['Royal Thief passives','Can deny most enemy actions and hand the turn back to the party.']],
+look:{metal:'#8f889c',cape:'#2a2433',helm:'bat',wp:'daggers',glow:'#9fe0ff'}},
+{id:'junah',n:'Junah',a:'Masked Dancer',chain:['Masked Dancer','Persona Master'],roy:'Royal Masked Dancer',role:'Elemental debuffer and buffer; turns the party\'s next blows into finishers.',el:['Debuff','Buff','Elemental'],
+sk:[['Dance debuffs','Lower enemy attack, defence and accuracy.'],['Elemental arts','Cover gaps in the party\'s weaknesses.'],['Masquerade Charge (royal)','Charges physical power for the whole party at once.']],
+look:{metal:'#f1d38a',cape:'#7a2a6a',helm:'mask',wp:'fan',glow:'#ff8ad6'}},
+{id:'eupha',n:'Eupha',a:'Summoner',chain:['Summoner','Devil Summoner'],roy:'Royal Summoner',role:'Summons that hit hard, heal and reshape the turn order.',el:['Summon','Healing','Almighty'],
+sk:[['Summons','Call spirits that strike or support.'],['Devil Summoner','A deeper bestiary for late game.'],['Summon Harvest God (royal)','Revives and heals the whole party; summon kills refund a turn icon.']],
+look:{metal:'#9ff0d6',cape:'#2c5a5a',helm:'eye',wp:'staff',glow:'#79f0b8'}},
+{id:'basilio',n:'Basilio',a:'Berserker',chain:['Berserker','Destroyer'],roy:'Royal Berserker',role:'Massive physical Strike damage and defence-shredding debuffs.',el:['Strike','Debuff'],
+sk:[['Berserk strikes','Huge single hits at a cost to defence.'],['Destroyer','Breaks enemy defences for the party.'],['Royal Berserker','Needs bond 8, Destroyer 20 and Martial Artist 20.']],
+look:{metal:'#d9a06a',cape:'#5a2c14',helm:'horn',wp:'axe',glow:'#ff7a3d'}}
+];
+
+const TREES=[
+['Seeker','Seeker → Magic Seeker → Soul Hacker','More','Hybrid magic and steel'],
+['Mage','Mage → Wizard → Elemental Master / Warlock','Gallica','Elemental attack magic'],
+['Warrior','Warrior → Swordmaster → Samurai','Strohl','Slash damage, criticals'],
+['Knight','Knight → Magic Knight → Paladin / Dark Knight','Hulkenberg','Defence and cover'],
+['Thief','Thief → Assassin → Ninja','Heismay','Speed, theft, extra turns'],
+['Masked Dancer','Masked Dancer → Persona Master','Junah','Buffs and debuffs'],
+['Summoner','Summoner → Devil Summoner','Eupha','Summons'],
+['Berserker','Berserker → Destroyer','Basilio','Strike damage'],
+['Healer','Healer → Cleric → Savior','Maria','Healing and revival'],
+['Brawler','Brawler → Pugilist → Martial Artist','Catherina','Fists and strike chains'],
+['Gunner','Gunner → Sniper → Dragoon','Neuras','Pierce damage from range'],
+['Faker','Faker → Trickster','Alonzo','Ailments and tricks'],
+['Merchant','Merchant → Tycoon','Brigitta','Paying reales for power'],
+['Commander','Commander → General → Warlord','Bardon','Orders, buffs, tactics']
+];
+
+const FOLLOWERS=[
+{n:'More',tribe:'—',tree:'Seeker',w:'Akademeia, in dreams; from 6/5',x:'The author in the endless library. Ranks rise as the story turns his novel\'s pages; rank 3 opens Magic Seeker, rank 7 Soul Hacker.',f:'more'},
+{n:'Gallica',tribe:'Fairy',tree:'Mage',w:'Always at your side',x:'Ranks up through story beats and night-time talks. Elite: Elemental Master and Warlock.',f:'gallica'},
+{n:'Strohl',tribe:'Clemar',tree:'Warrior',w:'Joins in the Nord Mines, 6/6',x:'Rank 7 helps unlock Samurai. Rank 8 gives Royal Warrior.',f:'strohl'},
+{n:'Hulkenberg',tribe:'Roussainte',tree:'Knight',w:'Joins at the funeral, 6/11',x:'Rank 3: Magic Knight. Rank 7: Paladin and Dark Knight. Rank 8: Royal Knight.',f:'hulkenberg'},
+{n:'Heismay',tribe:'Eugief',tree:'Thief',w:'Joins in Martira, July',x:'Rank 7 opens Ninja. Rank 8 gives Royal Thief.',f:'heismay'},
+{n:'Junah',tribe:'Nidia',tree:'Masked Dancer',w:'Joins after the Charadrius, August',x:'Rank 6 helps unlock Persona Master. Rank 8 gives Royal Masked Dancer.',f:'junah'},
+{n:'Eupha',tribe:'Mustari',tree:'Summoner',w:'Joins at the Dragon Temple, September',x:'Rank 6 helps unlock Devil Summoner. Rank 8 gives Royal Summoner.',f:'eupha'},
+{n:'Basilio',tribe:'Paripus',tree:'Berserker',w:'Joins at Altabury Heights, 9/11',x:'Rank 8 gives Royal Berserker.',f:'basilio'},
+{n:'Maria',tribe:'—',tree:'Healer',w:'Hushed Honeybee Inn, Grand Trad',x:'Grius\'s daughter. Cleric at rank 3, Savior at rank 8.',f:{hair:'#c98a5a',hs:'tied',coat:'#e7d6b0',trim:'#5a8a5a',ft:'none'}},
+{n:'Catherina',tribe:'—',tree:'Brawler',w:'Grand Trad Mausoleum, then Altabury Heights',x:'Starts with the request “A Friend in Need”; later meetings need Tolerance 5. Martial Artist at rank 8.',f:{hair:'#2a1a1a',hs:'long',coat:'#3a1a2a',trim:'#e08a8a',ft:'none'}},
+{n:'Neuras',tribe:'Ishkia',tree:'Gunner',w:'Komero village, near Martira',x:'An eccentric inventor; ranks rise by finishing his relic requests. Dragoon at rank 8.',f:{hair:'#e8e2d0',hs:'short',coat:'#3a4a5a',trim:'#c9a45a',ft:'goggles'}},
+{n:'Alonzo',tribe:'—',tree:'Faker',w:'Martira, outside the tavern, from ~6/29',x:'First met as the “Pompous Man”; request “A Dagger, a Ring and a Rake”. Trickster at rank 8.',f:{hair:'#3a6ad6',hs:'short',coat:'#2a2a5a',trim:'#d9b45a',ft:'none'}},
+{n:'Brigitta',tribe:'—',tree:'Merchant',w:'Sunlumeo Street, Grand Trad',x:'Request “A Bullish Embargo” (needs Wisdom 2). Tycoon at rank 8.',f:{hair:'#d98a2a',hs:'tied',coat:'#5a3a14',trim:'#f3dc95',ft:'none'}},
+{n:'Bardon',tribe:'—',tree:'Commander',w:'Thoroughfare Square, Martira',x:'Available after the kidnapper case. General at rank 3, Warlord at rank 8.',f:{hair:'#5a5a5a',hs:'short',coat:'#3a2a1a',trim:'#b8ab93',ft:'beard'}}
+];
+
+const VIRT=[['Courage','Facing danger and pressure. Gates bold choices and certain bonds.'],['Wisdom','Knowledge from books and study. Brigitta\'s request asks for Wisdom 2.'],['Tolerance','Patience with others. Catherina\'s later meetings need Tolerance 5.'],['Eloquence','Persuasion and speech; vital for a candidate.'],['Imagination','Seeing what could be: the root of every fantasy.']];
+
+/* Calendar: month -> list; windows and deadlines */
+const CAL={
+'6/5':[['story','Night: first visit to Akademeia; More becomes a follower']],
+'6/6':[['story','Nord Mines: Will awakens the Seeker; Strohl and Grius join']],
+'6/11':[['story','Royal funeral; the Royal Tournament is proclaimed; Hulkenberg joins'],['story','Regalith Grand Cathedral opens']],
+'6/21':[['dl','Deadline: stop Zorba in the Regalith Grand Cathedral']],
+'6/28':[['story','Travel to Martira; the kidnapping case begins']],
+'6/29':[['bond','Alonzo can be found outside the Martira tavern']],
+'7/5':[['story','Kriegante Castle: the hunt for the real kidnapper']],
+'7/16':[['dl','Deadline: clear Kriegante Castle']],
+'7/23':[['story','Port Brilehaven: plan to board the Skyrunner Charadrius']],
+'8/12':[['dl','Deadline: infiltrate the Charadrius; Junah joins']],
+'8/19':[['story','Virga Island: the search for the dragon lance Drakodios']],
+'9/5':[['dl','Deadline: clear the Dragon Temple; Eupha joins']],
+'9/10':[['story','Sanctist festival at Altabury Heights (approx.)']],
+'9/11':[['story','Saint\'s Day: Forden and Fidelio slain; Basilio joins']],
+'9/24':[['story','Ancient Eldan Sanctum: the truth of Will and the Prince']],
+'9/26':[['story','The Skybound Avatar opens']],
+'10/25':[['dl','Deadline: clear the Skybound Avatar']],
+'10/26':[['story','Tyrant\'s Star: the final battle with Louis']]
+};
+const WINDOWS=[['6/11','6/21','Regalith Grand Cathedral'],['7/5','7/16','Kriegante Castle'],['7/23','8/12','Skyrunner Charadrius'],['8/19','9/5','Dragon Temple'],['9/26','10/25','Skybound Avatar']];
+const WD=['Idlesday','Flamesday','Watersday','Arboursday','Metalsday'];
+const MONTHS=[[6,'June'],[7,'July'],[8,'August'],[9,'September'],[10,'October']];
+
+const PLACES=[
+{id:'grandtrad',n:'Royal Capital Grand Trad',k:'town',x:500,y:330,reg:'Kingdom of Euchronia, heartland',d:'The capital and your base: the Regalith Grand Cathedral, the Mausoleum, Sunlumeo Street\'s shops and the Hushed Honeybee Inn, where Maria works.',more:'Followers: Maria, Brigitta, Catherina (first meeting).',date:'6/11'},
+{id:'cathedral',n:'Regalith Grand Cathedral',k:'dungeon',x:560,y:285,lp:'a',reg:'Grand Trad',d:'Seat of the Sanctist Church, taken over by Zorba for the Day of Calamity.',more:'Boss: Zorba, and the Human Avades outside. Window 6/11 – 6/21.',date:'6/21'},
+{id:'fort',n:'Northern Border Fort',k:'dungeon',x:430,y:80,lp:'a',reg:'The northern frontier',d:'The first dungeon, crossed on the journey south.',more:'Boss: the Human Gorleo.',date:'6/5'},
+{id:'nord',n:'Nord Mines',k:'dungeon',x:410,y:150,reg:'North, on the road to the capital',d:'Old mine tunnels where Will awakens the Seeker and Strohl joins.',more:'Bosses: Captain Kilinger, the Human Fulquilo and the Fire Dragon Mauna.',date:'6/6'},
+{id:'martira',n:'Martira',k:'town',x:320,y:470,reg:'Southern plains',d:'A humble, friendly town famous for its larva dishes, haunted by the kidnapping case.',more:'Followers: Bardon, Alonzo. Komero village lies close by.',date:'6/28'},
+{id:'kriegante',n:'Kriegante Castle',k:'dungeon',x:230,y:530,reg:'Near Martira',d:'Story dungeon of the Martira chapter, where Sanctoress Joanna hides the truth.',more:'Main quest: Apprehend the Real Kidnapper. Window 7/5 – 7/16.',date:'7/16'},
+{id:'sandworm',n:'Giant Sandworm\'s Nest',k:'dungeon',x:180,y:400,reg:'The western sands',d:'A living cavern inside a colossal worm, linked to the hunt for Heismay.',more:'Opens in early July alongside the Martira chapter.',date:'7/5'},
+{id:'komero',n:'Komero',k:'village',x:390,y:560,reg:'Near Martira',d:'Small village where Neuras\'s relic requests lead.',more:'Follower: Neuras.',date:''},
+{id:'brilehaven',n:'Port Brilehaven',k:'town',x:790,y:430,reg:'Principality of Oceana, east coast',d:'A trading port where Louis hosts his soirée.',more:'Party: Junah joins here.',date:'7/23'},
+{id:'charadrius',n:'Skyrunner Charadrius',k:'dungeon',x:860,y:330,reg:'Airborne off Brilehaven',d:'Louis\'s flying warship; sneak in for the key to his private chambers.',more:'Boss: Glodell. Window 7/23 – 8/12.',date:'8/12'},
+{id:'virga',n:'Virga Island',k:'town',x:860,y:600,reg:'Malnova Archipelago',d:'Home of the Mustari and their island faith.',more:'Party: Eupha joins here.',date:'8/19'},
+{id:'dragon',n:'Dragon Temple',k:'dungeon',x:925,y:555,lp:'a',reg:'Virga Island',d:'Ancient temple guarding the dragon lance Drakodios.',more:'Window 8/19 – 9/5.',date:'9/5'},
+{id:'altabury',n:'Altabury Heights',k:'town',x:670,y:185,reg:'Principality of Montario, northern highlands',d:'A grand highland city of the Church\'s festivals. Malva lies to its south.',more:'Follower: Catherina (later meetings). Party: Basilio joins.',date:'9/10'},
+{id:'opera',n:'Montario Opera House',k:'dungeon',x:780,y:110,lp:'a',reg:'Altabury Heights',d:'Scene of the Saint\'s Day massacre.',more:'Louis kills Forden and Fidelio here.',date:'9/11'},
+{id:'sanctum',n:'Ancient Eldan Sanctum',k:'dungeon',x:170,y:200,lp:'a',reg:'Hidden in the western wilds',d:'Ruined holy place of the Elda, where the Prince lies.',more:'Story day 9/24. Refusing the truth here leads to a bad ending.',date:'9/24'},
+{id:'academy',n:'Royal Mage Academy ruins',k:'dungeon',x:300,y:270,reg:'West of the capital',d:'Ruins visited on the road to the Elda sanctum in the late game.',more:'Late-game story area.',date:'9/24'},
+{id:'avatar',n:'Skybound Avatar',k:'sky',x:380,y:400,reg:'Above Grand Trad',d:'The king\'s colossal avatar, now a fortress in the sky.',more:'Window 9/26 – 10/25. Louis offers you a shared throne here.',date:'10/25'},
+{id:'star',n:'Tyrant\'s Star',k:'sky',x:590,y:50,lp:'r',reg:'The heavens',d:'The last dungeon and the final battle against Louis.',more:'10/26. Three phases.',date:'10/26'},
+{id:'malva',n:'Malva',k:'village',x:700,y:250,reg:'South of Altabury Heights',d:'A small town on the highland road.',more:'One of the villages counted for the Globetrotter trophy, with Ligno, Komero, Inundo and Silento.',date:''},
+{id:'akademeia',n:'Akademeia',k:'sky',x:120,y:70,reg:'Beyond the world, in dreams',d:'More\'s library outside time, reached in sleep.',more:'Bond with More; archetypes are managed here.',date:'6/5'}
+];
+
+const ENDS=[
+{t:'The Prince lost',when:'9/24, Ancient Eldan Sanctum',x:'Refuse to accept what the voice tells you about yourself and the Prince. Fantasy dies with him, and the story ends there.'},
+{t:'Co-rulers with Louis',when:'Skybound Avatar, 9/26 – 10/25',x:'Agree with Louis when he offers to share the throne. You rule Euchronia together, on his terms.'},
+{t:'Only a fiction',when:'10/26, Tyrant\'s Star',x:'Accept More\'s view that the utopia can never be more than a story. The world of the novel stays on the page.'},
+{t:'True ending',when:'10/26, Tyrant\'s Star',x:'Answer Louis truthfully, reject every trap, defeat him and the Sceptre, and the stone avatar shows only Will\'s face. Long live the king.',tr:1}
+];
+
+/* ---------- ART ---------- */
+const H=(s)=>s;
+function grain(id){return `<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#000" opacity=".5"/></pattern>`}
+function hero(x,y,s,glow){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0 L-12 -70 Q-20 -90 -6 -104 Q0 -118 8 -104 Q20 -90 12 -70 L18 0 Z" fill="#050305"/><path d="M-12 -70 L-40 -10 L-14 -40Z" fill="#050305"/><path d="M14 -80 L60 -150" stroke="#050305" stroke-width="6"/><circle cx="-34" cy="-118" r="7" fill="${glow}"/><circle cx="-34" cy="-118" r="18" fill="${glow}" opacity=".25"/></g>`}
+function crowd(y,col,n,seed){let s=seed||7,o='';for(let i=0;i<n;i++){s=s*16807%2147483647;const x=i*(1640/n)-20+(s%30),h=40+(s%46);o+=`<ellipse cx="${x}" cy="${y-h}" rx="14" ry="16" fill="${col}"/><path d="M${x-26} ${y} Q${x-24} ${y-h+10} ${x} ${y-h+8} Q${x+24} ${y-h+10} ${x+26} ${y}Z" fill="${col}"/>`}return o}
+const MOTIF={
+thorns:(a)=>`<g fill="#120814"><rect x="560" y="560" width="480" height="60" rx="8"/><path d="M600 560 Q800 470 1000 560Z" fill="#2a1a33"/><ellipse cx="800" cy="520" rx="150" ry="34" fill="#e8dcef" opacity=".85"/><circle cx="670" cy="505" r="26" fill="#f2e6f5"/></g><g fill="none" stroke="#0a040c" stroke-width="16" stroke-linecap="round"><path d="M300 900 C380 600 520 520 620 380 S900 160 1000 300 S1200 520 1300 900"/><path d="M200 900 C320 700 420 300 700 220"/><path d="M1400 900 C1260 700 1200 360 900 240"/></g><g fill="${a}">${[[620,380],[700,220],[900,240],[1000,300],[1150,460]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20"/><circle cx="${x}" cy="${y}" r="44" opacity=".2"/>`).join('')}</g>`,
+crown:(a)=>`<g fill="#0a0406"><rect x="200" y="640" width="1200" height="40"/><path d="M260 640 L260 470 Q300 430 340 470 L340 640Z"/><rect x="340" y="560" width="900" height="80" rx="6"/></g><g transform="translate(820 380) rotate(-18)"><path d="M-220 80 L-250 -130 L-120 -20 L0 -180 L120 -20 L250 -130 L220 80Z" fill="#d9b45a" stroke="#3a2a10" stroke-width="8"/><rect x="-232" y="70" width="464" height="64" fill="#b8902e" stroke="#3a2a10" stroke-width="8"/><circle cx="0" cy="102" r="18" fill="${a}"/><circle cx="-130" cy="102" r="14" fill="${a}"/><circle cx="130" cy="102" r="14" fill="${a}"/><circle cx="0" cy="-180" r="16" fill="#fff1c2"/></g>${[[700,560],[760,620],[900,600],[960,680]].map(([x,y])=>`<path d="M${x} ${y-30} Q${x+14} ${y} ${x} ${y+10} Q${x-14} ${y} ${x} ${y-30}Z" fill="${a}"/>`).join('')}`,
+fort:(a)=>`<g fill="#0a0e16"><path d="M0 620 L0 520 L80 520 L80 490 L120 490 L120 520 L300 520 L300 470 L360 470 L360 520 L520 520 L520 620Z"/><path d="M1100 620 L1100 500 L1160 500 L1160 470 L1210 470 L1210 500 L1600 500 L1600 620Z"/></g><g fill="#05070c"><ellipse cx="800" cy="360" rx="190" ry="160"/><path d="M690 470 L640 760 L660 760 L730 500Z M910 470 L960 760 L940 760 L870 500Z M760 500 L740 760 L760 760 L790 500Z M840 500 L860 760 L840 760 L810 500Z"/><path d="M620 320 Q520 240 560 160 Q600 260 660 280Z M980 320 Q1080 240 1040 160 Q1000 260 940 280Z"/></g>${[[740,330],[800,300],[860,330],[770,390],[830,390]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="${a}"/>`).join('')}`,
+book:(a)=>`<g><path d="M400 760 Q600 700 800 740 Q1000 700 1200 760 L1200 800 Q1000 750 800 790 Q600 750 400 800Z" fill="#efe6d2"/><path d="M800 740 L800 790" stroke="#8a7a5a" stroke-width="4"/><path d="M430 762 Q610 712 790 748 M810 748 Q990 712 1170 762" stroke="#c9b893" stroke-width="3" fill="none"/></g><g fill="#0a0d18"><path d="M720 740 L740 300 L760 280 L760 200 L790 140 L800 80 L810 140 L840 200 L840 280 L860 300 L880 740Z"/><rect x="620" y="560" width="100" height="180"/><rect x="880" y="600" width="90" height="140"/></g><g fill="${a}">${[[790,330],[810,330],[790,420],[810,420],[790,510],[810,510],[790,600],[810,600],[650,620],[920,650]].map(([x,y])=>`<rect x="${x-6}" y="${y-14}" width="12" height="28"/>`).join('')}</g>`,
+mine:(a)=>`<g><path d="M0 0 L1600 0 L1600 900 L1180 900 Q1200 500 1060 340 Q800 120 540 340 Q400 500 420 900 L0 900Z" fill="#0b0503"/><path d="M560 900 Q620 560 800 520 Q980 560 1040 900Z" fill="${a}" opacity=".35"/>${[[700,760],[800,700],[900,760],[760,820],[850,820]].map(([x,y],i)=>`<path d="M${x-40} 900 Q${x-30} ${y} ${x} ${y-120-i*10} Q${x+30} ${y} ${x+40} 900Z" fill="${i%2?'#ffd27a':a}" opacity=".85"/>`).join('')}<path d="M420 900 L460 700 L520 900Z M1120 900 L1160 680 L1200 900Z" fill="#0b0503"/></g>`,
+face:(a)=>`<g transform="translate(800 330)"><path d="M-260 -40 Q-270 -230 0 -250 Q270 -230 260 -40 Q250 120 150 230 Q60 300 0 300 Q-60 300 -150 230 Q-250 120 -260 -40Z" fill="#8c7f72"/><path d="M-260 -40 Q-270 -230 0 -250 L0 300 Q-60 300 -150 230 Q-250 120 -260 -40Z" fill="#6f645a"/><path d="M-200 -80 Q-130 -110 -60 -70 M60 -70 Q130 -110 200 -80" stroke="#2a221c" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M-170 -10 Q-115 10 -60 -10 M60 -10 Q115 10 170 -10" stroke="#1a1410" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-160 -4 Q-115 30 -66 -4Z M66 -4 Q115 30 160 -4Z" fill="#000" opacity=".25"/><path d="M0 -40 L-34 95 L34 95Z" fill="#5a5048"/><path d="M-70 150 L70 150" stroke="#2a221c" stroke-width="10" stroke-linecap="round"/><path d="M-150 120 Q-120 300 0 320 Q120 300 150 120 Q80 200 0 200 Q-80 200 -150 120Z" fill="#5f554c"/><path d="M-200 -230 L-170 -330 L-90 -270 L0 -360 L90 -270 L170 -330 L200 -230Z" fill="${a}" stroke="#3a2a10" stroke-width="8"/><path d="M-120 -150 L-90 -60 L-130 40 M140 -170 L110 -40" stroke="#3a322a" stroke-width="5" fill="none"/></g><g fill="#05040a"><path d="M0 760 L120 660 L160 690 L220 600 L260 620 L300 540 L340 620 L420 640 L480 700 L560 680 L640 720 L760 700 L860 720 L960 690 L1060 700 L1160 640 L1220 600 L1260 560 L1300 610 L1360 640 L1440 660 L1520 700 L1600 680 L1600 900 L0 900Z"/></g>${crowd(900,'#020203',30,11)}`,
+duel:(a)=>`<circle cx="800" cy="300" r="190" fill="${a}" opacity=".85"/><circle cx="800" cy="300" r="260" fill="${a}" opacity=".15"/><g fill="#050305"><rect x="0" y="720" width="1600" height="180"/><g transform="translate(560 720)"><path d="M-30 0 L-20 -200 Q-34 -250 0 -270 Q34 -250 20 -200 L30 0Z"/><path d="M14 -190 L170 -330" stroke="#050305" stroke-width="10"/></g><g transform="translate(1040 720)"><path d="M-40 0 L-26 -220 Q-40 -270 0 -290 Q40 -270 26 -220 L40 0Z"/><path d="M-26 -282 Q-60 -320 -44 -340 Q-30 -310 -14 -290Z M26 -282 Q60 -320 44 -340 Q30 -310 14 -290Z"/><path d="M-30 -220 L-140 0 L-40 -40Z M30 -220 L160 0 L40 -40Z"/><path d="M-18 -200 L-170 -330" stroke="#050305" stroke-width="10"/></g></g>`,
+cathedral:(a)=>`<g fill="#08060c"><path d="M520 900 L520 380 L560 300 L600 380 L600 900Z M1000 900 L1000 380 L1040 300 L1080 380 L1080 900Z"/><path d="M600 900 L600 420 L800 200 L1000 420 L1000 900Z"/><path d="M790 200 L800 40 L810 200Z"/><rect x="200" y="620" width="320" height="280"/><rect x="1080" y="620" width="320" height="280"/></g><circle cx="800" cy="470" r="90" fill="${a}"/><g stroke="#08060c" stroke-width="8">${[0,30,60,90,120,150].map(r=>`<line x1="800" y1="380" x2="800" y2="560" transform="rotate(${r} 800 470)"/>`).join('')}</g><circle cx="800" cy="470" r="28" fill="#08060c"/><path d="M740 900 L740 700 Q800 630 860 700 L860 900Z" fill="${a}" opacity=".7"/>${[[320,700],[400,700],[1180,700],[1260,700]].map(([x,y])=>`<path d="M${x} ${y+60} L${x} ${y} Q${x+20} ${y-30} ${x+40} ${y} L${x+40} ${y+60}Z" fill="${a}" opacity=".5"/>`).join('')}`,
+castle:(a)=>`<circle cx="1180" cy="200" r="110" fill="${a}"/><circle cx="1180" cy="200" r="170" fill="${a}" opacity=".18"/><g fill="#0c0704"><path d="M0 900 L0 720 Q300 640 520 700 L700 560 L1000 600 L1200 720 Q1400 680 1600 740 L1600 900Z"/><path d="M640 600 L640 360 L620 360 L620 320 L660 320 L660 340 L690 340 L690 320 L720 320 L720 360 L700 360 L700 420 L880 420 L880 280 L860 280 L860 240 L900 240 L900 200 L920 170 L940 200 L940 240 L980 240 L980 280 L960 280 L960 600Z"/></g>${[[760,470],[820,470],[920,330],[660,400]].map(([x,y])=>`<rect x="${x-7}" y="${y-14}" width="14" height="24" fill="${a}"/>`).join('')}`,
+ship:(a)=>`<g fill="#e9f4f7" opacity=".14"><ellipse cx="300" cy="640" rx="320" ry="60"/><ellipse cx="1300" cy="700" rx="380" ry="70"/><ellipse cx="900" cy="760" rx="420" ry="60"/></g><g transform="translate(800 380)"><path d="M-420 40 Q-300 160 0 170 Q300 160 460 20 L380 20 L-360 30Z" fill="#071016"/><path d="M-300 30 L-260 -210 L-60 -220 L-80 30Z M-20 30 L0 -280 L240 -260 L200 30Z" fill="#0c1c24"/><path d="M-260 -210 L-60 -220 M0 -280 L240 -260" stroke="${a}" stroke-width="6"/><path d="M460 20 L560 -20" stroke="#071016" stroke-width="12"/><circle cx="-440" cy="60" r="40" fill="none" stroke="#071016" stroke-width="10"/>${[-260,-160,-60,40,140,240].map(x=>`<circle cx="${x}" cy="90" r="10" fill="${a}"/>`).join('')}</g>`,
+dragon:(a)=>`<g fill="#03100b"><path d="M0 900 L0 760 Q400 700 700 740 L800 640 L900 740 Q1200 700 1600 760 L1600 900Z"/><path d="M760 660 L760 600 L800 560 L840 600 L840 660Z"/></g><g transform="translate(800 330)" fill="#020a07"><path d="M-40 0 Q0 -40 60 -20 Q140 10 160 80 Q120 40 60 40 Q20 60 -40 0Z"/><path d="M-20 -10 Q-240 -260 -620 -200 Q-420 -150 -380 -90 Q-300 -120 -240 -60 Q-200 -100 -120 -40Z"/><path d="M40 -20 Q260 -280 640 -220 Q440 -160 400 -100 Q320 -130 260 -70 Q220 -110 130 -40Z"/><path d="M60 -20 Q100 -120 70 -170 Q120 -140 130 -110 L170 -130 L150 -90 Q130 -40 90 -10Z"/><path d="M150 80 Q220 220 120 320 Q160 220 110 120Z"/></g><circle cx="935" cy="190" r="8" fill="${a}"/>`,
+mask:(a)=>`<path d="M0 0 L380 0 Q300 300 360 900 L0 900Z M1600 0 L1220 0 Q1300 300 1240 900 L1600 900Z" fill="#5a0a18"/><path d="M0 0 L1600 0 L1600 90 Q800 170 0 90Z" fill="#3a0510"/><g stroke="#2a0208" stroke-width="6" fill="none"><path d="M80 120 Q120 500 60 900 M200 110 Q240 520 200 900 M1520 120 Q1480 500 1540 900 M1400 110 Q1360 520 1400 900"/></g><g transform="translate(680 420) rotate(-12)"><path d="M-130 -150 Q0 -190 130 -150 Q150 40 0 170 Q-150 40 -130 -150Z" fill="#efe6d2"/><path d="M-80 -40 Q-50 -70 -20 -40 Q-50 -30 -80 -40Z M20 -40 Q50 -70 80 -40 Q50 -30 20 -40Z" fill="#120306"/><path d="M-60 60 Q0 110 60 60 Q0 80 -60 60Z" fill="#120306"/></g><g transform="translate(940 450) rotate(14)"><path d="M-130 -150 Q0 -190 130 -150 Q150 40 0 170 Q-150 40 -130 -150Z" fill="#141014"/><path d="M-80 -30 Q-50 -60 -20 -30 Q-50 -40 -80 -30Z M20 -30 Q50 -60 80 -30 Q50 -40 20 -30Z" fill="${a}"/><path d="M-60 90 Q0 40 60 90 Q0 70 -60 90Z" fill="${a}"/></g>${[[780,680],[820,740],[760,780]].map(([x,y])=>`<path d="M${x} ${y-24} Q${x+12} ${y} ${x} ${y+8} Q${x-12} ${y} ${x} ${y-24}Z" fill="#e0324f"/>`).join('')}`,
+sanctum:(a)=>`<path d="M720 0 L880 0 L1060 900 L540 900Z" fill="${a}" opacity=".22"/><g fill="#080706">${[220,420,1080,1280].map((x,i)=>`<path d="M${x} 900 L${x} ${420+i%2*80} Q${x+50} ${330+i%2*80} ${x+100} ${420+i%2*80} L${x+100} 900 L${x+80} 900 L${x+80} ${460+i%2*80} Q${x+50} ${400+i%2*80} ${x+20} ${460+i%2*80} L${x+20} 900Z"/>`).join('')}<rect x="0" y="780" width="1600" height="120"/><rect x="600" y="720" width="400" height="60"/></g><ellipse cx="800" cy="700" rx="160" ry="26" fill="${a}"/><circle cx="660" cy="690" r="24" fill="${a}"/>`,
+avatar:(a)=>`<g fill="#0a1424"><path d="M500 520 L1100 520 L1000 640 L900 760 L820 860 L760 740 L660 640Z"/><path d="M560 520 L560 340 L620 300 L620 240 L680 200 L700 140 L720 200 L760 240 L760 300 L800 260 L820 160 L840 260 L880 300 L880 240 L920 200 L940 140 L960 200 L1000 240 L1000 300 L1040 340 L1040 520Z"/></g><g fill="${a}">${[[700,330],[760,380],[820,320],[880,380],[940,330],[820,440]].map(([x,y])=>`<rect x="${x-8}" y="${y-16}" width="16" height="30"/>`).join('')}</g><g fill="#0a1424">${[[300,700],[1300,640],[200,420],[1400,380]].map(([x,y])=>`<path d="M${x-60} ${y} L${x+60} ${y} L${x} ${y+80}Z"/>`).join('')}</g><g fill="#e9f4f7" opacity=".12"><ellipse cx="400" cy="800" rx="400" ry="70"/><ellipse cx="1250" cy="830" rx="420" ry="70"/></g>`,
+star:(a)=>{const pts=[];for(let i=0;i<24;i++){const r=i%2?150:360,t=i/24*Math.PI*2;pts.push((800+Math.cos(t)*r).toFixed(0)+','+(360+Math.sin(t)*r).toFixed(0))}return `<circle cx="800" cy="360" r="420" fill="${a}" opacity=".12"/><polygon points="${pts.join(' ')}" fill="#14030a" stroke="${a}" stroke-width="6"/><circle cx="800" cy="360" r="90" fill="${a}"/><circle cx="800" cy="360" r="40" fill="#fff"/><g fill="#050103"><path d="M0 900 L0 780 L1600 780 L1600 900Z"/></g>`},
+throne:(a)=>`<g fill="#120c04"><rect x="0" y="760" width="1600" height="140"/><path d="M620 760 L620 360 Q620 260 700 230 L800 150 L900 230 Q980 260 980 360 L980 760Z"/><rect x="560" y="560" width="480" height="60"/><path d="M200 120 L200 620 L300 560 L400 620 L400 120Z M1200 120 L1200 620 L1300 560 L1400 620 L1400 120Z" fill="#5a0a18"/></g><g transform="translate(800 110)"><path d="M-80 40 L-90 -40 L-45 0 L0 -60 L45 0 L90 -40 L80 40Z" fill="${a}"/></g><g fill="#050302"><path d="M770 560 L760 400 Q750 360 800 340 Q850 360 840 400 L830 560Z"/></g>${crowd(900,'#050302',26,5)}`
+};
+function scene(e,i,big){const id='e'+i,[c1,c2,a]=e.c;return `<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="${id}v" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient><radialGradient id="${id}g" cx=".5" cy=".38" r=".5"><stop offset="0" stop-color="${a}" stop-opacity=".45"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient>${grain(id+'n')}</defs><rect width="1600" height="900" fill="url(#${id}s)"/><rect width="1600" height="900" fill="url(#${id}g)"/><g opacity=".09" fill="${a}">${[-50,-30,-12,8,28,48].map(r=>`<polygon points="800,-80 770,900 830,900" transform="rotate(${r} 800 -80)"/>`).join('')}</g><g class="zoom">${MOTIF[e.m](a)}${['face','duel','throne','star','mask','thorns'].includes(e.m)?'':hero(big?260:300,big?880:840,big?1.5:1.2,a)}</g><rect width="1600" height="900" fill="url(#${id}n)" opacity=".18"/><rect width="1600" height="900" fill="url(#${id}v)"/>`}
+
+function portrait(f,uid){const sk=f.skin||'#e8c9a8',hair=f.hair,co=f.coat,tr=f.trim,ft=f.ft;let back='',front='',over='',under='';
+if(f.hs==='long')back=`<path d="M58 100 C52 160 56 196 66 214 L134 214 C144 196 148 160 142 100Z" fill="${hair}"/>`;
+if(f.hs==='tied')back=`<circle cx="100" cy="64" r="16" fill="${hair}"/>`;
+if(f.hs!=='bald')front=`<path d="M62 112 C58 70 80 56 100 56 C124 56 144 72 138 114 C130 92 118 82 100 84 C88 84 74 92 62 112Z" fill="${hair}"/>`;
+if(ft==='horns')under=`<path d="M72 82 C40 70 34 110 58 112 C66 112 70 102 64 96" fill="none" stroke="#e3d6b4" stroke-width="9" stroke-linecap="round"/><path d="M128 82 C160 70 166 110 142 112 C134 112 130 102 136 96" fill="none" stroke="#e3d6b4" stroke-width="9" stroke-linecap="round"/>`;
+if(ft==='ears')under=`<path d="M68 108 L24 82 L68 126Z M132 108 L176 82 L132 126Z" fill="${sk}"/>`;
+if(ft==='bat')under=`<path d="M74 80 L56 26 L94 64Z M126 80 L144 26 L106 64Z" fill="${sk}"/><path d="M20 240 L10 170 L60 186Z M180 240 L190 170 L140 186Z" fill="#3a3344"/>`;
+if(ft==='wings')under=`<path d="M70 120 Q10 60 20 150 Q40 140 70 130Z M130 120 Q190 60 180 150 Q160 140 130 130Z" fill="#cfe9ff" opacity=".75"/>`;
+if(ft==='eye3')over=`<ellipse cx="100" cy="94" rx="5" ry="9" fill="${tr}" stroke="#1a1010" stroke-width="2"/>`;
+if(ft==='mitre')over=`<path d="M70 84 L74 20 L100 4 L126 20 L130 84Z" fill="#efe6d2" stroke="${tr}" stroke-width="4"/><path d="M100 10 L100 80 M86 40 L114 40" stroke="${tr}" stroke-width="5"/>`;
+if(ft==='crown')over=`<path d="M66 70 L62 36 L82 56 L100 28 L118 56 L138 36 L134 70Z" fill="${tr}" stroke="#3a2a10" stroke-width="3"/><path d="M68 128 Q72 182 100 190 Q128 182 132 128 Q118 148 100 148 Q82 148 68 128Z" fill="${hair}"/>`;
+if(ft==='beard')over=`<path d="M68 124 Q72 176 100 182 Q128 176 132 124 Q118 146 100 146 Q82 146 68 124Z" fill="${hair}"/>`;
+if(ft==='hood')over=`<path d="M52 150 Q46 44 100 36 Q154 44 148 150 Q136 90 100 84 Q64 90 52 150Z" fill="${co}"/>`;
+if(ft==='hat')over=`<path d="M56 74 Q100 54 144 74 L136 64 Q130 30 100 26 Q70 30 64 64Z" fill="#1a1a24"/><rect x="66" y="62" width="68" height="8" fill="${tr}"/>`;
+if(ft==='goggles')over=`<rect x="70" y="72" width="60" height="10" fill="#3a2a1a"/><circle cx="84" cy="77" r="11" fill="#7fd6e8" stroke="#3a2a1a" stroke-width="4"/><circle cx="116" cy="77" r="11" fill="#7fd6e8" stroke="#3a2a1a" stroke-width="4"/>`;
+return `<svg viewBox="0 0 200 240" aria-hidden="true"><defs><radialGradient id="p${uid}" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="${tr}" stop-opacity=".55"/><stop offset="1" stop-color="#0b090a"/></radialGradient></defs><rect width="200" height="240" fill="url(#p${uid})"/><circle cx="100" cy="118" r="92" fill="none" stroke="${tr}" stroke-width="2" opacity=".6"/>${back}${under}<path d="M14 240 C24 184 64 168 100 168 C136 168 176 184 186 240Z" fill="${co}"/><path d="M78 170 L100 206 L122 170" fill="none" stroke="${tr}" stroke-width="5"/><rect x="88" y="138" width="24" height="34" fill="${sk}"/><rect x="88" y="138" width="24" height="12" fill="#000" opacity=".15"/><ellipse cx="100" cy="112" rx="36" ry="44" fill="${sk}"/><path d="M100 70 C124 70 136 92 136 112 C136 140 120 156 100 156Z" fill="#000" opacity=".1"/><ellipse cx="86" cy="116" rx="4.5" ry="5.5" fill="#1a1010"/><ellipse cx="114" cy="116" rx="4.5" ry="5.5" fill="#1a1010"/><path d="M78 105 L94 107 M106 107 L122 105" stroke="#1a1010" stroke-width="3" stroke-linecap="round"/><path d="M92 138 Q100 142 108 138" stroke="#7a3a2a" stroke-width="3" fill="none" stroke-linecap="round"/>${front}${over}</svg>`}
+
+function archetype(L,name){const m=L.metal,c=L.cape,g=L.glow;const helm={crest:`<path d="M150 70 Q120 70 120 104 L180 104 Q180 70 150 70Z" fill="${m}"/><path d="M150 72 Q170 30 200 24 Q176 46 160 76Z" fill="${g}"/>`,horn:`<path d="M150 66 Q118 66 118 104 L182 104 Q182 66 150 66Z" fill="${m}"/><path d="M124 80 Q90 60 98 30 Q110 60 132 70Z M176 80 Q210 60 202 30 Q190 60 168 70Z" fill="${m}"/>`,visor:`<path d="M150 62 Q116 64 118 108 L182 108 Q184 64 150 62Z" fill="${m}"/><rect x="126" y="86" width="48" height="6" fill="#1a1010"/><path d="M150 62 L150 30" stroke="${g}" stroke-width="8"/>`,bat:`<path d="M150 70 Q122 70 122 104 L178 104 Q178 70 150 70Z" fill="${m}"/><path d="M128 78 L110 34 L142 70Z M172 78 L190 34 L158 70Z" fill="${m}"/>`,mask:`<path d="M150 66 Q120 66 120 104 L180 104 Q180 66 150 66Z" fill="${m}"/><path d="M124 84 Q150 70 176 84 L170 98 Q150 92 130 98Z" fill="#1a1010"/><path d="M120 70 Q100 40 120 20 Q124 50 140 66Z" fill="${g}"/>`,eye:`<path d="M150 66 Q120 66 120 104 L180 104 Q180 66 150 66Z" fill="${m}"/><ellipse cx="150" cy="80" rx="6" ry="11" fill="${g}"/><path d="M110 60 Q150 20 190 60" stroke="${g}" stroke-width="5" fill="none"/>`}[L.helm];
+const wp={sword:`<path d="M214 300 L232 90 L242 92 L230 300Z" fill="#f4f0e6"/><rect x="204" y="296" width="44" height="10" fill="${g}"/>`,greatsword:`<path d="M206 330 L226 60 L254 64 L236 330Z" fill="#e8e2d0"/><rect x="190" y="326" width="70" height="14" fill="${g}"/>`,lance:`<path d="M232 380 L240 30 L250 30 L248 380Z" fill="#e8e2d0"/><path d="M236 40 L245 0 L254 40Z" fill="${g}"/><path d="M40 190 Q40 150 80 146 L110 150 L110 290 Q70 300 46 260Z" fill="${m}" stroke="${g}" stroke-width="5"/>`,daggers:`<path d="M214 250 L250 170 L256 174 L222 254Z M66 250 L46 170 L40 174 L58 254Z" fill="#eef"/>`,fan:`<path d="M210 230 L270 160 Q290 200 280 240Z" fill="${g}" opacity=".85"/><path d="M90 230 L30 160 Q10 200 20 240Z" fill="${g}" opacity=".85"/>`,staff:`<path d="M228 380 L236 70" stroke="#c9b27a" stroke-width="10"/><circle cx="236" cy="60" r="22" fill="${g}"/><circle cx="236" cy="60" r="44" fill="${g}" opacity=".25"/>`,axe:`<path d="M232 380 L238 80" stroke="#6a4a2a" stroke-width="12"/><path d="M238 90 Q300 100 290 180 Q260 150 236 160Z" fill="#e8e2d0"/>`}[L.wp];
+return `<svg viewBox="0 0 300 400" role="img" aria-label="Illustration of ${name}'s archetype"><circle cx="150" cy="170" r="130" fill="${g}" opacity=".12"/><g opacity=".2" stroke="${g}" stroke-width="2">${Array.from({length:18},(_,i)=>`<line x1="150" y1="170" x2="${(150+Math.cos(i/18*6.283)*170).toFixed(0)}" y2="${(170+Math.sin(i/18*6.283)*170).toFixed(0)}"/>`).join('')}</g><path d="M110 120 L50 380 L250 380 L190 120Z" fill="${c}"/><path d="M110 120 L50 380 L120 380Z" fill="#000" opacity=".3"/><path d="M118 104 L182 104 L196 200 L176 280 L124 280 L104 200Z" fill="${m}"/><path d="M150 104 L182 104 L196 200 L176 280 L150 280Z" fill="#000" opacity=".18"/><path d="M104 116 Q80 118 76 150 L90 160 L112 130Z M196 116 Q220 118 224 150 L210 160 L188 130Z" fill="${m}"/><path d="M84 156 L66 250 L82 254 L102 170Z M216 156 L234 250 L218 254 L198 170Z" fill="${m}"/><path d="M128 280 L118 380 L142 380 L148 290Z M172 280 L182 380 L158 380 L152 290Z" fill="${m}"/><path d="M150 120 L150 270" stroke="${g}" stroke-width="3"/><circle cx="150" cy="180" r="12" fill="${g}"/>${helm}${wp}</svg>`}
+
+/* ---------- RENDER ---------- */
+const $=(s)=>document.querySelector(s);
+const CH={};CHARS.forEach(c=>CH[c.id]=c);
+
+$('#heroArt').innerHTML=scene({m:'face',c:['#07050c','#2a1d2c','#d9b45a']},'h',true)+hero(1250,880,1.7,'#f3dc95');
+$('#tribes').innerHTML=TRIBES.map(([n,x])=>`<span class="chip"><b style="color:var(--gold2)">${n}</b> ${x}</span>`).join('');
+$('#acts').innerHTML=ACTS.map(a=>`<article class="act"><div><span class="when">${a.w}</span><h3>${a.t}</h3><div class="where">${a.p}</div></div><ol>${a.ev.map(([d,x])=>`<li><time>${d}</time><span>${x}</span></li>`).join('')}</ol></article>`).join('');
+
+/* timeline */
+const reel=$('#reel');
+reel.innerHTML=EVENTS.map((e,i)=>`<article class="frame" data-i="${i}"><div class="art"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: ${e.t}">${scene(e,i)}</svg><span class="date">${e.d}</span></div><div class="cap"><h3>${e.t}</h3><div class="pl">${e.p}</div><p>${e.x}</p></div></article>`).join('');
+$('#dots').innerHTML=EVENTS.map((e,i)=>`<button data-i="${i}" aria-label="Go to ${e.t}">${i+1}</button>`).join('');
+const frames=[...reel.querySelectorAll('.frame')];let cur=0;
+function go(i){cur=Math.max(0,Math.min(frames.length-1,i));frames[cur].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'center',block:'nearest'})}
+function mark(i){cur=i;frames.forEach((f,j)=>f.classList.toggle('cur',j===i));document.querySelectorAll('#dots button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+const tlObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6)mark(+en.target.dataset.i)})},{root:reel,threshold:[.6]});
+frames.forEach(f=>tlObs.observe(f));mark(0);
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+
+/* characters */
+const CG=[['all','All'],['party','Party'],['foe','Rivals'],['royal','Royal'],['ally','Allies']];let cg='all',csel='will';
+function drawChars(){$('#cfilters').innerHTML=CG.map(([k,l])=>`<button class="btn" aria-pressed="${k===cg}" data-k="${k}">${l}</button>`).join('');
+$('#cgrid').innerHTML=CHARS.filter(c=>cg==='all'||c.g===cg).map(c=>`<button class="ccard${c.id===csel?' sel':''}" data-id="${c.id}">${portrait(c.f,'g'+c.id)}<b>${c.n}</b><span>${c.r} · ${c.tr}</span></button>`).join('');
+const c=CH[csel];$('#cdetail').innerHTML=`<div>${portrait(c.f,'d'+c.id)}</div><div><span class="plate">${c.r}</span><h3>${c.n}</h3><dl class="kv"><dt>Tribe</dt><dd>${c.tr}</dd><dt>First seen</dt><dd>${c.fa}</dd><dt>Design</dt><dd>${c.des}</dd></dl><p>${c.d}</p></div>`}
+$('#cfilters').onclick=e=>{const b=e.target.closest('button');if(b){cg=b.dataset.k;drawChars()}};
+$('#cgrid').onclick=e=>{const b=e.target.closest('.ccard');if(b){csel=b.dataset.id;drawChars();$('#cdetail').scrollIntoView({behavior:'smooth',block:'nearest'})}};
+drawChars();
+
+/* party */
+let psel='will';
+function drawParty(){$('#pick').innerHTML=PARTY.map(p=>`<button class="btn" aria-pressed="${p.id===psel}" data-id="${p.id}">${p.n}</button>`).join('');
+const p=PARTY.find(x=>x.id===psel),c=CH[p.id];
+$('#pview').innerHTML=`<div class="fig">${archetype(p.look,p.n)}</div><div><span class="plate">${c.tr} · joins ${c.fa}</span><h3 style="font-size:40px;color:var(--gold2)">${p.n}: ${p.a}</h3><div class="chain">${p.chain.map(x=>`<span>${x}</span>`).join('<i>➜</i>')}<i>➜</i><span class="roy">${p.roy}</span></div><p>${p.role}</p><div class="el">${p.el.map(x=>`<span class="chip">${x}</span>`).join('')}</div><p class="quote" style="font-size:19px">${c.des}</p><ul class="skills">${p.sk.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`}
+$('#pick').onclick=e=>{const b=e.target.closest('button');if(b){psel=b.dataset.id;drawParty()}};
+drawParty();
+const TH=['Tree','Path','Follower bond','Role'];$('#trees tbody').innerHTML=TREES.map(r=>`<tr>${r.map((x,j)=>`<td data-l="${TH[j]}">${x}</td>`).join('')}</tr>`).join('');
+
+/* followers */
+let bonds={};try{bonds=JSON.parse(localStorage.getItem('mrf-bonds')||'{}')}catch(e){bonds={}}
+function saveB(){try{localStorage.setItem('mrf-bonds',JSON.stringify(bonds))}catch(e){}}
+function drawF(){$('#fgrid').innerHTML=FOLLOWERS.map((f,i)=>{const face=typeof f.f==='string'?CH[f.f].f:f.f,r=bonds[f.n]||0;return `<article class="fcard">${portrait(face,'f'+i)}<div><h3>${f.n}</h3><div class="tree">${f.tree} tree · ${f.tribe}</div><p>${f.x}</p><div class="where">${f.w}</div></div><div class="pips" role="group" aria-label="${f.n} bond rank">${[1,2,3,4,5,6,7,8].map(k=>`<button data-n="${f.n}" data-k="${k}" class="${k<=r?'on':''}" aria-label="Rank ${k}">${k}</button>`).join('')}<small>${r===8?'Max rank':r?'Rank '+r:'Not started'}</small></div></article>`}).join('')}
+$('#fgrid').onclick=e=>{const b=e.target.closest('.pips button');if(!b)return;const n=b.dataset.n,k=+b.dataset.k;bonds[n]=bonds[n]===k?k-1:k;saveB();drawF()};
+$('#resetBonds').onclick=()=>{bonds={};saveB();drawF()};
+drawF();
+$('#virt').innerHTML=VIRT.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+/* calendar */
+const num=(s)=>{const[m,d]=s.split('/').map(Number);return m*100+d};
+let mon=6,dsel='6/11';
+function winOf(k){const v=num(k);return WINDOWS.find(([a,b])=>v>=num(a)&&v<=num(b))}
+function drawCal(){$('#mtabs').innerHTML=MONTHS.map(([m,n])=>`<button class="btn" aria-pressed="${m===mon}" data-m="${m}">${n}</button>`).join('');
+let h=[1,2,3,4,0].map(i=>`<div class="wd">${WD[i].replace('day','')}</div>`).join('');
+for(let d=1;d<=30;d++){const k=mon+'/'+d,ev=CAL[k]||[],w=winOf(k);const cls=['day'];if(w)cls.push('win');if(ev.some(e=>e[0]==='story'||e[0]==='bond'))cls.push('story');if(ev.some(e=>e[0]==='dl'))cls.push('dl');if(k===dsel)cls.push('sel');if(mon===6&&d<5)cls.push('pre');
+h+=`<button class="${cls.join(' ')}" data-k="${k}" aria-label="${k} ${WD[d%5]}${ev.length?': '+ev.map(e=>e[1]).join('; '):''}"><span class="n">${d}</span><span class="t">${ev.length?ev[0][1]:(w?w[2]:'')}</span></button>`}
+$('#cgridm').innerHTML=h;drawDay()}
+function drawDay(){const k=dsel,[m,d]=k.split('/').map(Number),ev=CAL[k]||[],w=winOf(k);let left='';
+if(w){const[em,ed]=w[1].split('/').map(Number);const n=(em-m)*30+(ed-d);left=`<p style="margin-top:14px"><span class="count">${n}</span> ${n===1?'day':'days'} left in the ${w[2]} window${n===0?' — this is the deadline':''}.</p>`}
+const nxt=Object.keys(CAL).sort((a,b)=>num(a)-num(b)).find(x=>num(x)>num(k));
+$('#dpanel').innerHTML=`<div class="wkd">${WD[d%5]}</div><h3>${MONTHS.find(x=>x[0]===m)[1]} ${d}</h3>${ev.length?`<ul>${ev.map(e=>`<li${e[0]==='dl'?' style="color:var(--red2);font-weight:700"':''}>${e[1]}</li>`).join('')}</ul>`:`<p style="color:var(--mut);margin-top:10px">${m===6&&d<5?'Prologue travel: exact days before 6/5 vary.':'Free time: bonds, virtues, requests, side dungeons and shopping.'}</p>`}${left}${nxt?`<p style="color:var(--mut);font-size:15px">Next marked day: <button class="btn" data-k="${nxt}" style="min-height:36px;padding:4px 12px">${nxt}</button> ${CAL[nxt][0][1]}</p>`:''}<p style="color:var(--mut);font-size:14px">Each day has morning, afternoon and evening; a dungeon trip spends the afternoon and evening.</p>`}
+$('#mtabs').onclick=e=>{const b=e.target.closest('button');if(b){mon=+b.dataset.m;drawCal()}};
+$('#cgridm').onclick=e=>{const b=e.target.closest('.day');if(b){dsel=b.dataset.k;drawCal()}};
+$('#dpanel').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)showDay(b.dataset.k)};
+function showDay(k){dsel=k;mon=+k.split('/')[0];drawCal()}
+drawCal();
+
+/* map */
+const KINDS=[['all','All'],['town','Cities'],['dungeon','Dungeons'],['sky','Sky & dream'],['village','Villages']];let mk='all',msel='grandtrad';
+const icon={town:(c)=>`<path d="M-14 8 L-14 -6 L-8 -2 L0 -12 L8 -2 L14 -6 L14 8Z" fill="${c}"/>`,dungeon:(c)=>`<rect x="-9" y="-9" width="18" height="18" transform="rotate(45)" fill="${c}"/>`,sky:(c)=>`<path d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4Z" fill="${c}"/>`,village:(c)=>`<circle r="7" fill="${c}"/>`};
+const kcol={town:'#f3dc95',dungeon:'#e0324f',sky:'#a9c8ff',village:'#d8c9a6'};
+function land(){return `<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="10" stroke="#b9a77d" stroke-width="2"/></pattern></defs>
+<rect width="1000" height="700" fill="#0f2a31"/>${Array.from({length:9},(_,i)=>`<path d="M0 ${80+i*70} Q250 ${60+i*70} 500 ${80+i*70} T1000 ${80+i*70}" stroke="#163a43" stroke-width="2" fill="none"/>`).join('')}
+<path d="M120 150 Q170 60 330 70 Q460 20 600 50 Q760 40 820 110 Q900 170 870 260 Q920 330 860 400 Q900 470 820 520 Q740 600 600 590 Q520 650 400 620 Q260 650 170 570 Q90 500 110 400 Q60 320 100 250 Q80 200 120 150Z" fill="#d8c9a6" stroke="#8a6a3a" stroke-width="4"/>
+<path d="M120 300 Q170 380 120 470 Q190 540 280 520 Q230 430 260 360 Q200 330 120 300Z" fill="url(#hatch)" opacity=".7"/>
+<path d="M620 80 L660 150 L700 90 L740 160 L780 100 L800 170" stroke="#7a5a2e" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M380 110 L410 160 L440 120 L470 170" stroke="#7a5a2e" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path d="M500 330 Q560 400 640 420 Q720 430 790 430" stroke="#5a8aa0" stroke-width="6" fill="none"/>
+${[[230,190],[260,220],[200,250],[240,260]].map(([x,y])=>`<path d="M${x} ${y} l12 -24 l12 24z" fill="#5a7a4a"/>`).join('')}
+<path d="M840 580 Q880 560 930 580 Q960 620 920 640 Q870 650 840 620Z" fill="#d8c9a6" stroke="#8a6a3a" stroke-width="4"/><circle cx="960" cy="520" r="14" fill="#d8c9a6" stroke="#8a6a3a" stroke-width="3"/><circle cx="800" cy="650" r="10" fill="#d8c9a6" stroke="#8a6a3a" stroke-width="3"/>
+<circle cx="500" cy="330" r="34" fill="none" stroke="#8a6a3a" stroke-width="3" stroke-dasharray="6 5"/>
+<g fill="#8a6a3a" font-family="Cinzel,serif" font-size="15" font-style="italic"><text x="150" y="360" style="stroke:none;fill:#8a6a3a">The Sands</text><text x="545" y="135" style="stroke:none;fill:#7a5a2e">Montario Highlands</text><text x="40" y="680" style="stroke:none;fill:#4a7a86">Western Sea</text><text x="870" y="690" style="stroke:none;fill:#4a7a86">Malnova Isles</text></g>
+<g transform="translate(940 90)"><circle r="34" fill="none" stroke="#d9b45a" stroke-width="2"/><path d="M0 -40 L8 0 L0 40 L-8 0Z" fill="#d9b45a"/><text y="-46" text-anchor="middle" font-size="14">N</text></g>`}
+function drawMap(){$('#mfilters').innerHTML=KINDS.map(([k,l])=>`<button class="btn" aria-pressed="${k===mk}" data-k="${k}">${l}</button>`).join('');
+const vis=PLACES.filter(p=>mk==='all'||p.k===mk);
+$('#mapsvg').innerHTML=land()+vis.map(p=>`<g class="mk${p.id===msel?' sel':''}" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.n}" transform="translate(${p.x} ${p.y})"><circle class="ring" r="20" fill="#1a1310" fill-opacity=".55" stroke="${kcol[p.k]}" stroke-width="2"/>${icon[p.k](kcol[p.k])}<text x="${p.lp==='r'?26:0}" y="${p.lp==='r'?6:p.lp==='a'||p.y>620?-28:38}" text-anchor="${p.lp==='r'?'start':p.x>900?'end':p.x<90?'start':'middle'}" font-size="${p.k==='town'?21:17}">${p.n.replace('Royal Capital ','')}</text></g>`).join('');
+const p=PLACES.find(x=>x.id===msel);
+$('#mpanel').innerHTML=`<div class="kind">${{town:'City',dungeon:'Dungeon',sky:'Sky / dream realm',village:'Village'}[p.k]}</div><h3>${p.n}</h3><p style="color:var(--mut)">${p.reg}</p><p>${p.d}</p><p style="color:var(--gold2)">${p.more}</p>${p.date?`<button class="btn" id="toCal">See ${p.date} on the calendar</button>`:''}<p style="margin-top:18px;color:var(--mut);font-size:14px">Tip: tab to a marker and press Enter. Travel between regions is by the Gauntlet Runner, the party's armoured carriage.</p>`;
+const t=$('#toCal');if(t)t.onclick=()=>{showDay(p.date);$('#calendar').scrollIntoView({behavior:'smooth'})}}
+$('#mfilters').onclick=e=>{const b=e.target.closest('button');if(b){mk=b.dataset.k;if(mk!=='all'&&PLACES.find(p=>p.id===msel).k!==mk)msel=PLACES.find(p=>p.k===mk).id;drawMap()}};
+const pickM=e=>{const g=e.target.closest('.mk');if(g){msel=g.dataset.id;drawMap();const n=document.querySelector(`.mk[data-id="${msel}"]`);if(n&&e.type==='keydown')n.focus()}};
+$('#mapsvg').addEventListener('click',pickM);
+$('#mapsvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickM(e)}});
+drawMap();
+
+/* endings */
+$('#ends').innerHTML=ENDS.map((e,i)=>`<article class="end${e.tr?' true':''}" id="end${i}"><h3>${e.t}</h3><div class="body"><p style="color:var(--red2);font:700 14px Cinzel,serif">${e.when}</p><p>${e.x}</p></div><button class="btn rev" data-i="${i}">Reveal</button></article>`).join('');
+$('#ends').onclick=e=>{const b=e.target.closest('.rev');if(!b)return;const a=$('#end'+b.dataset.i);a.classList.toggle('open');b.textContent=a.classList.contains('open')?'Hide':'Reveal'};
+}
+</script>
+</body>
+</html>
