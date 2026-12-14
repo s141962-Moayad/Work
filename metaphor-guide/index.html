@@ -6,13 +6,13 @@
 <title>Metaphor ReFantazio Chronicle</title>
 <meta name="claude:search" content="An unofficial fan guide to the RPG Metaphor: ReFantazio, styled after the game's own command menu with teal brush textures, crimson paint splashes and huge tilted serif words, illustrated with the official character and world art. Readers follow the story recap and an illustrated timeline, browse character dossiers, party archetypes and skills, track follower bonds, plan days on the in-game calendar and click places and dungeons on the kingdom map. Also a walkthrough companion, wiki-style reference and spoiler guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: the game's own swagger: loud, painterly, theatrical, yet a clean reference to read
    IDEA the in-game command menu: huge tilted serif words over teal brush texture and crimson paint, slanted white value plates
    PICTURE the official art: King's Rock over the capital in the hero, character cut-outs on paint, the kingdom map
    COLOUR ink black, menu teal #2f8a8c, official crimson #d44258, paper white
-   TYPE Bodoni Moda throughout the display type, matched to the in-game menu screens (Archetype Tree, Equipment, Follower): thin-hairline Didone capitals with an oversized first and last letter and a scratched white finish; Bodoni numerals; Spectral for running text
+   TYPE Abril Fatface as an open stand-in for Juana, the game's menu face, set the way the game sets it: capitals squashed to 55% height, tracking -75, a grey stone texture and fine scratches (.jw words); Bodoni Moda italic on the red subtitle plates; Spectral for running text
    LAYOUT hero = scene + stacked tilted menu words; bands alternate black and teal texture; side panels on laptop, stacked on phone */
 :root{color-scheme:dark;--bg:#0b0b0d;--bg2:#111517;--panel:#15191b;--line:#2b3436;--ink:#f3efe6;--mut:#a9b3b1;--teal:#2f8a8c;--teal2:#79c4bf;--red:#d44258;--red2:#ee3a5c}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -21,7 +21,7 @@ html{scroll-behavior:smooth;scroll-padding-top:66px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;overflow-x:clip}
 a{color:var(--teal2)}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-optical-sizing:auto;line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
 h3{font-size:24px}
 p{margin:0 0 12px}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -34,27 +34,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 .quote{font-style:italic;font-size:21px;color:var(--teal2)}
 /* the menu-style section title */
 .mt{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px}
-.mt h2{font-weight:500;font-size:clamp(40px,10vw,128px);line-height:.84;text-transform:uppercase;letter-spacing:-.045em;color:var(--ink);position:relative;padding:0;z-index:0}
-.tt{display:inline-block;-webkit-mask:url(art/tex-scratch.webp) 0 0/900px 300px;mask:url(art/tex-scratch.webp) 0 0/900px 300px;padding:.06em .02em 0}
-.tt .c1{font-size:1.34em;line-height:0}
-.menu .tt .c1{font-size:1.18em}.dban .tt .c1{font-size:1.16em}
-.menu a{margin:.05em 0}
+.mt h2{font-size:clamp(52px,12.5vw,170px);line-height:.62;text-transform:uppercase;letter-spacing:0;color:var(--ink);position:relative;padding:0;z-index:0}
+/* Juana-style display words: the game's menu face, squashed to 55% height, tracked tight, stone-textured and scratched */
+html{font-synthesis:none}
+.jw{display:inline-block;transform:scaleY(.55);transform-origin:50% 58%;line-height:.8;letter-spacing:-.075em;padding:0 .08em 0 .01em;text-shadow:none;color:transparent;background:#e9e6df url(art/tex-letter.webp) 0 0/640px 320px;-webkit-background-clip:text;background-clip:text;-webkit-mask:url(art/tex-scratch.webp) 0 0/900px 300px;mask:url(art/tex-scratch.webp) 0 0/900px 300px}
+.jw.dk{background-image:url(art/tex-letter-dark.webp)}
+.brand b .jw,a:hover .jw,a:focus-visible .jw,button:hover .jw{background-image:linear-gradient(rgba(214,58,82,.78),rgba(214,58,82,.78)),url(art/tex-letter.webp);background-size:auto,640px 320px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mt h2 small{display:block;width:max-content;max-width:100%;font:italic 500 clamp(16px,1.8vw,21px)/1.3 "Bodoni Moda",serif;text-transform:none;letter-spacing:0;color:#fff;background:var(--red);padding:4px 44px 5px 14px;margin-top:14px;border-top:0;clip-path:polygon(0 10%,100% 0,95% 100%,1% 90%)}
 .plate{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#16181a;font:700 15px Spectral,serif;padding:5px 22px 5px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
-.plate b{font:700 20px "Bodoni Moda",serif;color:#555}
+.plate b{font:700 20px "Abril Fatface",serif;color:#555}
 .chip{display:inline-flex;align-items:center;border:1px solid #42504f;padding:2px 10px;font-size:14px;color:var(--mut);white-space:nowrap;background:rgba(0,0,0,.3)}
-.btn{min-height:44px;padding:8px 20px;background:#0d1012;border:1px solid var(--ink);color:var(--ink);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);font:700 16px "Bodoni Moda",serif}
+.btn{min-height:44px;padding:8px 20px;background:#0d1012;border:1px solid var(--ink);color:var(--ink);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);font:700 16px "Abril Fatface",serif}
 .btn:hover{background:#22292b}
 .btn[aria-pressed=true]{background:var(--ink);color:#0b0b0d}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
 /* nav */
 nav.top{position:sticky;top:0;z-index:30;background:rgba(8,9,10,.95);border-bottom:2px solid var(--red)}
 nav.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 max(2vw,16px);min-height:56px}
-.brand{flex:none;font:700 19px "Bodoni Moda",serif;color:var(--ink);text-decoration:none}
+.brand{flex:none;font:400 27px/1 "Abril Fatface",serif;text-transform:uppercase;color:var(--ink);text-decoration:none}
 .brand b{color:var(--red)}
 .links{display:flex;overflow-x:auto;scrollbar-width:none}
-.links a{flex:none;color:var(--ink);text-decoration:none;font:600 15px "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:.04em;padding:10px 10px}
+.links a{flex:none;color:var(--ink);text-decoration:none;font:600 15px "Abril Fatface",serif;text-transform:uppercase;letter-spacing:.04em;padding:10px 10px}
 .links a:hover{color:var(--red2)}
 /* hero */
 .hero{position:relative;min-height:min(92svh,860px);overflow:hidden;background:#000;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
@@ -62,20 +63,20 @@ nav.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:1
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.15) 55%,rgba(0,0,0,.55)),linear-gradient(0deg,rgba(0,0,0,.85),transparent 45%)}
 .hero .splat{position:absolute;left:-8%;top:4%;width:78%;height:auto;opacity:.92;z-index:1;pointer-events:none}
 .menu{position:relative;z-index:2;padding:clamp(24px,5vw,60px) 0 clamp(26px,5vw,60px) calc(max(5vw,16px) + 1.5vw);transform:rotate(-8deg);transform-origin:left top;align-self:center}
-.menu a{display:block;width:max-content;font:500 clamp(24px,4.2vw,58px)/1.08 "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:-.03em;text-decoration:none;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
-.menu a:nth-child(3n+2){color:#0b0b0d;text-shadow:none;background:var(--ink);padding:0 .22em 0 .12em;margin:.04em 0;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
-.menu a:nth-child(2){font-size:clamp(32px,5.8vw,80px)}
-.menu a:nth-child(5){font-size:clamp(30px,5.2vw,72px)}
+.menu a{display:block;width:max-content;font:400 clamp(34px,5.8vw,80px)/.8 "Abril Fatface",serif;text-transform:uppercase;text-decoration:none;color:#fff;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
+.menu a:nth-child(3n+2){color:#0b0b0d;filter:none;background:var(--ink);padding:.03em .2em .05em .1em;margin:.06em 0;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
+.menu a:nth-child(2){font-size:clamp(42px,7.6vw,106px)}
+.menu a:nth-child(5){font-size:clamp(40px,7vw,96px)}
 .menu a:nth-child(2){transform:rotate(-3deg)}.menu a:nth-child(4){transform:rotate(5deg);margin-left:.3em}.menu a:nth-child(6){transform:rotate(-5deg)}.menu a:nth-child(7){transform:rotate(4deg);margin-left:.5em}.menu a:nth-child(8){transform:rotate(-2deg)}
 .menu a:hover,.menu a:focus-visible{color:var(--red2)}
 .hcopy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(28px,5vw,64px) 16px;align-self:end}
-.hcopy h1{font-size:clamp(40px,5.6vw,76px);font-weight:700;color:#fff;text-shadow:0 4px 24px #000}
-.hcopy h1 span{display:block;font:700 clamp(18px,2vw,26px) "Bodoni Moda",serif;color:var(--teal2);margin-top:10px}
+.hcopy h1{font-size:clamp(50px,7.6vw,110px);line-height:.66;text-transform:uppercase;color:#fff;filter:drop-shadow(0 4px 18px #000)}
+.hcopy h1>span:not(.jw){display:block;font:400 clamp(18px,2vw,26px)/1.2 "Abril Fatface",serif;text-transform:none;color:var(--teal2);margin-top:10px}
 .hcopy p{color:#e6e6e0;text-shadow:0 2px 10px #000;max-width:46ch;margin-top:14px;font-size:18px}
 .vals{display:grid;gap:8px;margin-top:20px;max-width:440px}
 .val{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;background:rgba(243,239,230,.94);color:#222;padding:4px 26px 4px 16px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
 .val small{font:700 13px Spectral,serif;color:#666;text-transform:uppercase;letter-spacing:.04em}
-.val b{font:700 30px "Bodoni Moda",serif;color:#666;text-align:right;white-space:nowrap}
+.val b{font:700 30px "Abril Fatface",serif;color:#666;text-align:right;white-space:nowrap}
 /* story */
 .acts{display:grid;gap:0;margin-top:20px}
 .act{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:30px;padding:28px 0;border-top:1px solid var(--line)}
@@ -94,7 +95,7 @@ dialog.lb::backdrop{background:rgba(5,8,9,.9)}
 dialog.lb img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#000}
 dialog.lb .lc{background:var(--ink);color:#111;padding:8px 14px;font:600 16px Spectral,serif;display:flex;gap:12px;align-items:center}
 dialog.lb .lc .k{background:var(--red);color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:1px 10px}
-dialog.lb button{all:unset;cursor:pointer;position:absolute;color:#fff;font:700 40px/1 "Bodoni Moda",serif;background:var(--red);width:48px;height:48px;display:grid;place-items:center}
+dialog.lb button{all:unset;cursor:pointer;position:absolute;color:#fff;font:700 40px/1 "Abril Fatface",serif;background:var(--red);width:48px;height:48px;display:grid;place-items:center}
 dialog.lb button:focus-visible{outline:3px solid var(--teal2)}
 dialog.lb .x{right:-8px;top:-8px;font-size:32px}
 dialog.lb .pv{left:-8px;top:40%}
@@ -103,31 +104,31 @@ dialog.lb .nx{right:-8px;top:40%}
 /* bosses: the in-game analysis screen */
 .bp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);background:#0a0b0c;border:1px solid var(--line);position:relative;overflow:hidden;padding:clamp(16px,2.4vw,30px);scroll-margin-top:70px}
 .bp::before{content:"";position:absolute;left:-34%;top:-30%;width:84%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,rgba(212,66,88,.95) 0 34px,rgba(120,18,32,.9) 34px 38px,rgba(212,66,88,.85) 38px 70px,#0a0b0c 70px 74px);opacity:.9;pointer-events:none}
-.bp::after{content:"SKILL";position:absolute;right:18px;top:6px;font:500 clamp(40px,6vw,84px)/1 "Bodoni Moda",serif;letter-spacing:-.03em;color:rgba(243,239,230,.12);pointer-events:none}
+.bp::after{content:"SKILL";position:absolute;right:18px;top:6px;font:400 clamp(56px,8vw,118px)/1 "Abril Fatface",serif;letter-spacing:-.075em;transform:scaleY(.55);transform-origin:right top;color:rgba(243,239,230,.12);pointer-events:none}
 .bvis,.binfo{position:relative;z-index:1}
 .ring{width:min(78%,300px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:6px auto 0;box-shadow:0 0 0 8px #0a0b0c,0 0 0 12px var(--ink),0 18px 40px rgba(0,0,0,.6);background:#2a0b10}
 .ring img{width:100%;height:100%;object-fit:cover}
-.blv{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:14px;color:var(--ink);font:600 16px "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:.08em}
-.blv b{font:700 58px/1 "Bodoni Moda",serif;letter-spacing:-.02em;color:#fff}
+.blv{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:14px;color:var(--ink);font:600 16px "Abril Fatface",serif;text-transform:uppercase;letter-spacing:.08em}
+.blv b{font:700 58px/1 "Abril Fatface",serif;letter-spacing:-.02em;color:#fff}
 .bshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .shot2{all:unset;cursor:zoom-in;position:relative;display:block;background:#000;clip-path:polygon(0 4%,100% 0,98% 100%,1% 96%)}
 .shot2 img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .shot2 .k{position:absolute;left:6px;bottom:6px;background:var(--ink);color:#111;font:700 11px Spectral,serif;text-transform:uppercase;letter-spacing:.06em;padding:0 8px}
 .shot2:hover,.shot2:focus-visible{outline:3px solid var(--teal2);outline-offset:-3px}
 .bname small{display:inline-block;background:#d9d4c8;color:#333;font:600 13px Spectral,serif;text-transform:uppercase;letter-spacing:.08em;padding:1px 16px 1px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-.bname h3{font:600 clamp(28px,3.6vw,46px)/1.02 "Bodoni Moda",serif;letter-spacing:-.02em;color:#fff;background:#0a0b0c;display:inline-block;padding:6px 26px 8px 12px;margin-top:4px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.bname h3{font:400 clamp(38px,5vw,66px)/.7 "Abril Fatface",serif;text-transform:uppercase;color:#fff;background:#0a0b0c;display:inline-block;padding:6px 26px 8px 12px;margin-top:4px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
 .aff{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin-top:16px;background:#0a0b0c;border:1px solid #3a3f40}
 .aff div{display:grid;justify-items:center;gap:2px;padding:7px 0 6px;border-left:1px solid #2b3031}
 .aff div:first-child{border-left:0}
 .aff svg{width:24px;height:24px;color:var(--ink)}
-.aff b{font:700 15px "Bodoni Moda",serif;color:#b9bfbd;min-height:1.2em}
+.aff b{font:700 15px "Abril Fatface",serif;color:#b9bfbd;min-height:1.2em}
 .aff b.wk{color:#fff;background:var(--red);padding:0 5px}.aff b.rs{color:var(--ink)}.aff b.nu{color:#0a0b0c;background:#9aa3a1;padding:0 5px}.aff b.rp{color:#0a0b0c;background:var(--teal2);padding:0 5px}
 .parts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:15px;color:#d8dbd7}
-.parts b{font-family:"Bodoni Moda",serif;color:#fff}
+.parts b{font-family:"Abril Fatface",serif;color:#fff}
 .bsk{margin-top:16px}
-.lbl{font:500 30px/1 "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);margin:0 0 6px}
+.lbl{font:400 44px/.7 "Abril Fatface",serif;text-transform:uppercase;color:var(--ink);margin:0 0 6px}
 .bsk ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(243,239,230,.45)}
-.bsk li button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;padding:8px 14px 8px 10px;border-bottom:1px solid rgba(243,239,230,.25);font:600 19px "Bodoni Moda",serif;color:#fff}
+.bsk li button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;padding:8px 14px 8px 10px;border-bottom:1px solid rgba(243,239,230,.25);font:600 19px "Abril Fatface",serif;color:#fff}
 .bsk li button i{font:600 13px Spectral,serif;font-style:normal;color:var(--teal2);text-transform:uppercase;letter-spacing:.05em;align-self:center;white-space:nowrap}
 .bsk li button.h{font-style:italic;font-weight:500;color:#dcd8cf}
 .bsk li button[aria-pressed=true]{background:var(--red);clip-path:polygon(0 6%,100% 0,98% 100%,1% 94%)}
@@ -139,7 +140,7 @@ dialog.lb .nx{right:-8px;top:40%}
 .binfo .kv dd{margin:0}
 .tip{border-left:4px solid var(--red);padding:4px 0 4px 12px;color:#e3e3de}
 .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px;margin-top:22px}
-.roster button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:6px;text-align:center;font:600 14px/1.15 "Bodoni Moda",serif;color:var(--ink);padding:4px}
+.roster button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:6px;text-align:center;font:600 14px/1.15 "Abril Fatface",serif;color:var(--ink);padding:4px}
 .roster img{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #0a0b0c,0 0 0 5px #6b7170;transition:box-shadow .15s,transform .15s}
 .roster button:hover img,.roster button:focus-visible img{box-shadow:0 0 0 3px #0a0b0c,0 0 0 5px var(--teal2);transform:scale(1.05)}
 .roster button[aria-pressed=true] img{box-shadow:0 0 0 3px #0a0b0c,0 0 0 6px var(--red2)}
@@ -147,11 +148,11 @@ dialog.lb .nx{right:-8px;top:40%}
 .roster small{display:block;font:600 11px Spectral,serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 /* dungeons */
 .dline{position:relative;background:#0d1012;border:1px solid var(--line);padding:12px 14px 14px;margin-bottom:26px}
-.dline .months{display:grid;grid-template-columns:30fr 31fr 31fr 30fr 31fr;font:600 13px "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-left:clamp(110px,22%,210px)}
+.dline .months{display:grid;grid-template-columns:30fr 31fr 31fr 30fr 31fr;font:600 13px "Abril Fatface",serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-left:clamp(110px,22%,210px)}
 .dline .months span{border-left:1px solid #3a4446;padding-left:6px;overflow:hidden;white-space:nowrap}.dline .months i{font-style:normal}
-@media (max-width:700px){.dline .months i{display:none}.dline{padding:10px 8px}}
+@media (max-width:700px){.dline .months i{display:none}.dline{padding:10px 8px}.brand{font-size:21px}}
 .drow{display:grid;grid-template-columns:clamp(110px,22%,210px) minmax(0,1fr);align-items:center;min-height:26px}
-.drow a{font:600 14px/1.1 "Bodoni Moda",serif;color:var(--ink);text-decoration:none;padding-right:8px}
+.drow a{font:600 14px/1.1 "Abril Fatface",serif;color:var(--ink);text-decoration:none;padding-right:8px}
 .drow a:hover{color:var(--red2)}
 .drow .trk{position:relative;height:16px;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/5.1 - 1px),#25302f 0 calc(100%/5.1))}
 .drow .bar{position:absolute;top:2px;height:12px;background:var(--red);clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%);min-width:10px}
@@ -160,36 +161,36 @@ dialog.lb .nx{right:-8px;top:40%}
 .dban{position:relative;aspect-ratio:21/8;width:100%;overflow:hidden;background:#000;clip-path:polygon(0 0,100% 3%,100% 100%,0 96%)}
 .dban img{width:100%;height:100%;object-fit:cover}
 .dban::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 60%),linear-gradient(90deg,rgba(0,0,0,.5),transparent 50%)}
-.dban h3{position:absolute;left:clamp(14px,2.5vw,30px);bottom:clamp(10px,2vw,22px);right:14px;z-index:1;font:500 clamp(30px,5.4vw,72px)/1.02 "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:-.04em;color:#fff}
-.dban .no{position:absolute;left:clamp(14px,2.5vw,30px);top:12px;z-index:1;font:700 clamp(28px,3.4vw,44px)/1 "Bodoni Moda",serif;color:#555;background:var(--ink);padding:0 26px 0 12px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.dban h3{position:absolute;left:clamp(14px,2.5vw,30px);bottom:clamp(10px,2vw,22px);right:14px;z-index:1;font:400 clamp(40px,7.4vw,104px)/.66 "Abril Fatface",serif;text-transform:uppercase;color:#fff;filter:drop-shadow(0 3px 12px rgba(0,0,0,.85))}
+.dban .no{position:absolute;left:clamp(14px,2.5vw,30px);top:12px;z-index:1;font:700 clamp(28px,3.4vw,44px)/1 "Abril Fatface",serif;color:#555;background:var(--ink);padding:0 26px 0 12px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
 .dbody{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,3vw,34px);margin-top:18px}
 .dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dstats div{background:var(--ink);color:#222;padding:4px 10px 6px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .dstats small{display:block;font:600 12px Spectral,serif;text-transform:uppercase;letter-spacing:.06em;color:#666}
-.dstats b{font:700 28px/1 "Bodoni Moda",serif;color:#333}
+.dstats b{font:700 28px/1 "Abril Fatface",serif;color:#333}
 .dstats div.dl{background:var(--red)}.dstats div.dl small{color:#ffe1e6}.dstats div.dl b{color:#fff}
 .dbody p{margin-top:12px;color:#dcdcd6}
 .bchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.bchips button,.bchips span{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid #4a5654;padding:2px 10px 2px 3px;font:600 14px "Bodoni Moda",serif;background:#0d1012;color:var(--ink)}
+.bchips button,.bchips span{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid #4a5654;padding:2px 10px 2px 3px;font:600 14px "Abril Fatface",serif;background:#0d1012;color:var(--ink)}
 .bchips span{cursor:default;padding:2px 10px;color:var(--mut)}
 .bchips img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 .bchips button:hover,.bchips button:focus-visible{border-color:var(--red2);color:#fff}
 .floors{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .floor{all:unset;cursor:zoom-in;display:grid;grid-template-rows:auto 1fr;background:#0b0e10 url(art/tex-teal.webp) center/cover;border:1px solid #2f3a3b;position:relative}
 .floor.none{cursor:default}
-.floor .fn{display:flex;gap:8px;align-items:baseline;padding:6px 10px;background:rgba(8,10,12,.82);font:600 14px/1.2 "Bodoni Moda",serif;color:var(--ink)}
-.floor .fn b{font:700 18px "Bodoni Moda",serif;color:var(--red2)}
+.floor .fn{display:flex;gap:8px;align-items:baseline;padding:6px 10px;background:rgba(8,10,12,.82);font:600 14px/1.2 "Abril Fatface",serif;color:var(--ink)}
+.floor .fn b{font:700 18px "Abril Fatface",serif;color:var(--red2)}
 .floor .sh{display:grid;place-items:center;padding:10px;min-height:120px}
 .floor .sh img{max-height:130px;width:auto;filter:drop-shadow(3px 3px 0 rgba(212,66,88,.9))}
 .floor .sh em{color:var(--mut);font-size:14px}
 .floor:hover,.floor:focus-visible{border-color:var(--teal2)}
 .dlb img{background:#0b0e10}
-.act h3{font-size:30px;font-weight:900;margin:10px 0 4px}
+.act h3{font-size:clamp(34px,4.4vw,50px);line-height:.66;text-transform:uppercase;margin:14px 0 8px}
 .act .when{display:inline-block;background:var(--red);color:#fff;font:700 15px Spectral,serif;padding:2px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .act .where{color:var(--teal2);font-style:italic;margin-bottom:8px}
 .act ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .act li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:12px}
-.act li time{font:700 17px "Bodoni Moda",serif;color:var(--red2);white-space:nowrap}
+.act li time{font:700 17px "Abril Fatface",serif;color:var(--red2);white-space:nowrap}
 .tribes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 /* timeline */
 .reel{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,16px) 24px;scrollbar-color:var(--red) #111;position:relative}
@@ -200,8 +201,8 @@ dialog.lb .nx{right:-8px;top:40%}
 .frame .art img.cut{object-fit:contain;object-position:85% 100%;padding-top:4%}
 .frame.cur .art img{transform:scale(1.05)}
 .frame .art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 40%),linear-gradient(90deg,rgba(0,0,0,.45),transparent 40%);pointer-events:none}
-.frame .date{position:absolute;left:14px;top:16px;z-index:2;background:var(--ink);color:#555;font:700 clamp(22px,3vw,34px) "Bodoni Moda",serif;padding:2px 26px 2px 14px;clip-path:polygon(10px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
-.frame .ttl{position:absolute;left:18px;right:18px;bottom:12px;z-index:2;font:700 clamp(26px,4vw,48px)/1 "Bodoni Moda",serif;color:#fff;transform:rotate(-3deg);transform-origin:left bottom;text-shadow:0 3px 18px #000}
+.frame .date{position:absolute;left:14px;top:16px;z-index:2;background:var(--ink);color:#555;font:700 clamp(22px,3vw,34px) "Abril Fatface",serif;padding:2px 26px 2px 14px;clip-path:polygon(10px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.frame .ttl{position:absolute;left:18px;right:18px;bottom:12px;z-index:2;font:400 clamp(36px,5.6vw,70px)/.66 "Abril Fatface",serif;text-transform:uppercase;color:#fff;transform:rotate(-3deg);transform-origin:left bottom;filter:drop-shadow(0 3px 10px #000)}
 .frame .kind{position:absolute;right:14px;top:18px;z-index:2;background:rgba(11,11,13,.85);color:var(--teal2);border:1px solid var(--teal2);font:700 13px Spectral,serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px}
 .frame .cap{padding:16px 22px 20px;border-top:3px solid var(--red)}
 .frame .cap .pl{color:var(--teal2);font-style:italic;margin-bottom:6px}
@@ -216,7 +217,7 @@ dialog.lb .nx{right:-8px;top:40%}
 .ccard img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .3s}
 .ccard:hover img{transform:scale(1.05)}
 .ccard .nm{padding:8px 10px 10px}
-.ccard b{display:block;font:700 18px "Bodoni Moda",serif}
+.ccard b{display:block;font:700 18px "Abril Fatface",serif}
 .ccard span{font-size:14px;color:var(--mut)}
 .ccard.sel{border-color:var(--red);box-shadow:inset 0 -4px 0 var(--red)}
 .cdetail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;margin-bottom:24px;background:#0d1012;border:1px solid var(--line);position:relative;overflow:hidden}
@@ -236,19 +237,19 @@ dialog.lb .nx{right:-8px;top:40%}
 .stage::before{content:"";position:absolute;inset:0;background:url(art/tex-red.webp) 0 20%/160% auto no-repeat;opacity:.9}
 .stage .arc{position:absolute;inset:2% 0 8% 8%;width:92%;height:90%;object-fit:contain;object-position:70% 50%}
 .stage .who{position:absolute;left:0;bottom:0;width:38%;height:62%;object-fit:contain;object-position:0 100%;filter:drop-shadow(6px 0 0 #0b0b0d)}
-.stage .lbl{position:absolute;right:12px;bottom:14px;font:700 clamp(26px,3.4vw,44px) "Bodoni Moda",serif;color:#fff;transform:rotate(-6deg);text-shadow:0 3px 14px #000}
+.stage .lbl{position:absolute;right:12px;bottom:14px;font:400 clamp(36px,4.8vw,62px)/.7 "Abril Fatface",serif;text-transform:uppercase;color:#fff;transform:rotate(-6deg);filter:drop-shadow(0 3px 10px #000)}
 .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 16px}
 .chain span{background:var(--ink);color:#1b1b1b;padding:3px 18px 3px 12px;font:700 15px Spectral,serif;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
 .chain span.roy{background:var(--red);color:#fff}
 .chain i{color:var(--teal2);font-style:normal}
 .skills{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .skills li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding:10px 14px;background:#0d1012;border-left:4px solid var(--red)}
-.skills b{font-family:"Bodoni Moda",serif;color:var(--ink)}
+.skills b{font-family:"Abril Fatface",serif;color:var(--ink)}
 .el{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font:700 14px Spectral,serif;color:var(--red2);text-transform:uppercase;letter-spacing:.04em}
-td.tn{font:700 18px "Bodoni Moda",serif;white-space:nowrap}
+td.tn{font:700 18px "Abril Fatface",serif;white-space:nowrap}
 td img{width:64px;height:64px;object-fit:contain}
 /* followers */
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
@@ -267,14 +268,14 @@ td img{width:64px;height:64px;object-fit:contain}
 .pips small{color:var(--mut);margin-left:6px;font-size:13px}
 .virt{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin-top:18px}
 .virt div{background:rgba(243,239,230,.95);color:#222;padding:12px 16px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-.virt b{font:700 22px "Bodoni Moda",serif;display:block;color:#111}
+.virt b{font:700 22px "Abril Fatface",serif;display:block;color:#111}
 .virt span{font-size:15px;color:#333}
 /* calendar */
 .cal{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:26px;align-items:start}
 .cgridm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:10px}
-.cgridm .wd{font:700 15px "Bodoni Moda",serif;color:var(--teal2);text-align:center;padding:6px 0}
+.cgridm .wd{font:700 15px "Abril Fatface",serif;color:var(--teal2);text-align:center;padding:6px 0}
 .day{min-height:80px;background:rgba(13,16,18,.92);border:1px solid var(--line);padding:6px 8px;text-align:left;display:flex;flex-direction:column;gap:3px;position:relative}
-.day .n{font:700 21px "Bodoni Moda",serif}
+.day .n{font:700 21px "Abril Fatface",serif}
 .day .t{font-size:13px;line-height:1.25;color:var(--mut);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .day.win{background:rgba(47,138,140,.28);border-color:#3c7476}
 .day.story{border-color:var(--ink)}
@@ -289,7 +290,7 @@ td img{width:64px;height:64px;object-fit:contain}
 .dpanel h3{font-size:36px;font-weight:900}
 .dpanel .wkd{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:1px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .dpanel ul{padding-left:18px;margin:10px 0}
-.count{font:700 50px "Bodoni Moda",serif;color:var(--red2);line-height:1}
+.count{font:700 50px "Abril Fatface",serif;color:var(--red2);line-height:1}
 /* map */
 .mapwrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:22px;align-items:start}
 .mapscroll{overflow-x:auto}
@@ -299,7 +300,7 @@ td img{width:64px;height:64px;object-fit:contain}
 .map .mk:focus{outline:none}
 .map .mk .ring{transition:r .15s}
 .map .mk:hover .ring,.map .mk:focus .ring,.map .mk.sel .ring{stroke:#fff;stroke-width:3.5}
-.map text{font:700 15px "Bodoni Moda",serif;paint-order:stroke;stroke:#0b0b0d;stroke-width:4.5px;fill:#fff;pointer-events:none}
+.map text{font:700 15px "Abril Fatface",serif;paint-order:stroke;stroke:#0b0b0d;stroke-width:4.5px;fill:#fff;pointer-events:none}
 .map text.city{font-size:19px;font-weight:900}
 .mpanel{background:#0d1012;border:1px solid var(--line)}
 .mpanel .pic{aspect-ratio:16/9;background:#0b0e10 url(art/tex-teal.webp) center/cover;position:relative;overflow:hidden}
@@ -422,7 +423,7 @@ footer ul{columns:2 260px;padding-left:18px}
 
 <footer class="band"><div class="wrap">
 <h3 style="color:var(--ink);margin-bottom:10px;font-weight:900">About this guide</h3>
-<p>An unofficial fan guide, not affiliated with ATLUS or SEGA. Metaphor: ReFantazio, its characters and all official artwork © ATLUS / © SEGA; art collected from the official gallery at Creative Uncut; timeline and story footage (anime cutscenes, 3D CGI and gameplay) from ATLUS press screenshots archived by Gematsu, RPGFan and Kotaku, and the official Japanese site; the per-act footage strips also use in-game captures from Game8's main quest walkthroughs. Fonts are open stand-ins for the official ones. The paint textures and map markers were made for this page.</p>
+<p>An unofficial fan guide, not affiliated with ATLUS or SEGA. Metaphor: ReFantazio, its characters and all official artwork © ATLUS / © SEGA; art collected from the official gallery at Creative Uncut; timeline and story footage (anime cutscenes, 3D CGI and gameplay) from ATLUS press screenshots archived by Gematsu, RPGFan and Kotaku, and the official Japanese site; the per-act footage strips also use in-game captures from Game8's main quest walkthroughs. Fonts are open stand-ins for the official ones: Abril Fatface stands in for Juana, the game's menu face. The Act III, IV, V and Finale stills and the opera cutscene come from Siliconera's Metaphor: ReFantazio guides. Game8 captures and boss art were sharpened with the Real-ESRGAN upscaler. The paint textures and map markers were made for this page.</p>
 <p>Sources: <a href="https://game8.co/games/Metaphor-ReFantazio/archives/478501">Game8 100% walkthrough</a>, Game8 main quest walkthroughs (<a href="https://game8.co/games/Metaphor-ReFantazio/archives/477090">Prologue</a>, <a href="https://game8.co/games/Metaphor-ReFantazio/archives/477442">Necromancer Takedown</a>, <a href="https://game8.co/games/Metaphor-ReFantazio/archives/478506">Apprehend the Real Kidnapper</a>, <a href="https://game8.co/games/Metaphor-ReFantazio/archives/478507">Infiltrate the Charadrius</a>, <a href="https://game8.co/games/Metaphor-ReFantazio/archives/478508">Obtain Drakodios</a>, <a href="https://game8.co/games/Metaphor-ReFantazio/archives/478511">Skybound Avatar Conquest</a>, <a href="https://game8.co/games/Metaphor-ReFantazio/archives/478512">Save the Country</a>), <a href="https://metaphor.atlus.com/index.html?lang=en">official site</a>, <a href="https://rpg.jp/story/">official Japanese site</a>, <a href="https://www.creativeuncut.com/art_metaphor-refantazio_a.html">Creative Uncut art gallery</a>, <a href="https://www.gematsu.com/games/metaphor-refantazio">Gematsu screenshot galleries</a>, <a href="https://www.rpgfan.com/gallery/metaphor-refantazio-screenshots/">RPGFan screenshots</a>, <a href="https://kotaku.com/metaphor-refantazio-party-members-hulkenberg-junah-1851677817">Kotaku: party members</a>, <a href="https://game8.co/games/Metaphor-ReFantazio/archives/478341">Game8 calendar guide</a>, <a href="https://www.eurogamer.net/all-playable-characters-metaphor-refantazio">Eurogamer: playable characters</a>, <a href="https://game8.co/games/Metaphor-ReFantazio/archives/474597">Game8: party members</a>, plus:</p>
 <ul>
 <li><a href="https://megamitensei.fandom.com/wiki/Calendar/Metaphor:_ReFantazio">Megami Tensei Wiki: calendar</a></li>
@@ -433,6 +434,7 @@ footer ul{columns:2 260px;padding-left:18px}
 <li><a href="https://www.thegamer.com/metaphor-refantazio-best-royal-archetype/">TheGamer: royal archetypes</a></li>
 <li><a href="https://screenrant.com/metaphor-refantazio-how-to-get-every-true-bad-ending/">Screen Rant: endings</a></li>
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3357063755">Steam guide: labelled overworld map (positions)</a></li>
+<li><a href="https://www.siliconera.com/how-to-beat-archdemon-louis-and-destroyer-charadrius-in-metaphor-refantazio/">Siliconera: guides and cutscene stills</a> (Junah's song, Malvirta Drako Eht, Basilio's awakening, the Tyrant's Star)</li>
 <li><a href="https://game8.co/games/Metaphor-ReFantazio/archives/477508">Game8: boss list and battle guides</a> (boss designs, weaknesses, skills and battle captures)</li>
 <li><a href="https://game8.co/games/Metaphor-ReFantazio/archives/474601">Game8: dungeon list and maps</a> (floor names, dates and dungeon captures; the floor shapes on this page are outlines traced from those in-game maps)</li>
 </ul>
@@ -461,15 +463,15 @@ const ACTS=[
 ['7/1 – 4','Inside the Great Sandworm Nest and its belly they defeat Greatworm Homo Butera and duel Heismay himself, an Eugief former royal knight. He was framed; he joins, and the Thief tree opens.'],
 ['7/5','Main quest “Apprehend the Real Kidnapper”. Neuras is found in Komero village and Alonzo in Martira.'],
 ['By 7/16','Kriegante Castle reveals the truth: the town\'s own sanctoress, Joanna, was behind the kidnappings. Bardon of Martira becomes a follower.']]},
-{t:'Act III: the soirée',w:'7/20 – 8/13',p:'Port Brilehaven · Forsaken Tower · Skyrunner Charadrius',img:'f-glodell',ev:[
+{t:'Act III: the soirée',w:'7/20 – 8/13',p:'Port Brilehaven · Forsaken Tower · Skyrunner Charadrius',img:'f-a3-soiree',ev:[
 ['7/20','At Port Brilehaven the party begins “Infiltrate the Charadrius”: board Louis\'s flying warship and steal the key to his private chambers.'],
 ['Early Aug','The Skyrunner Charadrius is cleared. Junah, the Church\'s famous prima donna, is secretly a spy hunting the same secret; once enslaved, she was adopted by the family of the saint Rella.'],
 ['8/13','At Louis\'s soirée Glodell takes Junah hostage. Freed, she awakens the Masked Dancer and joins. The party sails for Virga Island and fights the sea horror Homo Sabara.']]},
-{t:'Act IV: the dragon lance',w:'8/18 – 9/5',p:'Virga Island (Eht Ria) · Dragon Temple',img:'g-a4-main',ev:[
+{t:'Act IV: the dragon lance',w:'8/18 – 9/5',p:'Virga Island (Eht Ria) · Dragon Temple',img:'f-a4-dragon',ev:[
 ['8/18','On Virga Island, home of the Mustari, the main quest “Obtain Drakodios” begins: find the legendary dragon lance.'],
 ['8/29','The suggested day to clear the Dragon Temple. The young priestess Eupha\'s mask breaks as she faces the truth of her island\'s faith; she awakens the Summoner and joins.'],
 ['Early Sept','Her bond opens after “The Trial of Malnova” in the Land of Ceremony, and the island celebrates the Dragon God\'s Bonfire Festival.']]},
-{t:'Act V: blood at the opera',w:'9/9 – 9/16',p:'Altabury Heights · Montario Opera House · Royal Academy Ruins',img:'f-louis',ev:[
+{t:'Act V: blood at the opera',w:'9/9 – 9/16',p:'Altabury Heights · Montario Opera House · Royal Academy Ruins',img:'f-a5-opera',ev:[
 ['Saint\'s Day','At the Montario Opera House Louis assassinates Sanctifex Forden and kills his own lieutenant, Fidelio Magnus. The party challenges Louis directly.'],
 ['Mid-Sept','Fidelio\'s brother Basilio turns on Louis, awakens the Berserker and joins. Drakodios is finally in hand.'],
 ['Mid-Sept','In the Royal Academy Ruins the party defeats Sogne the Icebound and completes “Save the Prince from Death\'s Curse”. The quest “Prepare for the Final Battle” begins.'],
@@ -477,7 +479,7 @@ const ACTS=[
 {t:'Act VI: the truth of the Prince',w:'9/24 – 9/30',p:'Ancient Eldan Sanctum',img:'f-prince-bier',ev:[
 ['9/24','In the Ancient Eldan Sanctum the party finds the Prince\'s lifeless body and fights Louis.'],
 ['9/24','A voice reveals the truth: the protagonist was born from the dying Prince\'s own soul, a living Archetype carrying memories that were never his. Accepting it awakens the Prince archetype; refusing it ends the story.']]},
-{t:'Finale: the sky and the star',w:'9/26 – 10/26',p:'Skybound Avatar · Tyrant\'s Star',img:'f-star',ev:[
+{t:'Finale: the sky and the star',w:'9/26 – 10/26',p:'Skybound Avatar · Tyrant\'s Star',img:'f-fin-star',ev:[
 ['9/26','“Skybound Avatar Conquest” begins. Inside: Voidblack Homo Orelons, Grotesque Chimenzahn, Leogrophon, Gupdetron and a returned Melancholia Zorba. Clear it by 10/25.'],
 ['10/26','Point of no return: the Tyrant\'s Star. The Diabolus forms of old foes (Avades, Butera, Jaluzo, Sabara, Margo, Gorleo), then Archdemon Louis Charadrius.'],
 ['10/26','More, revealed as a younger Hythlodaeus and author of the utopian novel, asks whether a fantasy can ever be more than fiction, and must be faced too, before the Destroyer Charadrius.'],
@@ -510,7 +512,7 @@ const EVENTS=[
 {d:'Early Aug',t:'Aboard the Charadrius',p:'Skyrunner Charadrius',img:'f-glodell',k:'Anime cutscene',x:'The party slips into Louis\'s warship. Glodell is waiting.'},
 {d:'8/13',t:'The soirée',p:'Port Brilehaven',img:'f-junah',k:'Anime cutscene',x:'Junah, freed from Glodell, dances into battle as the Masked Dancer.'},
 {d:'8/29',t:'The dragon temple',p:'Virga Island',img:'f-eupha',k:'Anime cutscene',x:'Eupha\'s mask breaks. The way to Drakodios opens.'},
-{d:'Saint\'s Day',t:'Blood at the opera',p:'Montario Opera House',img:'f-louis',k:'Anime cutscene',x:'Louis kills Forden and Fidelio. Basilio turns his blade on his master.'},
+{d:'Saint\'s Day',t:'Blood at the opera',p:'Montario Opera House',img:'f-basilio',k:'Anime cutscene',x:'Louis kills Forden and Fidelio. Basilio turns his blade on his master.'},
 {d:'Mid-Sept',t:'Save the Prince',p:'Royal Academy Ruins',img:'f-prince-bier',k:'Cutscene',x:'Sogne the Icebound falls. The curse begins to give way.'},
 {d:'9/24',t:'Born of the Prince',p:'Ancient Eldan Sanctum',img:'f-will',k:'Anime cutscene',x:'The truth: the protagonist is the Prince\'s own soul given form. He awakens the Prince.'},
 {d:'9/26',t:'The Skybound Avatar',p:'Above Grand Trad',img:'f-capital',k:'3D CGI',x:'The last ascent begins. One month remains.'},
@@ -736,14 +738,17 @@ const $=(s)=>document.querySelector(s);
 const CH={};CHARS.forEach(c=>CH[c.id]=c);
 
 $('#tribes').innerHTML=TRIBES.map(([n,x])=>`<span class="chip"><b style="color:var(--ink)">${n}</b>${x?' · '+x:''}</span>`).join('');
-$('#acts').innerHTML=ACTS.map((a,ai)=>`<article class="act"><div class="ph"><img class="${a.cut?'cut':''}" src="${A(a.img)}" alt="" loading="lazy"></div><div><span class="when">${a.w}</span><h3>${a.t}</h3><div class="where">${a.p}</div><ol>${a.ev.map(([d,x])=>`<li><time>${d}</time><span>${x}</span></li>`).join('')}</ol></div>${STRIPS[ai]?`<div class="strip" data-shots role="list" aria-label="Footage: ${a.t}">${STRIPS[ai].map(([f,c,k])=>`<button class="shot" role="listitem" data-f="${f}" data-c="${c.replace(/"/g,'&quot;')}" data-k="${k}"><img src="${A(f)}" alt="${c.replace(/"/g,'&quot;')}" loading="lazy"><span class="k">${k}</span><span class="c">${c}</span></button>`).join('')}</div>`:''}</article>`).join('');
+/* ---------- Juana-style words, like the in-game menu screens ---------- */
+const jw=el=>{if(!el||el.dataset.jw)return;el.dataset.jw=1;[...el.childNodes].forEach(n=>{if(n.nodeType!==3||!n.textContent.trim())return;
+const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}
+const sp=document.createElement('span');sp.className='jw';sp.textContent=w;f.append(sp)});el.replaceChild(f,n)});
+if(el.matches('.menu a:nth-child(3n+2)'))el.querySelectorAll('.jw').forEach(x=>x.classList.add('dk'))};
+const jwAll=sel=>document.querySelectorAll(sel).forEach(jw);
+jwAll('.mt h2,.menu a,.hcopy h1,.brand,.brand b');
 
-/* ---------- capitals like the in-game menu screens ---------- */
-const capify=el=>{const tn=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!tn)return;const w=tn.textContent.trim();
-const sp=document.createElement('span');sp.className='tt';sp.setAttribute('aria-hidden','true');
-sp.innerHTML=w.length>2?`<span class="c1">${w[0]}</span>${w.slice(1,-1)}<span class="c1">${w.slice(-1)}</span>`:w;
-const sr=document.createElement('span');sr.className='sr';sr.textContent=w;el.replaceChild(sp,tn);el.insertBefore(sr,sp);};
-document.querySelectorAll('.mt h2,.menu a').forEach(capify);
+$('#acts').innerHTML=ACTS.map((a,ai)=>`<article class="act"><div class="ph"><img class="${a.cut?'cut':''}" src="${A(a.img)}" alt="" loading="lazy"></div><div><span class="when">${a.w}</span><h3>${a.t}</h3><div class="where">${a.p}</div><ol>${a.ev.map(([d,x])=>`<li><time>${d}</time><span>${x}</span></li>`).join('')}</ol></div>${STRIPS[ai]?`<div class="strip" data-shots role="list" aria-label="Footage: ${a.t}">${STRIPS[ai].map(([f,c,k])=>`<button class="shot" role="listitem" data-f="${f}" data-c="${c.replace(/"/g,'&quot;')}" data-k="${k}"><img src="${A(f)}" alt="${c.replace(/"/g,'&quot;')}" loading="lazy"><span class="k">${k}</span><span class="c">${c}</span></button>`).join('')}</div>`:''}</article>`).join('');
+jwAll('.act h3');
+
 
 /* ---------- element icons ---------- */
 const EL=['Slash','Pierce','Strike','Fire','Ice','Electric','Wind','Light','Dark'];
@@ -814,6 +819,7 @@ ${b.parts?`<ul class="parts">${b.parts.map(([pt,e,v])=>`<li><b>${pt}</b>: ${AFFN
 <div class="bsk"><h4 class="lbl">Skill</h4><ul>${b.sk.map(([n,t,x,h],i)=>`<li><button class="${h?'h':''}" data-i="${i}" aria-pressed="${i===0}">${n}<i>${h?'habit · ':''}${t}</i></button></li>`).join('')}</ul><p class="bdesc" aria-live="polite">${b.sk[0][2]}</p></div>
 <dl class="kv"><dt>Quest</dt><dd>${b.q}</dd><dt>Where</dt><dd>${b.w}</dd><dt>When</dt><dd>${b.d}</dd></dl>
 <p class="tip"><b>How to win.</b> ${b.tip}</p></div>`;
+jwAll('#bpanel .bname h3,#bpanel .lbl');
 $('#bpanel').querySelectorAll('.bsk button').forEach(btn=>btn.onclick=()=>{$('#bpanel').querySelectorAll('.bsk button').forEach(x=>x.setAttribute('aria-pressed',x===btn));$('#bpanel .bdesc').textContent=b.sk[+btn.dataset.i][2];});
 $('#roster').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.id===id));};
 $('#bfilters').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;bAct=t.dataset.a;$('#bfilters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===t));renderRoster();const f=BOSSES.find(b=>bAct==='all'||b.a===bAct);if(f)renderBoss(f.id);});
@@ -845,7 +851,7 @@ $('#dlist').innerHTML=DUNG.map((d,i)=>{const nf=d.fl.length;return `<article cla
 <div class="bchips">${d.b.map(id=>`<button data-boss="${id}"><img src="${A('b-'+id+'-i')}" alt="">${BI[id].n}</button>`).join('')}${(d.mb||[]).map(n=>`<span>${n}</span>`).join('')}</div>
 <div class="bshots" data-shots style="grid-template-columns:minmax(0,1fr)"><button class="shot shot2" data-f="${d.x}" data-c="${d.n}" data-k="Footage"><img src="${A(d.x)}" alt="${d.n}" loading="lazy"><span class="k">Footage</span></button></div></div>
 <div><h4 class="lbl">The shape</h4><div class="floors" data-shots>${d.fl.map(([fn,m],k)=>m?`<button class="floor shot" data-f="m-${m}" data-c="${d.n}: ${fn}" data-k="Floor ${k+1}"><span class="fn"><b>${k+1}</b>${fn}</span><span class="sh"><img src="${A('m-'+m)}" alt="Outline of ${fn}" loading="lazy"></span></button>`:`<div class="floor none"><span class="fn"><b>${k+1}</b>${fn}</span><span class="sh"><em>Open deck, no map</em></span></div>`).join('')}</div></div></div></article>`}).join('');
-document.querySelectorAll('.dban h3').forEach(capify);
+jwAll('.dban h3,.dun .lbl');
 $('#dlist').addEventListener('click',e=>{const t=e.target.closest('[data-boss]');if(t)goBoss(t.dataset.boss);});
 
 /* footage viewer */
@@ -860,6 +866,7 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')lbShow(lbI-1);if(e.key=
 /* timeline */
 const reel=$('#reel');
 reel.innerHTML=EVENTS.map((e,i)=>`<article class="frame" data-i="${i}"><div class="art${e.red?' redbg':''}"><img class="${e.cut?'cut':''}" src="${A(e.img)}" alt="${e.t}" loading="lazy"><span class="date">${e.d}</span><span class="kind">${e.k}</span><div class="ttl">${e.t}</div></div><div class="cap"><div class="pl">${e.p}</div><p>${e.x}</p></div></article>`).join('');
+jwAll('.frame .ttl');
 $('#dots').innerHTML=EVENTS.map((e,i)=>`<button data-i="${i}" aria-label="Go to ${e.t}">${i+1}</button>`).join('');
 const frames=[...reel.querySelectorAll('.frame')];let cur=0;
 const rm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -885,6 +892,7 @@ let psel='will';
 function drawParty(){$('#pick').innerHTML=PARTY.map(p=>`<button class="btn" aria-pressed="${p.id===psel}" data-id="${p.id}">${CH[p.id].n.replace(' (Will)','')}</button>`).join('');
 const p=PARTY.find(x=>x.id===psel),c=CH[p.id];
 $('#pview').innerHTML=`<div class="stage"><img class="arc" src="${A(p.arc)}" alt="Official art of the ${p.a} archetype"><img class="who" src="${A(c.full)}" alt="${c.n}"><span class="lbl">${p.a}</span></div><div><span class="plate"><b>${c.tr}</b>joins ${c.fa}</span><h3 style="font-size:clamp(34px,4vw,52px);font-weight:900;margin-top:12px">${c.n.replace(' (Will)','')}</h3><div class="chain">${p.chain.map(x=>`<span>${x}</span>`).join('<i>➜</i>')}<i>➜</i><span class="roy">${p.roy}</span></div><p>${p.role}</p><div class="el">${p.el.map(x=>`<span class="chip">${x}</span>`).join('')}</div><ul class="skills">${p.sk.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`}
+jwAll('#pview .lbl');
 $('#pick').onclick=e=>{const b=e.target.closest('button');if(b){psel=b.dataset.id;drawParty()}};
 drawParty();
 const TH=['','Tree','Path','Bond','Role'];
